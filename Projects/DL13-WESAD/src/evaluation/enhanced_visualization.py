@@ -66,12 +66,14 @@ class FigureWriter:
     def skip(self, figure, reason):
         self.skipped.append({'figure': figure, 'status': 'skipped', 'reason': reason})
 
-    def line(self, stem, title, series, xlabel, ylabel, best=None, zero=False):
+    def line(self, stem, title, series, xlabel, ylabel, best=None, zero=False, stop=None):
         fig, ax = plt.subplots(figsize=(8, 4.6))
         for index, (label, xs, ys) in enumerate(series):
             ax.plot(xs, ys, label=label, color=COLORS[index % len(COLORS)], linewidth=1.4)
         if best is not None:
             ax.axvline(best, color='#666666', linestyle='--', linewidth=1, label=f'Best epoch {best}')
+        if stop is not None and stop != best:
+            ax.axvline(stop, color='#962F25', linestyle=':', linewidth=1, label=f'Early stop {stop}')
         if zero:
             ax.axhline(0, color='#777777', linewidth=.8)
         ax.set(xlabel=xlabel, ylabel=ylabel)
@@ -139,15 +141,21 @@ def learning_figures(writer, fold):
     title = f'Seed {seed} | Fold {fid:02d}'
     epochs = [r['epoch'] for r in fold.epochs]
     best = fold.metadata['best_epoch']
-    for name, fields, ylabel in [('loss', [('Train eval', 'train_eval_loss'), ('Validation', 'val_loss'), ('Train online', 'train_online_loss')], 'Weighted cross-entropy loss'),
+    config = fold.metadata.get('effective_config', {})
+    native = config.get('data', {}).get('source') == 'native_rate'
+    stop = epochs[-1] if native and fold.epochs[-1].get('early_stopping_counter', 0) >= config['training']['early_stopping_patience'] else None
+    series = [('loss', [('Train eval', 'train_eval_loss'), ('Validation', 'val_loss'), ('Train online', 'train_online_loss')], 'Weighted cross-entropy loss'),
                                   ('accuracy', [('Train', 'train_accuracy'), ('Validation', 'val_accuracy')], 'Accuracy'),
                                   ('macro_f1', [('Train', 'train_macro_f1'), ('Validation', 'val_macro_f1')], 'Macro-F1'),
-                                  ('balanced_accuracy', [('Train', 'train_balanced_accuracy'), ('Validation', 'val_balanced_accuracy')], 'Balanced accuracy')]:
+                                  ('balanced_accuracy', [('Train', 'train_balanced_accuracy'), ('Validation', 'val_balanced_accuracy')], 'Balanced accuracy')]
+    if native:
+        series.append(('stress_recall', [('Train', 'train_stress_recall'), ('Validation', 'val_stress_recall')], 'Stress recall'))
+    for name, fields, ylabel in series:
         if not all(any(r.get(key) is not None for r in fold.epochs) for _, key in fields):
             writer.skip(prefix + '/' + name, 'Required epoch metrics are absent in the historical schema; no estimates or interpolation were used.')
             continue
         writer.line(prefix + '/' + name, title + ' | Train vs validation ' + name.replace('_', ' '),
-                    [(label, epochs, values(fold.epochs, key)) for label, key in fields], 'Epoch', ylabel, best=best)
+                    [(label, epochs, values(fold.epochs, key)) for label, key in fields], 'Epoch', ylabel, best=best, stop=stop)
     if any(r.get('val_subject_macro_f1') is not None for r in fold.epochs):
         writer.line(prefix + '/validation_subject_macro_f1', title + ' | Validation subject-mean Macro-F1',
                     [('Mean over Validation subjects', epochs, values(fold.epochs, 'val_subject_macro_f1'))],
@@ -296,11 +304,13 @@ def dataset_figures(writer, history):
         if fold.metadata['training_seed'] == first_seed and 'label_distribution' in fold.metadata:
             writer.grouped(f'dataset/split_distribution_fold_{fold.metadata["fold_id"]:02d}', f"Dataset | Fold {fold.metadata['fold_id']:02d} split class counts",
                            CLASS_NAMES, {role.title(): distribution for role, distribution in fold.metadata['label_distribution'].items()}, 'Windows (count)', False)
-    cache = Path(history['manifest'].get('cache_path', ''))
+    cache = Path(history['manifest'].get('window_index_path', history['manifest'].get('cache_path', '')))
     metadata = [read_json(cache / s / 'metadata.json') for s in subjects if (cache / s / 'metadata.json').exists()]
-    if history['manifest']['effective_config']['data'].get('source') == 'common_rate':
+    source = history['manifest']['effective_config']['data'].get('source')
+    if source in ('common_rate', 'native_rate'):
         if metadata:
-            writer.bars('dataset/quality_exclusions', 'Common-rate | Candidate windows rejected by quality mask',
+            title = 'Frozen quality mask' if source == 'native_rate' else 'Common-rate'
+            writer.bars('dataset/quality_exclusions', title + ' | Candidate windows rejected by quality mask',
                         [m['subject_id'] for m in metadata], [m['rejected_quality_windows'] for m in metadata], 'Windows (count)')
         return
     audited = [m for m in metadata if 'counts' in m]

@@ -1,0 +1,15 @@
+2026-11-29T15:08:24.108337+00:00
+Traceback (most recent call last):
+  File "D:\Deep_learning_group\Projects\DL13-WESAD\src\training\trainer.py", line 221, in train_fold
+    export_test(folder / 'metrics', datasets['test'], test, probabilities, indices, fold['fold_id'])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deep_learning_group\Projects\DL13-WESAD\src\evaluation\evaluator.py", line 50, in export_test
+    by_subject = metrics_by_subject([r['true_label'] for r in rows], [r['predicted_label'] for r in rows],
+                                    [r['subject_id'] for r in rows])
+  File "D:\Deep_learning_group\Projects\DL13-WESAD\src\evaluation\metrics.py", line 11, in metrics_by_subject
+    return {str(subject): classification_metrics(labels[subjects == subject], predictions[subjects == subject])
+                          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Deep_learning_group\Projects\DL13-WESAD\src\evaluation\metrics.py", line 18, in classification_metrics
+    raise ValueError('Metrics require nonempty aligned three-class labels.')
+ValueError: Metrics require nonempty aligned three-class labels.
+

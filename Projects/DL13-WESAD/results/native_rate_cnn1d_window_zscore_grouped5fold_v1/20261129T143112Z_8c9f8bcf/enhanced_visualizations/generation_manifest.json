@@ -1,0 +1,3041 @@
+{
+  "status": "completed",
+  "group_id": "20261129T143112Z_8c9f8bcf",
+  "style_version": "scientific-v2",
+  "generated_at": "2026-11-29T16:08:10.264583+00:00",
+  "source_hashes": {
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/experiment_manifest.json": "10a89b07fc162fd1fcce6be930da5a561fe118e3f3e0c1cfd229dc0ae9b25e5f",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_01/checkpoints/last.pt": "52f0734879d1a98ddaf36fbba133cf9816c613e51d0e191082810108f2a9d9f2",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_01/logs/epochs.csv": "083fbc3289d4424025d621aa2452811b6cf3a399aafe4361d0c4ee0f321ad5f6",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_01/logs/iterations.csv": "5f827e2a930d4171573c114e82d554cb012faf14aeb3de50cd046a1378c549cb",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_01/logs/validation.csv": "8c05fbce58811ad97b17be59ef636b01b4fc86fefc9f23ebfbb8268fdce31b32",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_01/metadata.json": "71a101617aa0491febf0e3b17f256cc1aabb1a4e80ac2e328b81e7a4806ccad6",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_01/metrics/predictions.csv": "73bdb52526ac2770a53e0875408c18c36bf970a9efd6af066830163adbcecefc",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_01/metrics/test.json": "5672b1e90bf9aa83889a00f1447bbdae697405362c2d43a254b9fd65ea5e13e9",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_02/checkpoints/last.pt": "355e8251c08e28c1dd36dd95aba4ee291ec4634df02bfd3726b5a3332d6f9b0d",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_02/logs/epochs.csv": "e3b7a7a97790584e3ff0c72826786f2bf20f466ed0ade514e2e9451a691d8359",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_02/logs/iterations.csv": "c1e5b3d91d3bb12d49ddfbd8bf720b35976d488d5fbe778977045dffc1470f24",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_02/logs/validation.csv": "e11c7c1bfc485f5c36a55be70281125176e6738868f1d7e4fba2dc9be75140c3",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_02/metadata.json": "6378fb91749453cdf76946cfc99c1c478a07a6cf88d62e048f2e734f84dd55e3",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_02/metrics/predictions.csv": "206a96f0a7e4b649ce71388899ffaff790ab3992093436a399880af064af0cb1",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_02/metrics/test.json": "50ec78f87c41acea01d4b9e96de3cffcdec642ba510db764b0c0004bfcd20f29",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_03/checkpoints/last.pt": "1673f93783b32d4683cc6134d0d5f3d0a083e40b48b11b78df88ed6d64f68da9",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_03/logs/epochs.csv": "6f716c234beb113e4300eea2b439aded433a65012aef9b53ba65f53c9b73c187",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_03/logs/iterations.csv": "d396025f4090383973c8049b87d4fd9035612834ff70edce35b2f58318a96e03",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_03/logs/validation.csv": "2e2479d1918e341216d61eb63b9fad671588258d8c012d7909853cd29ebd27a4",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_03/metadata.json": "08fb120d8f7c1686977d676318dd19f9a636c5647680e158ca6510e7741fcaec",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_03/metrics/predictions.csv": "86fb6010e28a3c23bed2e00aa6fe69778593b81d9a255da447c932d2a2b8ed90",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_03/metrics/test.json": "236019e8713553ebd46dd0ecd8eb976b6fcd1e83551eed64c6721b2d55dacb56",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_04/checkpoints/last.pt": "26c2f8236553cd463d5349f272308ed7249e9fc0c05c176c2a91f159db0986c8",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_04/logs/epochs.csv": "ce6282763c7bf479fadedbe10afa80bd71bec1d1f3a1470f0d14ebf6a55913fc",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_04/logs/iterations.csv": "8f13356e58dbc8794a68b7707e67f8fe7d0737083be7d0a9b3a3fa12f1b7936c",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_04/logs/validation.csv": "087402321cd772e616ff69ea2acbc37ac128a7d4a6af5cb5d503277968ff57ee",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_04/metadata.json": "0393821d4ac00a0a212fb4dd64e2006208238aef83f80be87e9b4f7b6d6f0ae0",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_04/metrics/predictions.csv": "62a7facc49f0df1b84c578d21159a545a31f9358fd9c225ec6f51910955fed86",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_04/metrics/test.json": "fa63d7e66dcd11ddb2dd771079d632b09c0a7f11185c9aebeaee89091675c985",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_05/checkpoints/last.pt": "7c774df87f3a156b2614d0aa9161f80dfbdae57329c17c47cf8c7ba698cf9858",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_05/logs/epochs.csv": "cc10508dc7fb2393cc8606011b71c6a543504e5c154c1181797d37a70246abc3",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_05/logs/iterations.csv": "1538808adb3d62f9a8ad1357fc59c5f790b07c712ddc74203ccf190e961ff306",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_05/logs/validation.csv": "e8a7d6fc03cfee2b829a0e191aaf6a344f2e1519cd195f517b5600ffa7eb95a4",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_05/metadata.json": "9d8e76db091f425e6ccb40919dc09c17bbe5bae89b69eb2eb7cc2c603f8fc13b",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_05/metrics/predictions.csv": "635aadff80a8a12dfa5ad140cadee240907e87803ad991ae02c0812d49c7e41c",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/seed_42/fold_05/metrics/test.json": "239fb0d40927ce56adb641500cda3faab12179de325cfc9cb6f6906d59a4f380",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S10\\metadata.json": "b2e0936e3fb7f7787421746c7b60e64cdbf0439a5609f50e4241035c08b08e9b",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S11\\metadata.json": "3833f6f42324d7dd824ed2f4657d92b180d6c43e5efcb6654efa21e01737cd11",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S13\\metadata.json": "aaf7ad1a0107c7cd74be51643dc1ca5d9810a2179bca6473791a93add637b979",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S14\\metadata.json": "3170dc9759449f737fe5a0130f03c72dee1f977445371ed9788807351eb27bcf",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S15\\metadata.json": "aaa903a00ff8c085a06a08d315b2bc667cb3049d49b741c128345d38e1626c7e",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S16\\metadata.json": "909248f3024fe919f90a146ec64f72177f434a179caf73b0b8145d2227b25b64",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S17\\metadata.json": "645f6d4325c38ea38b357c6c7acbe80a4f1ec1ab3723f5ae9f5e4f60ebcb7f70",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S2\\metadata.json": "acd76623a48a1dfe1b8cceb4a3926557825e00a0ede9932183c85dfdf5bbd9f8",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S3\\metadata.json": "d63a6da8e9ad064b834ca860eadea3f0eb6603ad64eb0e3262cd4ac172d0dbc9",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S4\\metadata.json": "d75e21ac0247cb276bcef988617ec6b4196bc2a2452c9fb286a1324448f8b639",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S5\\metadata.json": "03190ca21cdfe73cfa210efc4ba901bd730e79bf491c690c8e6da090a324a6c8",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S6\\metadata.json": "1dda579d24720c7b93c3cd1668ba8959ed33dc558fb5fd2f4735adf9c2599b38",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S7\\metadata.json": "cd1f9c24f84c96969b33de1a329f3187ae5bcc1de526cb3282eec52208990149",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S8\\metadata.json": "968f14474dbb4084ff93384123b1fec5b1001444f5c137b940ca04f1a4c0d384",
+    "D:\\Deep_learning_group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S9\\metadata.json": "74ff2ace7d6f0208649ba39490b6c606a8d75c7b9f12f40c172b3d0e0b8b8381",
+    "src/evaluation/enhanced_visualization.py": "e56e7853cf2cb3a449f08e34a31840c6331e598bde517c4b00fa7796198a7c16"
+  },
+  "images": [
+    {
+      "figure": "training/seed_42/fold_01/loss",
+      "title": "Seed 42 | Fold 01 | Train vs validation loss",
+      "files": [
+        {
+          "path": "training/seed_42/fold_01/loss.png",
+          "sha256": "b0c8f19054a0f73b3c37103bea3223801ddae30d537c5680abe6064b6d2cae89"
+        },
+        {
+          "path": "training/seed_42/fold_01/loss.svg",
+          "sha256": "a0f330bd8eacc7d1ae2fdd4fc324c62c155c64f757e5d018ee1ea9c0fa99ae01"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_01/accuracy",
+      "title": "Seed 42 | Fold 01 | Train vs validation accuracy",
+      "files": [
+        {
+          "path": "training/seed_42/fold_01/accuracy.png",
+          "sha256": "ef3aeb7816fee74fa011a6516e750e1056c26d15fbe2eb5f12bc5032a7947d23"
+        },
+        {
+          "path": "training/seed_42/fold_01/accuracy.svg",
+          "sha256": "82f37614ac7dc980c24760e9f48ef75fb7834c17f185bbce4385493d682bac4a"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_01/macro_f1",
+      "title": "Seed 42 | Fold 01 | Train vs validation macro f1",
+      "files": [
+        {
+          "path": "training/seed_42/fold_01/macro_f1.png",
+          "sha256": "574126125343b433c0a8838ca1c0e407fbec53bbb91574614b02b34603fc5725"
+        },
+        {
+          "path": "training/seed_42/fold_01/macro_f1.svg",
+          "sha256": "ea94eef8d6004d9b3cabf8bee8e230ad0f2e6128b6d41d344dede582ef0a6bd9"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_01/balanced_accuracy",
+      "title": "Seed 42 | Fold 01 | Train vs validation balanced accuracy",
+      "files": [
+        {
+          "path": "training/seed_42/fold_01/balanced_accuracy.png",
+          "sha256": "2e73b27ef942d77f08fb3bd35b568b90e1743e003c9103a870d33258cd5136fe"
+        },
+        {
+          "path": "training/seed_42/fold_01/balanced_accuracy.svg",
+          "sha256": "b5c3c631467519685ba6e5d50b2f9ac8129c8bda509124c4bbdb2e3537b15b88"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_01/stress_recall",
+      "title": "Seed 42 | Fold 01 | Train vs validation stress recall",
+      "files": [
+        {
+          "path": "training/seed_42/fold_01/stress_recall.png",
+          "sha256": "2d78f212975e774c98b322e66e90d984ffb54e4cf42aaa320b77f333f216db69"
+        },
+        {
+          "path": "training/seed_42/fold_01/stress_recall.svg",
+          "sha256": "b3875fdc35080a2937c9b77cb310a251a6af7de171a22563297997cd3c49246b"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_01/validation_subject_macro_f1",
+      "title": "Seed 42 | Fold 01 | Validation subject-mean Macro-F1",
+      "files": [
+        {
+          "path": "training/seed_42/fold_01/validation_subject_macro_f1.png",
+          "sha256": "5bfd90a48954d408ad12189d5301402650b8e16a74feaf79c1094f8438ec69ef"
+        },
+        {
+          "path": "training/seed_42/fold_01/validation_subject_macro_f1.svg",
+          "sha256": "cd862fc8e4ee721bfdc9d938e940b6742d9752d5b9f2f1c52323e23aced931c5"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_01/batch_loss",
+      "title": "Seed 42 | Fold 01 | batch loss",
+      "files": [
+        {
+          "path": "training/seed_42/fold_01/batch_loss.png",
+          "sha256": "0a853c9276e881cd1687b04901608259e736f1bbaba66bea79af3f521aa36560"
+        },
+        {
+          "path": "training/seed_42/fold_01/batch_loss.svg",
+          "sha256": "0e93e9341779b1f93a5e86a149346981a3feca70c63b2ea5c7851917d5e60b9a"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_01/gradient_norm",
+      "title": "Seed 42 | Fold 01 | gradient norm",
+      "files": [
+        {
+          "path": "training/seed_42/fold_01/gradient_norm.png",
+          "sha256": "b7e0604d0296da1540133cbc6fe2d1f5dba511ebc513306e7f6849b47e71966b"
+        },
+        {
+          "path": "training/seed_42/fold_01/gradient_norm.svg",
+          "sha256": "b676401dc9283ace0df31c7cf046f88605e4fad324b49e4e4d4eb3b388309957"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_01/learning_rate",
+      "title": "Seed 42 | Fold 01 | Learning rate",
+      "files": [
+        {
+          "path": "training/seed_42/fold_01/learning_rate.png",
+          "sha256": "191a448b47731cc57391d97c9577150b6b20ca631da90765b618a7a98270f7f1"
+        },
+        {
+          "path": "training/seed_42/fold_01/learning_rate.svg",
+          "sha256": "55c06547d3f4bbd80908f1177940f89ab3b64f9176fa853af60d6b161b0e5836"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_01/macro_f1_gap",
+      "title": "Seed 42 | Fold 01 | Train-validation gap",
+      "files": [
+        {
+          "path": "training/seed_42/fold_01/macro_f1_gap.png",
+          "sha256": "2fb5d2691d0759dc94d8fb82c91b36f5ac252404ffa276a1664aef7613a5ec6e"
+        },
+        {
+          "path": "training/seed_42/fold_01/macro_f1_gap.svg",
+          "sha256": "ceab9e79a68770c634ad2eeebacfc405f4d55d86ea16ac99fc77e8da0f1e3556"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_01/epoch_duration",
+      "title": "Seed 42 | Fold 01 | Epoch duration",
+      "files": [
+        {
+          "path": "training/seed_42/fold_01/epoch_duration.png",
+          "sha256": "c103a4ac4fb01c0aa6d7fd05e758763ec7324f74447d03d1c7e7774c7517fb60"
+        },
+        {
+          "path": "training/seed_42/fold_01/epoch_duration.svg",
+          "sha256": "4f0dbdee0bcaed25660da7f84a1c816d276178e0ab9b6be955ec76e70e4c130c"
+        }
+      ]
+    },
+    {
+      "figure": "confusion_matrices/seed_42/fold_01/raw",
+      "title": "Seed 42 | Fold 01 | Test confusion matrix",
+      "files": [
+        {
+          "path": "confusion_matrices/seed_42/fold_01/raw.png",
+          "sha256": "7b583c4aff3ec0f823e4f596825bdf79f43bc0971e8dc06eaf2570d62afa3c16"
+        },
+        {
+          "path": "confusion_matrices/seed_42/fold_01/raw.svg",
+          "sha256": "fba2b0f934dc983c072efe6f6bb2223d987690bd34c06ccde7a3690e31e83ecf"
+        }
+      ]
+    },
+    {
+      "figure": "confusion_matrices/seed_42/fold_01/normalized",
+      "title": "Seed 42 | Fold 01 | Test row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "confusion_matrices/seed_42/fold_01/normalized.png",
+          "sha256": "2be319b5f5eefce0e3da7e6c7a87c220337d905590dd0764600756197939b280"
+        },
+        {
+          "path": "confusion_matrices/seed_42/fold_01/normalized.svg",
+          "sha256": "0fd63c17fd79441cf3a863a62e2db6fe53925c6a73ab4a6de778f2ce640113e8"
+        }
+      ]
+    },
+    {
+      "figure": "class_metrics/seed_42/fold_01/precision_recall_f1",
+      "title": "Seed 42 | Fold 01 | Test | Per-class performance",
+      "files": [
+        {
+          "path": "class_metrics/seed_42/fold_01/precision_recall_f1.png",
+          "sha256": "f986446ffbe8f41013167fb01e60de1096d014601049e7123ad7946c7f87f3b4"
+        },
+        {
+          "path": "class_metrics/seed_42/fold_01/precision_recall_f1.svg",
+          "sha256": "1180b3bf95295d7c0d937a905333e2969232243846ee58c39d2adab50424b9da"
+        }
+      ]
+    },
+    {
+      "figure": "class_metrics/seed_42/fold_01/label_distribution",
+      "title": "Seed 42 | Fold 01 | Test | Label distribution",
+      "files": [
+        {
+          "path": "class_metrics/seed_42/fold_01/label_distribution.png",
+          "sha256": "586b8db064da92c0e91069498fb63ae1deefb07349fb315354f8bdd69e214df8"
+        },
+        {
+          "path": "class_metrics/seed_42/fold_01/label_distribution.svg",
+          "sha256": "d95a2f102311572f524c4735f828a059926a29ece88d08d8b656f743d30572a4"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_02/loss",
+      "title": "Seed 42 | Fold 02 | Train vs validation loss",
+      "files": [
+        {
+          "path": "training/seed_42/fold_02/loss.png",
+          "sha256": "e759d658d9c80cb7fcb313b608931239167d727b2361c6890269b9d9e7785c3b"
+        },
+        {
+          "path": "training/seed_42/fold_02/loss.svg",
+          "sha256": "85b14d3ae6395d1cfff5c3b4d224cbdbe9d0d84bde38f9ff7b170440b5146d47"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_02/accuracy",
+      "title": "Seed 42 | Fold 02 | Train vs validation accuracy",
+      "files": [
+        {
+          "path": "training/seed_42/fold_02/accuracy.png",
+          "sha256": "af2235a6400d0d1fffd6f5e41a650d76c109f08524dae725526ff2649786b263"
+        },
+        {
+          "path": "training/seed_42/fold_02/accuracy.svg",
+          "sha256": "b805164c6866ccb95f4db5c39279cd19e9574f3b03dbfa4268d403eac59a0c1f"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_02/macro_f1",
+      "title": "Seed 42 | Fold 02 | Train vs validation macro f1",
+      "files": [
+        {
+          "path": "training/seed_42/fold_02/macro_f1.png",
+          "sha256": "0b94fe7776783b6d4b166566fae068d0d1643362b1b4fe4c8e12f850990ffd87"
+        },
+        {
+          "path": "training/seed_42/fold_02/macro_f1.svg",
+          "sha256": "ec9edad2a39854c9c4b67692f77cd02cfbc36b67752884a30a1029863bf74f35"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_02/balanced_accuracy",
+      "title": "Seed 42 | Fold 02 | Train vs validation balanced accuracy",
+      "files": [
+        {
+          "path": "training/seed_42/fold_02/balanced_accuracy.png",
+          "sha256": "4fdd183e86bb74b5da72813df9547748867120a4d3eedf1c0978ce441d1613eb"
+        },
+        {
+          "path": "training/seed_42/fold_02/balanced_accuracy.svg",
+          "sha256": "383c1eb1da06da49437a485226299c6b8e93a9fa2e41345c4d5e190a7873d09f"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_02/stress_recall",
+      "title": "Seed 42 | Fold 02 | Train vs validation stress recall",
+      "files": [
+        {
+          "path": "training/seed_42/fold_02/stress_recall.png",
+          "sha256": "2e74ec0893ec5665610d0a62028d1c6f7d703c93f9ddd406f18d4c695b3c8576"
+        },
+        {
+          "path": "training/seed_42/fold_02/stress_recall.svg",
+          "sha256": "76f82c7118b1dee8a8cacaa97b6b33a08c220314f2a8a109b78bafcdd0263b52"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_02/validation_subject_macro_f1",
+      "title": "Seed 42 | Fold 02 | Validation subject-mean Macro-F1",
+      "files": [
+        {
+          "path": "training/seed_42/fold_02/validation_subject_macro_f1.png",
+          "sha256": "7620cbf276a115f7ebbca308ef5681f1d8b5263b5a05be6d9da41a65f96d9355"
+        },
+        {
+          "path": "training/seed_42/fold_02/validation_subject_macro_f1.svg",
+          "sha256": "bd867cf807d6a795258cebae8c5221472ddf806b818b18482d4066231dbc2b11"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_02/batch_loss",
+      "title": "Seed 42 | Fold 02 | batch loss",
+      "files": [
+        {
+          "path": "training/seed_42/fold_02/batch_loss.png",
+          "sha256": "53173f976fcd86ef5bfb908d232a8489aad1288cac71624329386f838943415b"
+        },
+        {
+          "path": "training/seed_42/fold_02/batch_loss.svg",
+          "sha256": "87ed31df5195f48a8a2d884be4a94aed396e0169b0ad83c45486001bf7a494c1"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_02/gradient_norm",
+      "title": "Seed 42 | Fold 02 | gradient norm",
+      "files": [
+        {
+          "path": "training/seed_42/fold_02/gradient_norm.png",
+          "sha256": "db5a1f6426f4b3d73fa068961bc31583c328cad4f539ce17de1723e17eb71c1f"
+        },
+        {
+          "path": "training/seed_42/fold_02/gradient_norm.svg",
+          "sha256": "1d044aa3ece6983a652f777a465053ca2af3f340e6d4d6b632407c62c5834402"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_02/learning_rate",
+      "title": "Seed 42 | Fold 02 | Learning rate",
+      "files": [
+        {
+          "path": "training/seed_42/fold_02/learning_rate.png",
+          "sha256": "06c4d34bbaa98584d58368d2bd90e8447f6869678dae4a24538e121dfd352229"
+        },
+        {
+          "path": "training/seed_42/fold_02/learning_rate.svg",
+          "sha256": "76415856153bbefdb9822a302d59f9bcc5373f9d6aba5c271810eedbc5710da4"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_02/macro_f1_gap",
+      "title": "Seed 42 | Fold 02 | Train-validation gap",
+      "files": [
+        {
+          "path": "training/seed_42/fold_02/macro_f1_gap.png",
+          "sha256": "b3a68fba6803d0d41ffc9dd5a69dea3351718a17201eb206d1d202977c6c50a0"
+        },
+        {
+          "path": "training/seed_42/fold_02/macro_f1_gap.svg",
+          "sha256": "e460719a3da965a3c9197df90e824ab78a996af5e98a06e4e6c9c7d86b901567"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_02/epoch_duration",
+      "title": "Seed 42 | Fold 02 | Epoch duration",
+      "files": [
+        {
+          "path": "training/seed_42/fold_02/epoch_duration.png",
+          "sha256": "c8ae1efe76a403c175e50e8d81336a2761b5db92675e3a70c74a06128daac454"
+        },
+        {
+          "path": "training/seed_42/fold_02/epoch_duration.svg",
+          "sha256": "8a2b68a2fa259ba4e97593ba1e53a3f54e8cecc23e57df518e651649fecf80c6"
+        }
+      ]
+    },
+    {
+      "figure": "confusion_matrices/seed_42/fold_02/raw",
+      "title": "Seed 42 | Fold 02 | Test confusion matrix",
+      "files": [
+        {
+          "path": "confusion_matrices/seed_42/fold_02/raw.png",
+          "sha256": "562b21b0f0f16b3515fd23596f52692b06843f75fe1b60b5ba331e07da104cd1"
+        },
+        {
+          "path": "confusion_matrices/seed_42/fold_02/raw.svg",
+          "sha256": "85c048d67f5c33bcc20087dd029eb0a46fe96e01f9fcbd7a7c5c6485e942c23c"
+        }
+      ]
+    },
+    {
+      "figure": "confusion_matrices/seed_42/fold_02/normalized",
+      "title": "Seed 42 | Fold 02 | Test row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "confusion_matrices/seed_42/fold_02/normalized.png",
+          "sha256": "72eecb92197bfeac0b956bf7868f1e806d1ec7ce47fcff549af290a4c1e2b9c6"
+        },
+        {
+          "path": "confusion_matrices/seed_42/fold_02/normalized.svg",
+          "sha256": "93508f8621fd96e27bd377a98bf3a26d93ea08e5533324075769e6406a3f4ed4"
+        }
+      ]
+    },
+    {
+      "figure": "class_metrics/seed_42/fold_02/precision_recall_f1",
+      "title": "Seed 42 | Fold 02 | Test | Per-class performance",
+      "files": [
+        {
+          "path": "class_metrics/seed_42/fold_02/precision_recall_f1.png",
+          "sha256": "8c50d974c830a81e85fcd47fdf44a4ca4b7955eece40d2e744f8f736260112bc"
+        },
+        {
+          "path": "class_metrics/seed_42/fold_02/precision_recall_f1.svg",
+          "sha256": "965214685790b33d52acf478ce710e0d01c0108c955afdd2a89d8bab43fa3e73"
+        }
+      ]
+    },
+    {
+      "figure": "class_metrics/seed_42/fold_02/label_distribution",
+      "title": "Seed 42 | Fold 02 | Test | Label distribution",
+      "files": [
+        {
+          "path": "class_metrics/seed_42/fold_02/label_distribution.png",
+          "sha256": "5e667866f6bb19d0983cce6b9bd79b513da2846ac70650ff94594a9883050067"
+        },
+        {
+          "path": "class_metrics/seed_42/fold_02/label_distribution.svg",
+          "sha256": "6002118f2c218e309fd950af5bceda2d8d4bf63a4ae15357b2235daa3de726e9"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_03/loss",
+      "title": "Seed 42 | Fold 03 | Train vs validation loss",
+      "files": [
+        {
+          "path": "training/seed_42/fold_03/loss.png",
+          "sha256": "cd1777912e79d5650440250fe78bd4b293c875da6823a34ed9454faf5d8c4603"
+        },
+        {
+          "path": "training/seed_42/fold_03/loss.svg",
+          "sha256": "263244d755942fc9408992303f762bb48428e7133ef39dafb6a729f1a697da83"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_03/accuracy",
+      "title": "Seed 42 | Fold 03 | Train vs validation accuracy",
+      "files": [
+        {
+          "path": "training/seed_42/fold_03/accuracy.png",
+          "sha256": "a174875ea9b07e07a69945f5cfa3cee0228d4313a253d088d27772f92e50e1e8"
+        },
+        {
+          "path": "training/seed_42/fold_03/accuracy.svg",
+          "sha256": "94f1d7145eca3d6c1ba41158de39a3fd6901490f5559fdb74c2199b926885064"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_03/macro_f1",
+      "title": "Seed 42 | Fold 03 | Train vs validation macro f1",
+      "files": [
+        {
+          "path": "training/seed_42/fold_03/macro_f1.png",
+          "sha256": "252a5448ed2cb1c65b96dfba9159323b52394aecc0396afba486d8b0fc5bcee3"
+        },
+        {
+          "path": "training/seed_42/fold_03/macro_f1.svg",
+          "sha256": "f128a097c14de9e5dcbc12f10dae5a3908f9b60fba6ec1047221413681e3dceb"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_03/balanced_accuracy",
+      "title": "Seed 42 | Fold 03 | Train vs validation balanced accuracy",
+      "files": [
+        {
+          "path": "training/seed_42/fold_03/balanced_accuracy.png",
+          "sha256": "ebe1866f45d356252a978308772efc51f4bb2318f1c16adac866620a269581f3"
+        },
+        {
+          "path": "training/seed_42/fold_03/balanced_accuracy.svg",
+          "sha256": "1d98f1cd63a2e6840eeb10b3ffd1d7263738f1b7df9a6632d5f149e86631d0b9"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_03/stress_recall",
+      "title": "Seed 42 | Fold 03 | Train vs validation stress recall",
+      "files": [
+        {
+          "path": "training/seed_42/fold_03/stress_recall.png",
+          "sha256": "57e840441eafe5bae711733dd2ca2bfd1d8a16dcac315da0b770a20c2ae5568d"
+        },
+        {
+          "path": "training/seed_42/fold_03/stress_recall.svg",
+          "sha256": "8a7aa1e47963207bf9a5d999e3bcbe00bcbe391fbd010026e9c5bc228df7f5f0"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_03/validation_subject_macro_f1",
+      "title": "Seed 42 | Fold 03 | Validation subject-mean Macro-F1",
+      "files": [
+        {
+          "path": "training/seed_42/fold_03/validation_subject_macro_f1.png",
+          "sha256": "57f13040875d63ffdb145f9c2a792ff88a894ac164add94b74bbb63b6b36433a"
+        },
+        {
+          "path": "training/seed_42/fold_03/validation_subject_macro_f1.svg",
+          "sha256": "a70e55ce629d9935848670f517e29d7acc1844b8a55efa41a40d8ec570d6a0bb"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_03/batch_loss",
+      "title": "Seed 42 | Fold 03 | batch loss",
+      "files": [
+        {
+          "path": "training/seed_42/fold_03/batch_loss.png",
+          "sha256": "3ae07ac3a27f1fae98692eb0cfcbceb251b6b6e41e3e50ab98e8b75341855aac"
+        },
+        {
+          "path": "training/seed_42/fold_03/batch_loss.svg",
+          "sha256": "ac84fd55b666e21f447bfbcb82fd9fd4ebc530eb6b3a6095652647c780d4288a"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_03/gradient_norm",
+      "title": "Seed 42 | Fold 03 | gradient norm",
+      "files": [
+        {
+          "path": "training/seed_42/fold_03/gradient_norm.png",
+          "sha256": "913f2869008f251ff9c809c51ddfd80a34d36150605e2c23c37f6e2077ac4f59"
+        },
+        {
+          "path": "training/seed_42/fold_03/gradient_norm.svg",
+          "sha256": "e1bcf2171749c705aa47cf61acafb4bf8194d92f70bda5f19c5cc2b297370c9c"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_03/learning_rate",
+      "title": "Seed 42 | Fold 03 | Learning rate",
+      "files": [
+        {
+          "path": "training/seed_42/fold_03/learning_rate.png",
+          "sha256": "791adc7d54c2cb9c45561a2022dda13b663a73cd642c2e0ab6312a6a7368e0b3"
+        },
+        {
+          "path": "training/seed_42/fold_03/learning_rate.svg",
+          "sha256": "cbee26e991857464dfe3f0e9db83ab9b7426d0971cf22d77c3e4877bb0e82f7b"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_03/macro_f1_gap",
+      "title": "Seed 42 | Fold 03 | Train-validation gap",
+      "files": [
+        {
+          "path": "training/seed_42/fold_03/macro_f1_gap.png",
+          "sha256": "284f85ccc4a611252ca7c0ac20d96af582e80b748f377b56de9395d1ba156be8"
+        },
+        {
+          "path": "training/seed_42/fold_03/macro_f1_gap.svg",
+          "sha256": "038e1324a44a79e213ae492e81de66e912a3db44c7c1368ef8636ae9187ee5df"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_03/epoch_duration",
+      "title": "Seed 42 | Fold 03 | Epoch duration",
+      "files": [
+        {
+          "path": "training/seed_42/fold_03/epoch_duration.png",
+          "sha256": "6b7fe8494af26df8a6c2d7446eb49a334b21108c2e6c6d11bd82128bd5550b4d"
+        },
+        {
+          "path": "training/seed_42/fold_03/epoch_duration.svg",
+          "sha256": "c37cd5080a5fd7338200d70650b40cac1d8765db90e21a08339ee0ac5f1f831f"
+        }
+      ]
+    },
+    {
+      "figure": "confusion_matrices/seed_42/fold_03/raw",
+      "title": "Seed 42 | Fold 03 | Test confusion matrix",
+      "files": [
+        {
+          "path": "confusion_matrices/seed_42/fold_03/raw.png",
+          "sha256": "85de0a90fa88b019b3960c4bb81740f98f559b4492510407c1a57e020aac05c4"
+        },
+        {
+          "path": "confusion_matrices/seed_42/fold_03/raw.svg",
+          "sha256": "f8b93b045516a33d1d6683a8e48ef2267362ffb433fd0022c9423d646233edd1"
+        }
+      ]
+    },
+    {
+      "figure": "confusion_matrices/seed_42/fold_03/normalized",
+      "title": "Seed 42 | Fold 03 | Test row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "confusion_matrices/seed_42/fold_03/normalized.png",
+          "sha256": "5bcd7be192414e98e5b3d3a762c078f9daa9b7f11a492dc9453e1fa72e534146"
+        },
+        {
+          "path": "confusion_matrices/seed_42/fold_03/normalized.svg",
+          "sha256": "eaf06f723107bf29606d54a9395fb7a968805ffafdcd6d8be90fd9654b92346c"
+        }
+      ]
+    },
+    {
+      "figure": "class_metrics/seed_42/fold_03/precision_recall_f1",
+      "title": "Seed 42 | Fold 03 | Test | Per-class performance",
+      "files": [
+        {
+          "path": "class_metrics/seed_42/fold_03/precision_recall_f1.png",
+          "sha256": "532b2cc4fef46080d2e9e752b74207ca49116b4b157efb4c8819263756d2d4b7"
+        },
+        {
+          "path": "class_metrics/seed_42/fold_03/precision_recall_f1.svg",
+          "sha256": "7379c335a79e7105dc8a2a9be3c271adf4705ca7ea8e8ce53aec1c69e4165659"
+        }
+      ]
+    },
+    {
+      "figure": "class_metrics/seed_42/fold_03/label_distribution",
+      "title": "Seed 42 | Fold 03 | Test | Label distribution",
+      "files": [
+        {
+          "path": "class_metrics/seed_42/fold_03/label_distribution.png",
+          "sha256": "95b32df25c3dac657525afef1271628a340a0c7007e92d3238e0984be0e896a1"
+        },
+        {
+          "path": "class_metrics/seed_42/fold_03/label_distribution.svg",
+          "sha256": "0b6a38d6818bd81fe49dfc5d90b99e8c8447b88feda2b876462d708c2a386516"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_04/loss",
+      "title": "Seed 42 | Fold 04 | Train vs validation loss",
+      "files": [
+        {
+          "path": "training/seed_42/fold_04/loss.png",
+          "sha256": "94b101b8a55abcb4ed432f16bdc372605b799c233aa6fb2627028b5fea63983a"
+        },
+        {
+          "path": "training/seed_42/fold_04/loss.svg",
+          "sha256": "48ee082f22c787ffe6485fc5a03fce83f494fb8c840713d68e4151865541e344"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_04/accuracy",
+      "title": "Seed 42 | Fold 04 | Train vs validation accuracy",
+      "files": [
+        {
+          "path": "training/seed_42/fold_04/accuracy.png",
+          "sha256": "39ec23878735076b73b749232e8fdba23b59ae730dd448ba3b1710a654ac09c1"
+        },
+        {
+          "path": "training/seed_42/fold_04/accuracy.svg",
+          "sha256": "6f63a3c24364ba960d38523736d3ff8cfb14dba9477b399d3b1af04c51487847"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_04/macro_f1",
+      "title": "Seed 42 | Fold 04 | Train vs validation macro f1",
+      "files": [
+        {
+          "path": "training/seed_42/fold_04/macro_f1.png",
+          "sha256": "65d397fb261829d29e283ebc7740cdb409d2f7037f753866685d5cb590f316b5"
+        },
+        {
+          "path": "training/seed_42/fold_04/macro_f1.svg",
+          "sha256": "c4017d641e7b1b22e53fb7dd2b483a9129d72db91cee6f6e71b2bd470bfd6a28"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_04/balanced_accuracy",
+      "title": "Seed 42 | Fold 04 | Train vs validation balanced accuracy",
+      "files": [
+        {
+          "path": "training/seed_42/fold_04/balanced_accuracy.png",
+          "sha256": "eb8d1384ae7670d9dd2c433892bb4429b21678c42ee9c2313dd510e4b6942193"
+        },
+        {
+          "path": "training/seed_42/fold_04/balanced_accuracy.svg",
+          "sha256": "1c3e23f1932b2698f89cff338b30309167072af528e77a4f51917d2198bd9a70"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_04/stress_recall",
+      "title": "Seed 42 | Fold 04 | Train vs validation stress recall",
+      "files": [
+        {
+          "path": "training/seed_42/fold_04/stress_recall.png",
+          "sha256": "5e6e748d1a8cd8c7ac89497d7faf0ff805ef825ca6c066d4056445284da2b069"
+        },
+        {
+          "path": "training/seed_42/fold_04/stress_recall.svg",
+          "sha256": "54a8b421c89e242018663651df43c726cec1e336428382870763d13964313c24"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_04/validation_subject_macro_f1",
+      "title": "Seed 42 | Fold 04 | Validation subject-mean Macro-F1",
+      "files": [
+        {
+          "path": "training/seed_42/fold_04/validation_subject_macro_f1.png",
+          "sha256": "0af2fd63de1df7c397a940229c4e26f0cdb0f6ef80144f226186debb96e9a60c"
+        },
+        {
+          "path": "training/seed_42/fold_04/validation_subject_macro_f1.svg",
+          "sha256": "254979797cfbc47b3246790e4f22dfa564ba6ec1b656ede231483842312e5cc2"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_04/batch_loss",
+      "title": "Seed 42 | Fold 04 | batch loss",
+      "files": [
+        {
+          "path": "training/seed_42/fold_04/batch_loss.png",
+          "sha256": "45362e892616f34ca1b77a078d895c283cfdb98d7b29971bea686c3cdbe2cefb"
+        },
+        {
+          "path": "training/seed_42/fold_04/batch_loss.svg",
+          "sha256": "b2e1c9f119e21764adf338129d12d66b035e5fb9bf4523253d07ac4dd655c73a"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_04/gradient_norm",
+      "title": "Seed 42 | Fold 04 | gradient norm",
+      "files": [
+        {
+          "path": "training/seed_42/fold_04/gradient_norm.png",
+          "sha256": "9848f974a0a35d2a9a0a8598cd1a5f98c9ff1ce1cf8e6ea432259bddbb936e30"
+        },
+        {
+          "path": "training/seed_42/fold_04/gradient_norm.svg",
+          "sha256": "e74e6d67a67ddac10a455977b230abc671ad8774584948841cb6273ce4961f1a"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_04/learning_rate",
+      "title": "Seed 42 | Fold 04 | Learning rate",
+      "files": [
+        {
+          "path": "training/seed_42/fold_04/learning_rate.png",
+          "sha256": "0079916bda955f2850b6f25c2b9ce4d426fc99650f1b2bb0aa8664c107736ee4"
+        },
+        {
+          "path": "training/seed_42/fold_04/learning_rate.svg",
+          "sha256": "ab9da139c50f74eee83bd9936539cc9d6e160bcffa5d8fc23e742b6ba8233a3a"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_04/macro_f1_gap",
+      "title": "Seed 42 | Fold 04 | Train-validation gap",
+      "files": [
+        {
+          "path": "training/seed_42/fold_04/macro_f1_gap.png",
+          "sha256": "7ba38462df1bb79cdba35e880b1a71e5331a3252cce2d009891b4e0275dd197b"
+        },
+        {
+          "path": "training/seed_42/fold_04/macro_f1_gap.svg",
+          "sha256": "f4f675e4b1b3d2ab62dbe705eba6fb12d92125be9391f14ca6969e506968b42d"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_04/epoch_duration",
+      "title": "Seed 42 | Fold 04 | Epoch duration",
+      "files": [
+        {
+          "path": "training/seed_42/fold_04/epoch_duration.png",
+          "sha256": "642c7d7f227f5f9e10a5d55327cc835bc42fb362bf88444302ddd761f65e2d92"
+        },
+        {
+          "path": "training/seed_42/fold_04/epoch_duration.svg",
+          "sha256": "b16b16995ab5c7510b564175aa19e743086f76fec42ffa64dc971dbec962c952"
+        }
+      ]
+    },
+    {
+      "figure": "confusion_matrices/seed_42/fold_04/raw",
+      "title": "Seed 42 | Fold 04 | Test confusion matrix",
+      "files": [
+        {
+          "path": "confusion_matrices/seed_42/fold_04/raw.png",
+          "sha256": "479c249f651669da85fae78bb5642b2752fb6244a8dc552756f9ddd9af5c36f0"
+        },
+        {
+          "path": "confusion_matrices/seed_42/fold_04/raw.svg",
+          "sha256": "0132657597cb931562bfa63541213e06365c021928ce726c408aa1d3da8c0e42"
+        }
+      ]
+    },
+    {
+      "figure": "confusion_matrices/seed_42/fold_04/normalized",
+      "title": "Seed 42 | Fold 04 | Test row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "confusion_matrices/seed_42/fold_04/normalized.png",
+          "sha256": "d3e7f3d7c6506591d46377052ceb5815411dcf896c163fe4d9994583271d6fe6"
+        },
+        {
+          "path": "confusion_matrices/seed_42/fold_04/normalized.svg",
+          "sha256": "eddeb4c3374c7315f8e8edc80afe58f435e7085109568019acc8e2c10ed0e520"
+        }
+      ]
+    },
+    {
+      "figure": "class_metrics/seed_42/fold_04/precision_recall_f1",
+      "title": "Seed 42 | Fold 04 | Test | Per-class performance",
+      "files": [
+        {
+          "path": "class_metrics/seed_42/fold_04/precision_recall_f1.png",
+          "sha256": "dc0b5fdf3f995ab623a4836f0ec8da2bc4f47b9c77f9111b01bb47466957f794"
+        },
+        {
+          "path": "class_metrics/seed_42/fold_04/precision_recall_f1.svg",
+          "sha256": "978462907918533540a850a4f5aa7e603045b080408daf3ea37e0f9e26e1c839"
+        }
+      ]
+    },
+    {
+      "figure": "class_metrics/seed_42/fold_04/label_distribution",
+      "title": "Seed 42 | Fold 04 | Test | Label distribution",
+      "files": [
+        {
+          "path": "class_metrics/seed_42/fold_04/label_distribution.png",
+          "sha256": "813d8c606d340820a433888e86a081bf3b076d2e50b60e87a36918cf2d4d65d5"
+        },
+        {
+          "path": "class_metrics/seed_42/fold_04/label_distribution.svg",
+          "sha256": "67036ddc9bc11cde8553d8d52b131746657f3896d9540671cbc6882fb258ec3d"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_05/loss",
+      "title": "Seed 42 | Fold 05 | Train vs validation loss",
+      "files": [
+        {
+          "path": "training/seed_42/fold_05/loss.png",
+          "sha256": "74a1940cf8c77a5bd818f3c8e5546149c12a8343eb4b5fae69ae21d55b070d70"
+        },
+        {
+          "path": "training/seed_42/fold_05/loss.svg",
+          "sha256": "a520ddcc7a0a15a8ac9f14c350566928a70f13ad4d4892634d7f15918c00798c"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_05/accuracy",
+      "title": "Seed 42 | Fold 05 | Train vs validation accuracy",
+      "files": [
+        {
+          "path": "training/seed_42/fold_05/accuracy.png",
+          "sha256": "afb15a68aac9c04cc01b72f27ae9730f2731ee1090072137ba4726dca9ba6f00"
+        },
+        {
+          "path": "training/seed_42/fold_05/accuracy.svg",
+          "sha256": "1fb4734d33dd5d868f00d0b0fd45f3d2d9bed7a3e2f8969ff981c1d8b0371183"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_05/macro_f1",
+      "title": "Seed 42 | Fold 05 | Train vs validation macro f1",
+      "files": [
+        {
+          "path": "training/seed_42/fold_05/macro_f1.png",
+          "sha256": "b1beb1b652f1f70c5c94936bb9228a70b6b2220c38cecfd84f0ec80e57e89114"
+        },
+        {
+          "path": "training/seed_42/fold_05/macro_f1.svg",
+          "sha256": "03002074e7a975bda48658be46b46fc74129fd79491e47dddf1e4dffc863f478"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_05/balanced_accuracy",
+      "title": "Seed 42 | Fold 05 | Train vs validation balanced accuracy",
+      "files": [
+        {
+          "path": "training/seed_42/fold_05/balanced_accuracy.png",
+          "sha256": "ae9eabff58138919c6ae5912dd273dc714c45c2fcfc04f675ee4e28634611b04"
+        },
+        {
+          "path": "training/seed_42/fold_05/balanced_accuracy.svg",
+          "sha256": "f66773fdad751ef46724eb4cf4f2b2c3b944f7c8779fe16332c9fcf0342c7470"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_05/stress_recall",
+      "title": "Seed 42 | Fold 05 | Train vs validation stress recall",
+      "files": [
+        {
+          "path": "training/seed_42/fold_05/stress_recall.png",
+          "sha256": "9f22f6704bf16feccce19bcff3bc97643b8d0fcd0a9357f5f9535397d2c06475"
+        },
+        {
+          "path": "training/seed_42/fold_05/stress_recall.svg",
+          "sha256": "9381e054bd3aeb99c237e0d019ee722a5b640fa3509146cf8ba631d1b25d36cc"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_05/validation_subject_macro_f1",
+      "title": "Seed 42 | Fold 05 | Validation subject-mean Macro-F1",
+      "files": [
+        {
+          "path": "training/seed_42/fold_05/validation_subject_macro_f1.png",
+          "sha256": "2cf05cda1d90bfabb14b95499cb5c4856368c0b8aa474e62d9d32ae2a3eecb03"
+        },
+        {
+          "path": "training/seed_42/fold_05/validation_subject_macro_f1.svg",
+          "sha256": "80702a103c5609f3977f020f432763e07af23545e7d77d1981e2ccd03f86b958"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_05/batch_loss",
+      "title": "Seed 42 | Fold 05 | batch loss",
+      "files": [
+        {
+          "path": "training/seed_42/fold_05/batch_loss.png",
+          "sha256": "70287e998f0d37da799fbc585f325f88f73b2faa3de082380236424bb8b48395"
+        },
+        {
+          "path": "training/seed_42/fold_05/batch_loss.svg",
+          "sha256": "7af5753a457516ee3549df8205a8da4026dd73fdd5ffd483f40a5b0a429dd8d1"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_05/gradient_norm",
+      "title": "Seed 42 | Fold 05 | gradient norm",
+      "files": [
+        {
+          "path": "training/seed_42/fold_05/gradient_norm.png",
+          "sha256": "36dd70bfa86c45a26745fd2a2d2fdae81b71da15829ede73591875396c5c2c8f"
+        },
+        {
+          "path": "training/seed_42/fold_05/gradient_norm.svg",
+          "sha256": "8c36141e2b18d4b73f58775adee4fd480e07be2e3424f671155bd95bdf54dee5"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_05/learning_rate",
+      "title": "Seed 42 | Fold 05 | Learning rate",
+      "files": [
+        {
+          "path": "training/seed_42/fold_05/learning_rate.png",
+          "sha256": "5a49052bf30ff3167353394676eb521f857a1af5d85d405ae2ea438767cadc05"
+        },
+        {
+          "path": "training/seed_42/fold_05/learning_rate.svg",
+          "sha256": "125347cbeac34f2f85fea0438bf6bcf420ae1f31a0b67fc91ae53030efcb4106"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_05/macro_f1_gap",
+      "title": "Seed 42 | Fold 05 | Train-validation gap",
+      "files": [
+        {
+          "path": "training/seed_42/fold_05/macro_f1_gap.png",
+          "sha256": "e3d1d16231e11e1cba7dd62a1d255f55ce2c01c7acf73f738e84835d61bfc13a"
+        },
+        {
+          "path": "training/seed_42/fold_05/macro_f1_gap.svg",
+          "sha256": "be2d5446939a2d9d30c8650f06363a037e7ecbc7fd906632bdbbdd341d0252d3"
+        }
+      ]
+    },
+    {
+      "figure": "training/seed_42/fold_05/epoch_duration",
+      "title": "Seed 42 | Fold 05 | Epoch duration",
+      "files": [
+        {
+          "path": "training/seed_42/fold_05/epoch_duration.png",
+          "sha256": "e3b3e75c9cb2df8dca893133ff7e48f5e26086e7dc0a29b557058d8fe28b49fa"
+        },
+        {
+          "path": "training/seed_42/fold_05/epoch_duration.svg",
+          "sha256": "2db6e8c014ead0b53c331b971af0c7fafb1cb6d7ff0939414c8afc1ec2d2c3f6"
+        }
+      ]
+    },
+    {
+      "figure": "confusion_matrices/seed_42/fold_05/raw",
+      "title": "Seed 42 | Fold 05 | Test confusion matrix",
+      "files": [
+        {
+          "path": "confusion_matrices/seed_42/fold_05/raw.png",
+          "sha256": "38e955a773979bdcf4eaeda51a5df86584ba6d9ca68528a3c8abb1433db289cf"
+        },
+        {
+          "path": "confusion_matrices/seed_42/fold_05/raw.svg",
+          "sha256": "ce3485c26e589a10eb8579aadba84d6da090a7951e9d369c44f121f0cd325ae3"
+        }
+      ]
+    },
+    {
+      "figure": "confusion_matrices/seed_42/fold_05/normalized",
+      "title": "Seed 42 | Fold 05 | Test row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "confusion_matrices/seed_42/fold_05/normalized.png",
+          "sha256": "0beb892a59efdf4752e470eed9ec3c47ffa5b80479ecdba6e0bf6ed8c7d38dd3"
+        },
+        {
+          "path": "confusion_matrices/seed_42/fold_05/normalized.svg",
+          "sha256": "f37248803496617ad964020005122c2e01e2360f3cd8d4886540d0fa510f68b6"
+        }
+      ]
+    },
+    {
+      "figure": "class_metrics/seed_42/fold_05/precision_recall_f1",
+      "title": "Seed 42 | Fold 05 | Test | Per-class performance",
+      "files": [
+        {
+          "path": "class_metrics/seed_42/fold_05/precision_recall_f1.png",
+          "sha256": "36dae2e46dec7832b9a27b8407e06595de76521fe584cc3d5af6e35939abc6a0"
+        },
+        {
+          "path": "class_metrics/seed_42/fold_05/precision_recall_f1.svg",
+          "sha256": "46dde4298f4d3633bd6c31706c911f1ec69f6ece0ae01d949a8c7806fc3b9168"
+        }
+      ]
+    },
+    {
+      "figure": "class_metrics/seed_42/fold_05/label_distribution",
+      "title": "Seed 42 | Fold 05 | Test | Label distribution",
+      "files": [
+        {
+          "path": "class_metrics/seed_42/fold_05/label_distribution.png",
+          "sha256": "333c29d08a27675efba29f7c47b115318be6295c47a98e7a50015fddba281c9f"
+        },
+        {
+          "path": "class_metrics/seed_42/fold_05/label_distribution.svg",
+          "sha256": "2793d0850c0db18fd9a33213d278ad1edb6160a099d750bd9cbf6db0703a757c"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S2/confusion_raw",
+      "title": "Seed 42 | OOF test | S2 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S2/confusion_raw.png",
+          "sha256": "dce8c4039a39e60938eb581599514bf744cc86fc8026eb0fac45ccceabe8fc19"
+        },
+        {
+          "path": "subject_metrics/seed_42/S2/confusion_raw.svg",
+          "sha256": "b94f26eb454378b0bc9f7149d1a526664a981736a75f68c4c58b7dc839dcdba9"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S2/confusion_normalized",
+      "title": "Seed 42 | OOF test | S2 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S2/confusion_normalized.png",
+          "sha256": "719b75cbd6acaf607981c998f98ca0739ed0d41592379c5d6186717a1e81becd"
+        },
+        {
+          "path": "subject_metrics/seed_42/S2/confusion_normalized.svg",
+          "sha256": "2e6626624f2bb243c16971e60907ef4aff32dffcde1d27b4e0cda893133996dd"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S3/confusion_raw",
+      "title": "Seed 42 | OOF test | S3 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S3/confusion_raw.png",
+          "sha256": "53c9f4b14901f5b4b005c86554e67f61a6d01db9b65ee852524c6590a75a96c0"
+        },
+        {
+          "path": "subject_metrics/seed_42/S3/confusion_raw.svg",
+          "sha256": "3275088eef2aa4c222fa3ed468298d244f08f9725fa2f9f1346bb1f56297e418"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S3/confusion_normalized",
+      "title": "Seed 42 | OOF test | S3 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S3/confusion_normalized.png",
+          "sha256": "98e7799a173fdea425384700f8e2b9a96ae37622024132e8bb3e80e189bc5cc0"
+        },
+        {
+          "path": "subject_metrics/seed_42/S3/confusion_normalized.svg",
+          "sha256": "081e021630bf9cc636443b6a33e2989b19bd406ab08cc5fe170fb6b8fde3af9a"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S4/confusion_raw",
+      "title": "Seed 42 | OOF test | S4 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S4/confusion_raw.png",
+          "sha256": "5e11aa131a5def028ec2af9aac76b6d5753e90ea7effd5e717f54f838388db31"
+        },
+        {
+          "path": "subject_metrics/seed_42/S4/confusion_raw.svg",
+          "sha256": "a547e7f6fcea5f364ee4fdce73294f99c31ed3edcf0fe7dbe47883f3cf5f8457"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S4/confusion_normalized",
+      "title": "Seed 42 | OOF test | S4 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S4/confusion_normalized.png",
+          "sha256": "f2fba7e37ca3f6910ba6eaa4e5c4e873c10e7536274312933ce80dfa65cf2401"
+        },
+        {
+          "path": "subject_metrics/seed_42/S4/confusion_normalized.svg",
+          "sha256": "907bfd6ac73220afa39451113577f8928af9ade9ae76e225d0995bcaeac6e5ec"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S5/confusion_raw",
+      "title": "Seed 42 | OOF test | S5 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S5/confusion_raw.png",
+          "sha256": "914f44d1bbe75071b66e8e5a83412ba5259ffe2b30549dd582669bd21f0a06e1"
+        },
+        {
+          "path": "subject_metrics/seed_42/S5/confusion_raw.svg",
+          "sha256": "4f7216b577ab10cbf53072598fd376f5804837b8b092bd172ee039850000bb13"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S5/confusion_normalized",
+      "title": "Seed 42 | OOF test | S5 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S5/confusion_normalized.png",
+          "sha256": "c55287cbbfcfa2b8e0ccabee2ec6a91e53c8f553757ff600c4a24ffcc5e217ce"
+        },
+        {
+          "path": "subject_metrics/seed_42/S5/confusion_normalized.svg",
+          "sha256": "028bd492c2b4d98bf9e166503c42a0fa5c35605e3c0545481418acf80358ef3d"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S6/confusion_raw",
+      "title": "Seed 42 | OOF test | S6 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S6/confusion_raw.png",
+          "sha256": "3c1f9d6d01445d8d7e8ac7514122effb646b0f988d53ad9a33ea244426ef10d7"
+        },
+        {
+          "path": "subject_metrics/seed_42/S6/confusion_raw.svg",
+          "sha256": "7b9e30ec042d9a8e496a40f1c0909a4f92f17f9ab18424d13427b6eddc31c68b"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S6/confusion_normalized",
+      "title": "Seed 42 | OOF test | S6 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S6/confusion_normalized.png",
+          "sha256": "b61ff8e1e3eadec4674fee05cb6209847d2859bfb47b5394d1431e3940f6b430"
+        },
+        {
+          "path": "subject_metrics/seed_42/S6/confusion_normalized.svg",
+          "sha256": "6b8e3948e76cd9e2c01d87a2989bc6056f29977d3f07913718ed55618c44082e"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S7/confusion_raw",
+      "title": "Seed 42 | OOF test | S7 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S7/confusion_raw.png",
+          "sha256": "77599a8188670c52d7c12e81c78cc923cab65d7872ec26d668ab67d01f60fa88"
+        },
+        {
+          "path": "subject_metrics/seed_42/S7/confusion_raw.svg",
+          "sha256": "e75b75a73c4732e7e7075095bd337e1cf1e703986be327f568821ca83e681eef"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S7/confusion_normalized",
+      "title": "Seed 42 | OOF test | S7 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S7/confusion_normalized.png",
+          "sha256": "ae0f1b328ee9e52d4807aa6fe06615693c589141378c7dfe618a0909afff6385"
+        },
+        {
+          "path": "subject_metrics/seed_42/S7/confusion_normalized.svg",
+          "sha256": "47469d94182e447f433d7d1ed25cd617e1a4f8314e32edce191364ff9c036f69"
+        }
+      ]
+    },
+    {
+      "figure": "error_analysis/seed_42/S8/confusion_raw",
+      "title": "Seed 42 | OOF test | S8 confusion matrix",
+      "files": [
+        {
+          "path": "error_analysis/seed_42/S8/confusion_raw.png",
+          "sha256": "969af2d5f113720215243edf35ba2248605322509d99f8f768ba5afdb07a7fe8"
+        },
+        {
+          "path": "error_analysis/seed_42/S8/confusion_raw.svg",
+          "sha256": "5a62fa630bc3135e09747e9219afe77d27d859320b5da88d2c44e03e4f745435"
+        }
+      ]
+    },
+    {
+      "figure": "error_analysis/seed_42/S8/confusion_normalized",
+      "title": "Seed 42 | OOF test | S8 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "error_analysis/seed_42/S8/confusion_normalized.png",
+          "sha256": "0ae49e9054b2711a304e9f297094f71ea7bf729928b1ea5065764f0990751b63"
+        },
+        {
+          "path": "error_analysis/seed_42/S8/confusion_normalized.svg",
+          "sha256": "230407296357c5fef564b70d27bcb26037513ea84a2eec5b46e43c03a0248a9b"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S9/confusion_raw",
+      "title": "Seed 42 | OOF test | S9 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S9/confusion_raw.png",
+          "sha256": "09e1263f7801856938e510dd7f4926f930cca486a35d2a93e5f26501a65f4b17"
+        },
+        {
+          "path": "subject_metrics/seed_42/S9/confusion_raw.svg",
+          "sha256": "272e2aa50ccfeb0cbae90afabc5268072f8665f862d6c30e5ae87659a23a6709"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S9/confusion_normalized",
+      "title": "Seed 42 | OOF test | S9 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S9/confusion_normalized.png",
+          "sha256": "cd7f6d1cf1f7fe8f33698664f2091ed0fe4b24e90988cb7f31920b3d999f07a9"
+        },
+        {
+          "path": "subject_metrics/seed_42/S9/confusion_normalized.svg",
+          "sha256": "8eba01c73e0ef617995226937d4aa4d98c9947df01e678fe63bc7460662cba47"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S10/confusion_raw",
+      "title": "Seed 42 | OOF test | S10 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S10/confusion_raw.png",
+          "sha256": "3102a5d63a43fce992461ce4c8ea4abc9a4789fb96adbe6784b7e8e7f95d1c01"
+        },
+        {
+          "path": "subject_metrics/seed_42/S10/confusion_raw.svg",
+          "sha256": "41fcade7a043c544fba51772744ac497342bfee1a49c798468badb0bd112f1e5"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S10/confusion_normalized",
+      "title": "Seed 42 | OOF test | S10 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S10/confusion_normalized.png",
+          "sha256": "14f602263bf0cd1c647ff851de071bad2c3d8ceb2a24c4da567eca3b90dc14d7"
+        },
+        {
+          "path": "subject_metrics/seed_42/S10/confusion_normalized.svg",
+          "sha256": "16fdd09d5fbdda0c686a02b6a55ba9781b4010c6505ae35dfb7de821aa45229e"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S11/confusion_raw",
+      "title": "Seed 42 | OOF test | S11 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S11/confusion_raw.png",
+          "sha256": "f2611a23255bbfd4b7a8255e37b1933fe5d3f17cf52942aa15987b84aa21c0b4"
+        },
+        {
+          "path": "subject_metrics/seed_42/S11/confusion_raw.svg",
+          "sha256": "0910f4794655fc7233f53d821b071086bc3d2bb51f8ded714849dae5d539bfe7"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S11/confusion_normalized",
+      "title": "Seed 42 | OOF test | S11 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S11/confusion_normalized.png",
+          "sha256": "4076637d82da46bf8d6776c5ae8719b053d6411cab746b3eb2e7e734494d23ba"
+        },
+        {
+          "path": "subject_metrics/seed_42/S11/confusion_normalized.svg",
+          "sha256": "2f100855fecfaedf3a8bd2df3b8a2f51b5d75cc36c15cb95007e97e79fde7c02"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S13/confusion_raw",
+      "title": "Seed 42 | OOF test | S13 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S13/confusion_raw.png",
+          "sha256": "9012cfc414974e7a29f338765e2ca2c467e3afb95673f0227718ab19dea404d1"
+        },
+        {
+          "path": "subject_metrics/seed_42/S13/confusion_raw.svg",
+          "sha256": "59ac406ebcdbb5fad59edec9e4165c8043261275d2c88e73a38843921ee4d276"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S13/confusion_normalized",
+      "title": "Seed 42 | OOF test | S13 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S13/confusion_normalized.png",
+          "sha256": "42a1d5999200bc54f5fac1147d58522162665799804c727bb5bea1e5a081eef3"
+        },
+        {
+          "path": "subject_metrics/seed_42/S13/confusion_normalized.svg",
+          "sha256": "53f1e5d8f5249382f40e8c495745a401b2c7172e607b697ffc97532b5edd1422"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S14/confusion_raw",
+      "title": "Seed 42 | OOF test | S14 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S14/confusion_raw.png",
+          "sha256": "f860087ed987dd7a3dd9c7e24808802dbe729bef53aea50e1172baf9b61e8642"
+        },
+        {
+          "path": "subject_metrics/seed_42/S14/confusion_raw.svg",
+          "sha256": "a2d0f37e1512c5cec46b5f6d97a04de988374d7391c11b17afeaf46299dab7a1"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S14/confusion_normalized",
+      "title": "Seed 42 | OOF test | S14 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S14/confusion_normalized.png",
+          "sha256": "5f4b850242849fc730ac1da9178d1604adea79663a8dd26e09aabf3e6f08622b"
+        },
+        {
+          "path": "subject_metrics/seed_42/S14/confusion_normalized.svg",
+          "sha256": "102dc24bce8b478e09b066e3110e027daf73460a0fe065fddfd811ddcb2a0112"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S15/confusion_raw",
+      "title": "Seed 42 | OOF test | S15 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S15/confusion_raw.png",
+          "sha256": "1ad81dd7e74a260f53e3bf5c6a7dce9a9f478304fb9ed37b902a45e1b8016277"
+        },
+        {
+          "path": "subject_metrics/seed_42/S15/confusion_raw.svg",
+          "sha256": "49879b975d74d0d1c595ebca67813be100b945e28b3c3ea5c50ebe3557090104"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S15/confusion_normalized",
+      "title": "Seed 42 | OOF test | S15 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S15/confusion_normalized.png",
+          "sha256": "23c4ab8a7173518a4296401f18bcfd3c64002b97cd9875df767a93bfd2e54342"
+        },
+        {
+          "path": "subject_metrics/seed_42/S15/confusion_normalized.svg",
+          "sha256": "275f4633e8311a8c0b1669d6833c360bfe8b8235e5a9c2faa0494cb168bcb0e2"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S16/confusion_raw",
+      "title": "Seed 42 | OOF test | S16 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S16/confusion_raw.png",
+          "sha256": "fd39bf061750cd376e358ae0b478fa869625f1aa9b0095da277a84057fd1664c"
+        },
+        {
+          "path": "subject_metrics/seed_42/S16/confusion_raw.svg",
+          "sha256": "bd8b61e51ee57cdfd9a1d80c1b6bc10a1bd35f62000dcface15fa1403f0529d1"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S16/confusion_normalized",
+      "title": "Seed 42 | OOF test | S16 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S16/confusion_normalized.png",
+          "sha256": "68a69b0545aa54cc04af603612c7773c31a4a1566d58d493374d7731318b1d08"
+        },
+        {
+          "path": "subject_metrics/seed_42/S16/confusion_normalized.svg",
+          "sha256": "588f1a4123d9d557fa52320a25791d23ced76a501bec5d47417fdec0216d3ad0"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S17/confusion_raw",
+      "title": "Seed 42 | OOF test | S17 confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S17/confusion_raw.png",
+          "sha256": "ef7e27a0585b8711c445616bff6c9c1bd977c1815686ec213fcdce97fa38a5d1"
+        },
+        {
+          "path": "subject_metrics/seed_42/S17/confusion_raw.svg",
+          "sha256": "92570a815ab93cd3ac28e01aac569f32b38622a0094580f111b75b792879d331"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/S17/confusion_normalized",
+      "title": "Seed 42 | OOF test | S17 row-normalized confusion matrix",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/S17/confusion_normalized.png",
+          "sha256": "d7bb6d4e7bef98e749419a8c68cd66f249b6a9f75dd2b97ed8687f44be3d24af"
+        },
+        {
+          "path": "subject_metrics/seed_42/S17/confusion_normalized.svg",
+          "sha256": "7c60d2f592ed361fde81e7e5909dff602d0526d750a5befc68779f85570aa1c8"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/macro_f1",
+      "title": "Seed 42 | OOF test | Macro-F1 by subject",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/macro_f1.png",
+          "sha256": "1f4e7cb4ad50360e61025ae16e07526a48384b52ccfb3685ed3dd4f97732b641"
+        },
+        {
+          "path": "subject_metrics/seed_42/macro_f1.svg",
+          "sha256": "ecdf212e0f4ae65251623ff909682bdada445af28560b0a0fb33b4aad2a376b2"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/macro_f1",
+      "title": "Seed 42 | OOF test | Macro-F1 by fold",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/macro_f1.png",
+          "sha256": "ee71004a266b778717b3078424e0ab29c69236ade71f3b5b68879bfdfbef1fac"
+        },
+        {
+          "path": "cross_fold/seed_42/macro_f1.svg",
+          "sha256": "1b0f0e6bc648b62b0a08be628863fdf94616171cfc7bd7565974911a8efba82e"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/balanced_accuracy",
+      "title": "Seed 42 | OOF test | Balanced accuracy by subject",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/balanced_accuracy.png",
+          "sha256": "3618e152cca3c7fd37684797f43693e51a529bcd679a38f70cdb8b5c1300a4f1"
+        },
+        {
+          "path": "subject_metrics/seed_42/balanced_accuracy.svg",
+          "sha256": "30bc522861cf799ceb8a0dc1337bdf64e148319a963f16f9db0560c76fff5d01"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/balanced_accuracy",
+      "title": "Seed 42 | OOF test | Balanced accuracy by fold",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/balanced_accuracy.png",
+          "sha256": "ec1c54d49477e04ca404304f9d27199a19d6b60b224bbd897463320bc2eca503"
+        },
+        {
+          "path": "cross_fold/seed_42/balanced_accuracy.svg",
+          "sha256": "e0d814c994689f6905661ace7bf04ddb75852284c7b5c01f81aa8fd897415db2"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/accuracy",
+      "title": "Seed 42 | OOF test | Accuracy by subject",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/accuracy.png",
+          "sha256": "2aae6ddcc10c16d8218f942e4063c1a542a07504fec51e1ed02713352365e73b"
+        },
+        {
+          "path": "subject_metrics/seed_42/accuracy.svg",
+          "sha256": "309ca8efcd1e00452defa1971279aee40bb68a958380bc81d5848e8969d59be6"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/accuracy",
+      "title": "Seed 42 | OOF test | Accuracy by fold",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/accuracy.png",
+          "sha256": "300c7acec1a128afe767a1143a463b5e504393709d89ce008a9ca3c29d45c893"
+        },
+        {
+          "path": "cross_fold/seed_42/accuracy.svg",
+          "sha256": "25742bffa120ace53886dba25921a1f90c20995f1b605a799366b547c732e9c0"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/class_f1_heatmap",
+      "title": "Seed 42 | OOF test | Subject x class F1",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/class_f1_heatmap.png",
+          "sha256": "b233755553b5713edfb1c1caf031b7da1397d816614f516b87d33d0f534f9fdd"
+        },
+        {
+          "path": "subject_metrics/seed_42/class_f1_heatmap.svg",
+          "sha256": "8759bb9a1eb985a9a3c692c5ba18fdee23bfe65dbd0b915e4b6e4b216373668a"
+        }
+      ]
+    },
+    {
+      "figure": "subject_metrics/seed_42/class_f1",
+      "title": "Seed 42 | OOF test | Per-class F1 by subject",
+      "files": [
+        {
+          "path": "subject_metrics/seed_42/class_f1.png",
+          "sha256": "26aa3424a4af811423c126b74806ec080c9db50488400aa7a28cf42c3c0cd9e4"
+        },
+        {
+          "path": "subject_metrics/seed_42/class_f1.svg",
+          "sha256": "083165571a431868336e24782d0bea001ff0859407398ea5cf9cb65ecdf893cb"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/class_f1_heatmap",
+      "title": "Seed 42 | OOF test | Fold x class F1",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/class_f1_heatmap.png",
+          "sha256": "938703f9b8df3584d4e122cc1c707433f901cc9f9872690755dd855e89c8fd77"
+        },
+        {
+          "path": "cross_fold/seed_42/class_f1_heatmap.svg",
+          "sha256": "00e186077e85cfda2b251f84f1ec67ba2991b1dc1ddb5f664552cdacf574aaa1"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/class_f1",
+      "title": "Seed 42 | OOF test | Per-class F1 by fold",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/class_f1.png",
+          "sha256": "6f2c46e99ba1f74e12be1e434c5e7518b2b5d787fdbf263a55465d9e55c8eaff"
+        },
+        {
+          "path": "cross_fold/seed_42/class_f1.svg",
+          "sha256": "2d8837c8c7ddba8fa3f37027ad3c1adab1fcbd1bd61d10fa8b746b35a301bb78"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/metrics_boxplot",
+      "title": "Seed 42 | OOF test | Distribution across 5 folds",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/metrics_boxplot.png",
+          "sha256": "da3f81e1c764b53e96e992c8e1785fbdf012396749674e1f830f243cf66bf115"
+        },
+        {
+          "path": "cross_fold/seed_42/metrics_boxplot.svg",
+          "sha256": "2c38cfd749065234dedae1f4d571f9c7d3f037dd3ce7f055d80dc6ef2256ac88"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/best_epoch",
+      "title": "Seed 42 | Training | Best epoch by fold",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/best_epoch.png",
+          "sha256": "c1e3ef8e2c4d4eb9104dbef511a43b3d7a47b46f733cb6dac96ea52ea9fb1ef4"
+        },
+        {
+          "path": "cross_fold/seed_42/best_epoch.svg",
+          "sha256": "f928fc288d62ed1cfd35049d8afe73925ef77d2321dc570450b1c242a6d5878f"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/completed_epochs",
+      "title": "Seed 42 | Training | Completed epochs by fold",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/completed_epochs.png",
+          "sha256": "8706161caffae47a490da4bac4b9ab7878d6b23c2e9d5557ac15b30fc1b66f69"
+        },
+        {
+          "path": "cross_fold/seed_42/completed_epochs.svg",
+          "sha256": "3577938e30df739566869fca62db7cdb49b5c7fddbf0160d3c580bf4a625931f"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/training_duration_seconds",
+      "title": "Seed 42 | Training | Training duration (seconds) by fold",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/training_duration_seconds.png",
+          "sha256": "647346303852762a0968ae2b37440a639798aff31c2c28c19d080e773ac49a4f"
+        },
+        {
+          "path": "cross_fold/seed_42/training_duration_seconds.svg",
+          "sha256": "8ac57949622b9ddca2e8db2844a7134e424bbf6229611430b55b71e8ad6c26b1"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/aggregate_confusion_raw",
+      "title": "Seed 42 | OOF test | Pooled confusion matrix",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/aggregate_confusion_raw.png",
+          "sha256": "ebd704d0d5344b474a04c1df176d0ddeb7020de1a4f92069ce0a6a493c1a9842"
+        },
+        {
+          "path": "cross_fold/seed_42/aggregate_confusion_raw.svg",
+          "sha256": "97d0c65c0cf48565a36acb8081b49eba5fd0da062a505052d2bd10c018271e35"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/aggregate_confusion_normalized",
+      "title": "Seed 42 | OOF test | Pooled confusion matrix",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/aggregate_confusion_normalized.png",
+          "sha256": "42e829dbbaa85311335bb40652bbae9477f1c9172d0ad1d970604401a60e79a2"
+        },
+        {
+          "path": "cross_fold/seed_42/aggregate_confusion_normalized.svg",
+          "sha256": "97a05ec9d1bbf77f6fa76b7ab3746ea538b56ec7f87b5bb01b19c49e104897ee"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/learning_loss",
+      "title": "Seed 42 | Train / Validation | Weighted CE loss learning curves across folds",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/learning_loss.png",
+          "sha256": "690a91f4351f231162963765a97881655f569c39d082ff92c811faa9373072f7"
+        },
+        {
+          "path": "cross_fold/seed_42/learning_loss.svg",
+          "sha256": "d7e4361ab915e543c36cb6376f8176c321f0d5a87f662dee97196445a1925104"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/learning_macro_f1",
+      "title": "Seed 42 | Train / Validation | Macro-F1 learning curves across folds",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/learning_macro_f1.png",
+          "sha256": "142f6c82985717c55842c4f06ce8a61211a48b610f2e1d139223bf3059a11a51"
+        },
+        {
+          "path": "cross_fold/seed_42/learning_macro_f1.svg",
+          "sha256": "136bc58168b742400c1fda501ae427b1c74817087fc9dbd46f2990a24ce49584"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/learning_balanced_accuracy",
+      "title": "Seed 42 | Train / Validation | Balanced accuracy learning curves across folds",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/learning_balanced_accuracy.png",
+          "sha256": "ab695b00ecd9639b3c49b6037548d7eb9463877d960c8f5ceb25b52cf56a486c"
+        },
+        {
+          "path": "cross_fold/seed_42/learning_balanced_accuracy.svg",
+          "sha256": "d90614d04cd87ceeba924539a048a8edc33e065dfa26ec93b21a39d7089c2d5e"
+        }
+      ]
+    },
+    {
+      "figure": "cross_fold/seed_42/learning_accuracy",
+      "title": "Seed 42 | Train / Validation | Accuracy learning curves across folds",
+      "files": [
+        {
+          "path": "cross_fold/seed_42/learning_accuracy.png",
+          "sha256": "77c5fb1296c14e493e1008831668a01247995971a3a05b50eb5b8f51d316648c"
+        },
+        {
+          "path": "cross_fold/seed_42/learning_accuracy.svg",
+          "sha256": "67dad98b6b3813e0fddff5602a43e26543ba12b3b949befca065dea145cfb659"
+        }
+      ]
+    },
+    {
+      "figure": "error_analysis/seed_42/S8/class_f1",
+      "title": "Seed 42 | S8 | OOF test | Per-class F1",
+      "files": [
+        {
+          "path": "error_analysis/seed_42/S8/class_f1.png",
+          "sha256": "6fb37d2b7b66f57d93f56b60d3224959432d1078abb7d15e15cc7b7846f91c90"
+        },
+        {
+          "path": "error_analysis/seed_42/S8/class_f1.svg",
+          "sha256": "a19397bf70c967d2a61285b798ed704eee1172089ef1e4d33d9b5057bac538ad"
+        }
+      ]
+    },
+    {
+      "figure": "error_analysis/seed_42/S8/label_distribution",
+      "title": "Seed 42 | S8 | OOF test | True vs predicted labels",
+      "files": [
+        {
+          "path": "error_analysis/seed_42/S8/label_distribution.png",
+          "sha256": "8bfba99dc0b7d3683b7c53c5f9c2dd0535eaf7db4816b859109e41139c82edd0"
+        },
+        {
+          "path": "error_analysis/seed_42/S8/label_distribution.svg",
+          "sha256": "f1070c45663bda4ceac9e7dd689801bed1b967a4dfbe4402dd446284048ab85f"
+        }
+      ]
+    },
+    {
+      "figure": "error_analysis/seed_42/S8/confidence_distribution",
+      "title": "Seed 42 | S8 | OOF test | Prediction confidence",
+      "files": [
+        {
+          "path": "error_analysis/seed_42/S8/confidence_distribution.png",
+          "sha256": "7df0c18f6e68d2371190a1bfe354975e47a7c66b69793bcf48469dd5479d48b9"
+        },
+        {
+          "path": "error_analysis/seed_42/S8/confidence_distribution.svg",
+          "sha256": "bf558c8c650d345e896faa2342300727ab84f270d330b8fc46e26142f0cd9bff"
+        }
+      ]
+    },
+    {
+      "figure": "error_analysis/seed_42/S8/label_timeline",
+      "title": "Seed 42 | S8 | OOF test | True vs predicted timeline (gaps preserved)",
+      "files": [
+        {
+          "path": "error_analysis/seed_42/S8/label_timeline.png",
+          "sha256": "ac2d90325182dbed340b0405f3dfdb897e05db4f14c6299f2a038a72a5235752"
+        },
+        {
+          "path": "error_analysis/seed_42/S8/label_timeline.svg",
+          "sha256": "fffcdbffee65469f4bedd38ccbac623d1cf24149b1f29dd1cb6e4ab248e7ca2c"
+        }
+      ]
+    },
+    {
+      "figure": "error_analysis/seed_42/S8/comparison",
+      "title": "Seed 42 | S8 | OOF test | S8 vs other subjects",
+      "files": [
+        {
+          "path": "error_analysis/seed_42/S8/comparison.png",
+          "sha256": "6bacda8a96f58d99ecf1fb099a49b1b39463437016dcd13c909fbd0e6e9f56e6"
+        },
+        {
+          "path": "error_analysis/seed_42/S8/comparison.svg",
+          "sha256": "483fb58b50fa7acefecc9c6b9b178dfa76ba3a71ac77dc01a895b27ecf08c76b"
+        }
+      ]
+    },
+    {
+      "figure": "dataset/windows_by_subject",
+      "title": "Dataset | Valid windows by subject",
+      "files": [
+        {
+          "path": "dataset/windows_by_subject.png",
+          "sha256": "80a6809191db5a89d94ece2caac5428dac57bee5e667915582ed79cf2c71bfcb"
+        },
+        {
+          "path": "dataset/windows_by_subject.svg",
+          "sha256": "a8f321cfbfb70d9249bd35ab0204e680daad11f1a88222fc406218e59d38e7de"
+        }
+      ]
+    },
+    {
+      "figure": "dataset/class_distribution",
+      "title": "Dataset | Class distribution",
+      "files": [
+        {
+          "path": "dataset/class_distribution.png",
+          "sha256": "adf6383c8ccbbb52e2aaec79067b09ec5f4781bea62935fb9be8c2eae06aa746"
+        },
+        {
+          "path": "dataset/class_distribution.svg",
+          "sha256": "7db8b251e73786dbdc6510a1fd0e9a14178961f73ebe3b94fbbae97b888bf865"
+        }
+      ]
+    },
+    {
+      "figure": "dataset/class_distribution_by_subject",
+      "title": "Dataset | Class distribution by subject",
+      "files": [
+        {
+          "path": "dataset/class_distribution_by_subject.png",
+          "sha256": "d8d60f94dd9fdb305a6199863b31e7150e9467d6ca18dc811c1b8fbf18a6af6d"
+        },
+        {
+          "path": "dataset/class_distribution_by_subject.svg",
+          "sha256": "0b55366613f3045516d1d26e76e656b821356463547fbc41b5e17c4b0ed4e0f1"
+        }
+      ]
+    },
+    {
+      "figure": "dataset/split_distribution_fold_01",
+      "title": "Dataset | Fold 01 split class counts",
+      "files": [
+        {
+          "path": "dataset/split_distribution_fold_01.png",
+          "sha256": "708fd6aff4cab981814e6a052736728f85048287ac07d7b86f970c3b6a455c66"
+        },
+        {
+          "path": "dataset/split_distribution_fold_01.svg",
+          "sha256": "1c4e3fecd3effc2fabc9b989459c3c93a021304234e2333189d84ea8cf6034f6"
+        }
+      ]
+    },
+    {
+      "figure": "dataset/split_distribution_fold_02",
+      "title": "Dataset | Fold 02 split class counts",
+      "files": [
+        {
+          "path": "dataset/split_distribution_fold_02.png",
+          "sha256": "d7681fc51135f975ec46ef3eba3667f05b7f9c779213892d505412d482b8eda9"
+        },
+        {
+          "path": "dataset/split_distribution_fold_02.svg",
+          "sha256": "c9271718ca09d429fc6bd1a1e52b4e8b5219c0075429765953c26863e17b3499"
+        }
+      ]
+    },
+    {
+      "figure": "dataset/split_distribution_fold_03",
+      "title": "Dataset | Fold 03 split class counts",
+      "files": [
+        {
+          "path": "dataset/split_distribution_fold_03.png",
+          "sha256": "4be01aef0470cd4236667d68473bd80e35dfe41817c7a244c33be07287afee2d"
+        },
+        {
+          "path": "dataset/split_distribution_fold_03.svg",
+          "sha256": "444c2a118aaa6560ebd689ed4922b07f83a5c701a4d5e03dbef507a615623165"
+        }
+      ]
+    },
+    {
+      "figure": "dataset/split_distribution_fold_04",
+      "title": "Dataset | Fold 04 split class counts",
+      "files": [
+        {
+          "path": "dataset/split_distribution_fold_04.png",
+          "sha256": "eb11ae94a35397a6961f1b5f9c5b23a1ed13061283edc83e8aae5ec1f46f6747"
+        },
+        {
+          "path": "dataset/split_distribution_fold_04.svg",
+          "sha256": "7490a17c678ef9583a88f9ae939c33d17a6d2830698c65c153ef77c49849e676"
+        }
+      ]
+    },
+    {
+      "figure": "dataset/split_distribution_fold_05",
+      "title": "Dataset | Fold 05 split class counts",
+      "files": [
+        {
+          "path": "dataset/split_distribution_fold_05.png",
+          "sha256": "fa8a4630cd56a43c2d66cde8c2de99a71c00b3cb444e005977d16a2ff49bc9cd"
+        },
+        {
+          "path": "dataset/split_distribution_fold_05.svg",
+          "sha256": "8320b3f2a552c2342d5cf330ae9e42bed10142bc3a95c32c426383d25659a3d3"
+        }
+      ]
+    },
+    {
+      "figure": "dataset/quality_exclusions",
+      "title": "Frozen quality mask | Candidate windows rejected by quality mask",
+      "files": [
+        {
+          "path": "dataset/quality_exclusions.png",
+          "sha256": "38df625a23e5212bfbcc1513022ddebefb1076d037022cca6fc33f4980fcbd46"
+        },
+        {
+          "path": "dataset/quality_exclusions.svg",
+          "sha256": "1e5e4d349dc0efe2bdec6f5b09f1bb18938c4830e305300827ddd0cb484e517a"
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "metrics_by_seed": {
+    "42": {
+      "folds": {
+        "1": {
+          "macro_f1": 0.6217609263025222,
+          "balanced_accuracy": 0.7242090431602546,
+          "accuracy": 0.6241299303944315,
+          "precision_per_class": [
+            0.9809523809523809,
+            0.668918918918919,
+            0.37640449438202245
+          ],
+          "recall_per_class": [
+            0.4458874458874459,
+            0.7557251908396947,
+            0.9710144927536232
+          ],
+          "f1_per_class": [
+            0.6130952380952381,
+            0.7096774193548387,
+            0.5425101214574899
+          ],
+          "support": [
+            231,
+            131,
+            69
+          ],
+          "confusion_matrix": [
+            [
+              103,
+              49,
+              79
+            ],
+            [
+              0,
+              99,
+              32
+            ],
+            [
+              2,
+              0,
+              67
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 1.1751927191502394,
+          "stress_recall": 0.7557251908396947
+        },
+        "2": {
+          "macro_f1": 0.6814852176572336,
+          "balanced_accuracy": 0.7170596293892855,
+          "accuracy": 0.6974595842956121,
+          "precision_per_class": [
+            0.8910256410256411,
+            0.943089430894309,
+            0.3051948051948052
+          ],
+          "recall_per_class": [
+            0.6043478260869565,
+            0.8656716417910447,
+            0.6811594202898551
+          ],
+          "f1_per_class": [
+            0.7202072538860104,
+            0.9027237354085603,
+            0.42152466367713004
+          ],
+          "support": [
+            230,
+            134,
+            69
+          ],
+          "confusion_matrix": [
+            [
+              139,
+              2,
+              89
+            ],
+            [
+              0,
+              116,
+              18
+            ],
+            [
+              17,
+              5,
+              47
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 1.4733326750930436,
+          "stress_recall": 0.8656716417910447
+        },
+        "3": {
+          "macro_f1": 0.3458836136868204,
+          "balanced_accuracy": 0.362015601146036,
+          "accuracy": 0.4061032863849765,
+          "precision_per_class": [
+            0.7522123893805309,
+            0.40865384615384615,
+            0.02857142857142857
+          ],
+          "recall_per_class": [
+            0.36796536796536794,
+            0.6746031746031746,
+            0.043478260869565216
+          ],
+          "f1_per_class": [
+            0.4941860465116279,
+            0.5089820359281437,
+            0.034482758620689655
+          ],
+          "support": [
+            231,
+            126,
+            69
+          ],
+          "confusion_matrix": [
+            [
+              85,
+              77,
+              69
+            ],
+            [
+              8,
+              85,
+              33
+            ],
+            [
+              20,
+              46,
+              3
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 2.21177597956257,
+          "stress_recall": 0.6746031746031746
+        },
+        "4": {
+          "macro_f1": 0.5933371916695829,
+          "balanced_accuracy": 0.6034809975964398,
+          "accuracy": 0.7447306791569087,
+          "precision_per_class": [
+            0.83203125,
+            0.7111111111111111,
+            0.25
+          ],
+          "recall_per_class": [
+            0.9181034482758621,
+            0.7619047619047619,
+            0.13043478260869565
+          ],
+          "f1_per_class": [
+            0.8729508196721312,
+            0.735632183908046,
+            0.17142857142857143
+          ],
+          "support": [
+            232,
+            126,
+            69
+          ],
+          "confusion_matrix": [
+            [
+              213,
+              5,
+              14
+            ],
+            [
+              17,
+              96,
+              13
+            ],
+            [
+              26,
+              34,
+              9
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 1.389390120773805,
+          "stress_recall": 0.7619047619047619
+        },
+        "5": {
+          "macro_f1": 0.4273945733899968,
+          "balanced_accuracy": 0.40631971943315465,
+          "accuracy": 0.5491606714628298,
+          "precision_per_class": [
+            0.688715953307393,
+            0.7391304347826086,
+            0.01098901098901099
+          ],
+          "recall_per_class": [
+            0.7831858407079646,
+            0.4214876033057851,
+            0.014285714285714285
+          ],
+          "f1_per_class": [
+            0.7329192546583851,
+            0.5368421052631579,
+            0.012422360248447204
+          ],
+          "support": [
+            226,
+            121,
+            70
+          ],
+          "confusion_matrix": [
+            [
+              177,
+              2,
+              47
+            ],
+            [
+              27,
+              51,
+              43
+            ],
+            [
+              53,
+              16,
+              1
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 1.9700871056504532,
+          "stress_recall": 0.4214876033057851
+        }
+      },
+      "subjects": {
+        "S2": {
+          "macro_f1": 0.2604166666666667,
+          "balanced_accuracy": 0.3333333333333333,
+          "accuracy": 0.5474452554744526,
+          "precision_per_class": [
+            0.6410256410256411,
+            0.0,
+            0.0
+          ],
+          "recall_per_class": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "f1_per_class": [
+            0.78125,
+            0.0,
+            0.0
+          ],
+          "support": [
+            75,
+            39,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              75,
+              0,
+              0
+            ],
+            [
+              19,
+              0,
+              20
+            ],
+            [
+              23,
+              0,
+              0
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S3": {
+          "macro_f1": 0.286523782005522,
+          "balanced_accuracy": 0.24676348589392064,
+          "accuracy": 0.29411764705882354,
+          "precision_per_class": [
+            0.6410256410256411,
+            0.4375,
+            0.015384615384615385
+          ],
+          "recall_per_class": [
+            0.33783783783783783,
+            0.358974358974359,
+            0.043478260869565216
+          ],
+          "f1_per_class": [
+            0.4424778761061947,
+            0.39436619718309857,
+            0.022727272727272728
+          ],
+          "support": [
+            74,
+            39,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              25,
+              2,
+              47
+            ],
+            [
+              8,
+              14,
+              17
+            ],
+            [
+              6,
+              16,
+              1
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S4": {
+          "macro_f1": 0.3153797865662273,
+          "balanced_accuracy": 0.3768115942028985,
+          "accuracy": 0.5642857142857143,
+          "precision_per_class": [
+            0.7307692307692307,
+            0.0,
+            0.08333333333333333
+          ],
+          "recall_per_class": [
+            1.0,
+            0.0,
+            0.13043478260869565
+          ],
+          "f1_per_class": [
+            0.8444444444444444,
+            0.0,
+            0.1016949152542373
+          ],
+          "support": [
+            76,
+            41,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              76,
+              0,
+              0
+            ],
+            [
+              8,
+              0,
+              33
+            ],
+            [
+              20,
+              0,
+              3
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S5": {
+          "macro_f1": 0.6993964891192747,
+          "balanced_accuracy": 0.7036870870380945,
+          "accuracy": 0.8380281690140845,
+          "precision_per_class": [
+            0.8152173913043478,
+            0.8695652173913043,
+            1.0
+          ],
+          "recall_per_class": [
+            0.9615384615384616,
+            0.975609756097561,
+            0.17391304347826086
+          ],
+          "f1_per_class": [
+            0.8823529411764706,
+            0.9195402298850575,
+            0.2962962962962963
+          ],
+          "support": [
+            78,
+            41,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              75,
+              3,
+              0
+            ],
+            [
+              1,
+              40,
+              0
+            ],
+            [
+              16,
+              3,
+              4
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S6": {
+          "macro_f1": 0.400268817204301,
+          "balanced_accuracy": 0.3961038961038961,
+          "accuracy": 0.5563380281690141,
+          "precision_per_class": [
+            0.8205128205128205,
+            0.39473684210526316,
+            0.0
+          ],
+          "recall_per_class": [
+            0.8311688311688312,
+            0.35714285714285715,
+            0.0
+          ],
+          "f1_per_class": [
+            0.8258064516129032,
+            0.375,
+            0.0
+          ],
+          "support": [
+            77,
+            42,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              64,
+              0,
+              13
+            ],
+            [
+              14,
+              15,
+              13
+            ],
+            [
+              0,
+              23,
+              0
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S7": {
+          "macro_f1": 0.16173570019723865,
+          "balanced_accuracy": 0.3333333333333333,
+          "accuracy": 0.2887323943661972,
+          "precision_per_class": [
+            0.0,
+            0.3203125,
+            0.0
+          ],
+          "recall_per_class": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "f1_per_class": [
+            0.0,
+            0.48520710059171596,
+            0.0
+          ],
+          "support": [
+            78,
+            41,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              64,
+              14
+            ],
+            [
+              0,
+              41,
+              0
+            ],
+            [
+              0,
+              23,
+              0
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S8": {
+          "macro_f1": 0.43838673680854456,
+          "balanced_accuracy": 0.6434108527131782,
+          "accuracy": 0.44366197183098594,
+          "precision_per_class": [
+            0.0,
+            0.9523809523809523,
+            0.23
+          ],
+          "recall_per_class": [
+            0.0,
+            0.9302325581395349,
+            1.0
+          ],
+          "f1_per_class": [
+            0.0,
+            0.9411764705882353,
+            0.37398373983739835
+          ],
+          "support": [
+            76,
+            43,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              2,
+              74
+            ],
+            [
+              0,
+              40,
+              3
+            ],
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S9": {
+          "macro_f1": 0.8311611571623555,
+          "balanced_accuracy": 0.8693907718297962,
+          "accuracy": 0.8794326241134752,
+          "precision_per_class": [
+            1.0,
+            0.9629629629629629,
+            0.5897435897435898
+          ],
+          "recall_per_class": [
+            0.974025974025974,
+            0.6341463414634146,
+            1.0
+          ],
+          "f1_per_class": [
+            0.9868421052631579,
+            0.7647058823529411,
+            0.7419354838709677
+          ],
+          "support": [
+            77,
+            41,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              75,
+              1,
+              1
+            ],
+            [
+              0,
+              26,
+              15
+            ],
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S10": {
+          "macro_f1": 0.5181909093539062,
+          "balanced_accuracy": 0.6194440773534206,
+          "accuracy": 0.5034013605442177,
+          "precision_per_class": [
+            0.9166666666666666,
+            0.3924050632911392,
+            0.4772727272727273
+          ],
+          "recall_per_class": [
+            0.2857142857142857,
+            0.6595744680851063,
+            0.9130434782608695
+          ],
+          "f1_per_class": [
+            0.43564356435643564,
+            0.49206349206349204,
+            0.6268656716417911
+          ],
+          "support": [
+            77,
+            47,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              22,
+              48,
+              7
+            ],
+            [
+              0,
+              31,
+              16
+            ],
+            [
+              2,
+              0,
+              21
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S11": {
+          "macro_f1": 0.3063265816454114,
+          "balanced_accuracy": 0.3722943722943723,
+          "accuracy": 0.3680555555555556,
+          "precision_per_class": [
+            1.0,
+            0.55,
+            0.0
+          ],
+          "recall_per_class": [
+            0.11688311688311688,
+            1.0,
+            0.0
+          ],
+          "f1_per_class": [
+            0.20930232558139536,
+            0.7096774193548387,
+            0.0
+          ],
+          "support": [
+            77,
+            44,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              9,
+              13,
+              55
+            ],
+            [
+              0,
+              44,
+              0
+            ],
+            [
+              0,
+              23,
+              0
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S13": {
+          "macro_f1": 0.5967228464419475,
+          "balanced_accuracy": 0.6201550387596899,
+          "accuracy": 0.7916666666666666,
+          "precision_per_class": [
+            0.7623762376237624,
+            1.0,
+            0.0
+          ],
+          "recall_per_class": [
+            1.0,
+            0.8604651162790697,
+            0.0
+          ],
+          "f1_per_class": [
+            0.8651685393258427,
+            0.925,
+            0.0
+          ],
+          "support": [
+            77,
+            43,
+            24
+          ],
+          "confusion_matrix": [
+            [
+              77,
+              0,
+              0
+            ],
+            [
+              0,
+              37,
+              6
+            ],
+            [
+              24,
+              0,
+              0
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S14": {
+          "macro_f1": 0.7083811572871704,
+          "balanced_accuracy": 0.7106395458266035,
+          "accuracy": 0.8391608391608392,
+          "precision_per_class": [
+            0.8604651162790697,
+            0.803921568627451,
+            0.8333333333333334
+          ],
+          "recall_per_class": [
+            0.961038961038961,
+            0.9534883720930233,
+            0.21739130434782608
+          ],
+          "f1_per_class": [
+            0.9079754601226994,
+            0.8723404255319149,
+            0.3448275862068966
+          ],
+          "support": [
+            77,
+            43,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              74,
+              2,
+              1
+            ],
+            [
+              2,
+              41,
+              0
+            ],
+            [
+              10,
+              8,
+              5
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S15": {
+          "macro_f1": 0.8117683791483992,
+          "balanced_accuracy": 0.8668831168831169,
+          "accuracy": 0.8333333333333334,
+          "precision_per_class": [
+            1.0,
+            1.0,
+            0.48936170212765956
+          ],
+          "recall_per_class": [
+            0.8051948051948052,
+            0.7954545454545454,
+            1.0
+          ],
+          "f1_per_class": [
+            0.8920863309352518,
+            0.8860759493670886,
+            0.6571428571428571
+          ],
+          "support": [
+            77,
+            44,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              62,
+              0,
+              15
+            ],
+            [
+              0,
+              35,
+              9
+            ],
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S16": {
+          "macro_f1": 0.5075480386150785,
+          "balanced_accuracy": 0.6848887546561965,
+          "accuracy": 0.4965034965034965,
+          "precision_per_class": [
+            1.0,
+            1.0,
+            0.24210526315789474
+          ],
+          "recall_per_class": [
+            0.07792207792207792,
+            0.9767441860465116,
+            1.0
+          ],
+          "f1_per_class": [
+            0.14457831325301204,
+            0.9882352941176471,
+            0.3898305084745763
+          ],
+          "support": [
+            77,
+            43,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              6,
+              0,
+              71
+            ],
+            [
+              0,
+              42,
+              1
+            ],
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        },
+        "S17": {
+          "macro_f1": 0.6163239640319437,
+          "balanced_accuracy": 0.6386062288004933,
+          "accuracy": 0.8095238095238095,
+          "precision_per_class": [
+            0.8191489361702128,
+            0.8913043478260869,
+            0.14285714285714285
+          ],
+          "recall_per_class": [
+            1.0,
+            0.8723404255319149,
+            0.043478260869565216
+          ],
+          "f1_per_class": [
+            0.9005847953216374,
+            0.8817204301075269,
+            0.06666666666666667
+          ],
+          "support": [
+            77,
+            47,
+            23
+          ],
+          "confusion_matrix": [
+            [
+              77,
+              0,
+              0
+            ],
+            [
+              0,
+              41,
+              6
+            ],
+            [
+              17,
+              5,
+              1
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": []
+        }
+      },
+      "pooled_oof": {
+        "macro_f1": 0.5532857817787229,
+        "balanced_accuracy": 0.5637190810795337,
+        "accuracy": 0.604967197750703,
+        "precision_per_class": [
+          0.8083427282976324,
+          0.6544655929721815,
+          0.225177304964539
+        ],
+        "recall_per_class": [
+          0.6234782608695653,
+          0.700626959247649,
+          0.3670520231213873
+        ],
+        "f1_per_class": [
+          0.7039764359351989,
+          0.6767600302800908,
+          0.27912087912087913
+        ],
+        "support": [
+          1150,
+          638,
+          346
+        ],
+        "confusion_matrix": [
+          [
+            717,
+            135,
+            298
+          ],
+          [
+            52,
+            447,
+            139
+          ],
+          [
+            118,
+            101,
+            127
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": []
+      }
+    }
+  },
+  "figure_count": 139,
+  "file_count": 278,
+  "dpi": 220,
+  "reused_figures": 0,
+  "rendered_figures": 139,
+  "generation_directory": "scientific-v2_2f00a27bd805bf92"
+}

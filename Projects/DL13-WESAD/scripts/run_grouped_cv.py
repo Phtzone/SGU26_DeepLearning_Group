@@ -75,6 +75,7 @@ def run(config, group_id=None, resume=False, folds=None, dry_run=False, experime
     group = ROOT / 'runs' / experiment_folder(config) / group_id
     result_directory = ROOT / 'results' / group.parent.name / group_id
     source = plan.get('data_source')
+    native = config['data'].get('source') == 'native_rate'
     exists = group.exists()
     if exists != resume:
         raise ValueError('New groups must not exist; resumed groups must already exist.')
@@ -90,14 +91,16 @@ def run(config, group_id=None, resume=False, folds=None, dry_run=False, experime
         if source and not (plan['missing_subjects'] or plan['missing_files']):
             audit, _ = reference_inputs or build_index(source, config['data'], split['original_subject_order'])
             plan['data_audit'] = audit
+        if native:
+            plan['ready_preflight'] = (result_directory.parent / 'preflight' / group_id / 'preflight_verification.json').is_file()
         print(json.dumps({'dry_run': True, 'training_executed': False, **plan}, indent=2))
         return plan
     if plan['missing_subjects'] or plan.get('missing_files'):
         raise FileNotFoundError(f"Dataset is incomplete at {source or plan['raw_root']}: "
                                 f"subjects={plan['missing_subjects']}, metadata={plan.get('missing_files', [])}")
-    if source and not resume and result_directory.exists():
+    if (source or native) and not resume and result_directory.exists():
         raise FileExistsError(f'Results already exist for this group: {result_directory}')
-    visualizations_ready = not source or (result_directory / 'enhanced_visualizations/generation_manifest.json').is_file()
+    visualizations_ready = not (source or native) or (result_directory / 'enhanced_visualizations/generation_manifest.json').is_file()
     if resume and existing['status'] in ('partial', 'completed') and (result_directory / 'summary.json').exists() and visualizations_ready:
         if all(completed_fold(group / f'seed_{seed}' / f'fold_{fold_id:02d}') for seed in config['training']['seeds'] for fold_id in selected):
             print('Selected folds already completed and verified; no artifacts were rewritten.')
@@ -121,7 +124,13 @@ def run(config, group_id=None, resume=False, folds=None, dry_run=False, experime
     try:
         print('GROUP_ID=' + group_id, flush=True)
         print('SELECTED_FOLDS=' + ','.join(map(str, selected)), flush=True)
-        cache = group / 'window_index' if source else cache_path(config)
+        native_manifest = None
+        if native:
+            from scripts.preflight_native_rate import require_preflight
+
+            cache, native_manifest, preflight = require_preflight(config, split, group_id)
+        else:
+            cache = group / 'window_index' if source else cache_path(config)
         path = group / 'experiment_manifest.json'
         if resume:
             manifest = existing
@@ -148,7 +157,29 @@ def run(config, group_id=None, resume=False, folds=None, dry_run=False, experime
                 shutil.copy2(source_file, destination)
             write_json(group / 'source_checksums.json', {p.relative_to(ROOT).as_posix(): file_hash(p) for p in source_files})
         logger.event('experiment_start', group_id=group_id, resume=resume)
-        if source:
+        if native:
+            index = group / 'window_index'
+            reference_index = ROOT / config['data']['common_rate_test'] / 'window_index'
+            if not index.exists():
+                shutil.copytree(reference_index, index)
+            index_meta = read_json(index / 'common_rate_index.json')
+            if (file_hash(index / 'common_rate_index.json') != preflight['frozen_index_metadata_sha256']
+                    or any(file_hash(index / f) != h for f, h in index_meta['index_file_sha256'].items())):
+                raise ValueError('Copied frozen window index does not match preflight.')
+            native_windows = group / 'native_windows.csv'
+            audit_windows = ROOT / config['data']['input_audit'] / 'windows.csv'
+            if not native_windows.exists():
+                shutil.copy2(audit_windows, native_windows)
+            if file_hash(native_windows) != native_manifest['spec']['window_index_sha256']:
+                raise ValueError('Native interval manifest does not match cache.')
+            manifest.update(dataset_fingerprint=native_manifest['fingerprint'],
+                            window_count=preflight['windows'], window_manifest='native_windows.csv',
+                            window_index_path=str(index), normalization='window_zscore_then_train_zscore',
+                            preflight_verification=preflight['relative_verification'],
+                            reference_window_index_sha256=preflight['frozen_windows_sha256'])
+            caches = [{'subject_id': s, 'cache_key': h} for s, h in native_manifest['subjects'].items()]
+            logger.event('native_index_ready', windows=preflight['windows'], cache_fingerprint=native_manifest['fingerprint'])
+        elif source:
             audit, rows = reference_inputs or build_index(source, config['data'], split['original_subject_order'])
             if resume and manifest.get('dataset_fingerprint', audit['dataset_fingerprint']) != audit['dataset_fingerprint']:
                 raise ValueError('Common-rate notebook files changed since the original experiment.')
@@ -173,7 +204,9 @@ def run(config, group_id=None, resume=False, folds=None, dry_run=False, experime
             for fold in split['folds']:
                 if fold['fold_id'] not in selected:
                     continue
-                completed.append(train_fold(group / f'seed_{seed}' / f'fold_{fold["fold_id"]:02d}', cache, fold, seed, config, digest(split), resume=resume, group_id=group_id, total_folds=len(split['folds'])))
+                completed.append(train_fold(group / f'seed_{seed}' / f'fold_{fold["fold_id"]:02d}', cache, fold, seed,
+                                            config, digest(split), resume=resume, group_id=group_id,
+                                            total_folds=len(split['folds']), native_manifest=native_manifest))
         # New reproduction groups get their own outputs. Historical README result
         # blocks are deliberately not rewritten by manual reproduction runs.
         result = aggregate_group(group, update_docs=False)

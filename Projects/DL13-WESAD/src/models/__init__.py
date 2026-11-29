@@ -6,6 +6,12 @@ from src.models.gru import GRUClassifier
 def build_model(config, input_channels):
     name = config['experiment']['model']
     if name == 'cnn1d':
+        if config.get('data', {}).get('source') == 'native_rate':
+            from src.models.native_cnn import NativeCNN1D
+
+            if input_channels != 14:
+                raise ValueError('Native-rate CNN-1D requires the 14 audited channels.')
+            return NativeCNN1D(**config.get('model', {}))
         return CNN1D(input_channels, **config.get('model', {}))
     if name == 'gru':
         return GRUClassifier(input_channels, **config.get('model', {}))

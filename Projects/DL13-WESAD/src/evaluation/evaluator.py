@@ -7,13 +7,19 @@ from src.evaluation.metrics import classification_metrics, metrics_by_subject, L
 from src.utils.tracking import write_json
 
 
+def inputs_to_device(inputs, device):
+    if isinstance(inputs, dict):
+        return {name: tensor.to(device) for name, tensor in inputs.items()}
+    return inputs.to(device)
+
+
 @torch.inference_mode()
 def evaluate(model, loader, device, weights):
     model.eval()
     labels, predictions, probabilities, indices = [], [], [], []
     numerator, denominator = 0.0, 0.0
     for x, y, index in loader:
-        x, y = x.to(device), y.to(device)
+        x, y = inputs_to_device(x, device), y.to(device)
         logits = model(x)
         if not torch.isfinite(logits).all():
             raise FloatingPointError('NaN/Inf evaluation logits')
@@ -34,7 +40,7 @@ def export_test(folder, dataset, metrics, probabilities, indices, fold_id):
     for probability, index in zip(probabilities, indices):
         row = dataset.rows[index]
         rows.append({'fold_id': fold_id, 'subject_id': row['subject_id'], 'window_id': row['window_id'],
-                     'start_time': row['start_time'], 'end_time': row['end_time'], 'true_label': row['label'],
+                     'start_time': row['start_time'], 'end_time': row['end_time'], 'true_label': int(row['label']),
                      'predicted_label': int(probability.argmax()),
                      **{f'p_{name}': float(probability[c]) for c, name in enumerate(LABEL_NAMES)}})
         if 'start_index' in row:

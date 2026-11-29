@@ -9,10 +9,12 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def experiment_folder(config):
-    if config['data'].get('source') == 'common_rate':
+    prefixes = {'common_rate': 'common_rate64', 'native_rate': 'native_rate'}
+    prefix = prefixes.get(config['data'].get('source'))
+    if prefix is not None:
         name = config['experiment']['id']
-        if not re.fullmatch(r'common_rate64_[a-z0-9_]+', name):
-            raise ValueError('Common-rate experiments require a separate common_rate64_* experiment ID.')
+        if not re.fullmatch(prefix + r'_[a-z0-9_]+', name):
+            raise ValueError(f'This data source requires a separate {prefix}_* experiment ID.')
         return name
     return {'cnn1d': 'experiment_e1', 'gru': 'experiment_e2'}[config['experiment']['model']]
 
@@ -42,7 +44,7 @@ def load_config(path=None):
         raise ValueError('The official protocol requires the fixed seed42 five-fold manifest.')
     data, selection = config['data'], config['selection']
     source = data.get('source', 'legacy_wrist')
-    allowed_selection = {'val_macro_f1', 'val_subject_macro_f1'} if source == 'common_rate' else {'val_macro_f1'}
+    allowed_selection = {'val_macro_f1', 'val_subject_macro_f1'} if source in ('common_rate', 'native_rate') else {'val_macro_f1'}
     if (config['experiment']['model'] not in ('cnn1d', 'gru') or selection.get('metric') not in allowed_selection
             or selection != {'metric': selection.get('metric'), 'mode': 'max', 'tie_breaker': 'val_loss'}):
         raise ValueError('Unsupported model/selection protocol.')
@@ -80,6 +82,24 @@ def load_config(path=None):
                 tuple(channels) != CHANNELS or config['experiment']['model'] != 'cnn1d'
                 or selection['metric'] != 'val_subject_macro_f1'):
             raise ValueError('The official CNN run requires all 14 channels and subject-mean validation selection.')
+    elif source == 'native_rate':
+        from src.data.common_rate import CHANNELS
+        from src.data.multirate import BRANCHES
+        from src.data.window_preprocessing import OSCILLATORY_CHANNELS
+
+        experiment_folder(config)
+        if (config['experiment']['model'] != 'cnn1d' or selection['metric'] != 'val_subject_macro_f1'
+                or tc['seeds'] != [42] or config['runtime']['num_workers'] != 0
+                or 'preprocessing' in config):
+            raise ValueError('Native-rate requires CNN-1D, subject-mean selection, seed 42, and the frozen window policy.')
+        if (data['sampling_rate'], data['window_seconds'], data['stride_seconds'],
+                data.get('quality_policy')) != (None, 30, 15, 'reuse_frozen_common_rate_all_samples_valid'):
+            raise ValueError('Native-rate requires the original sample clocks and frozen 30/15 s valid windows.')
+        if (tuple(data.get('channels', ())) != CHANNELS
+                or data.get('sampling_rates') != {name: s['rate'] for name, s in BRANCHES.items()}
+                or tuple(data.get('window_zscore_channels', ())) != OSCILLATORY_CHANNELS
+                or not all(data.get(key) for key in ('processed_dir', 'input_audit', 'common_rate_train', 'common_rate_test'))):
+            raise ValueError('Native-rate requires the audited channels, ten-channel transform, cache and comparator paths.')
     elif source == 'legacy_wrist':
         sensors = data['sensors']
         if not sensors or len(set(sensors)) != len(sensors) or not set(sensors) <= {'ACC', 'BVP', 'EDA'}:

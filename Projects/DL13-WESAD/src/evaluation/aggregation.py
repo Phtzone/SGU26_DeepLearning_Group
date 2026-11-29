@@ -70,7 +70,7 @@ def update_section(path, text):
 def aggregate_group(group, output=None, update_docs=True):
     manifest = read_json(group / 'experiment_manifest.json')
     config = manifest['effective_config']
-    common_rate = config['data'].get('source') == 'common_rate'
+    indexed_windows = config['data'].get('source') in ('common_rate', 'native_rate')
     split = load_manifest(group / 'split_manifest.json')
     if digest(split) != manifest['manifest_checksum']:
         raise ValueError('Group split checksum mismatch.')
@@ -78,7 +78,7 @@ def aggregate_group(group, output=None, update_docs=True):
     output.mkdir(parents=True, exist_ok=True)
     folds, subjects, predictions, audits, histories = [], [], [], {}, []
     missing = []
-    cache = Path(manifest['cache_path'])
+    window_index = Path(manifest.get('window_index_path', manifest['cache_path']))
     for seed in config['training']['seeds']:
         for fold in split['folds']:
             folder = group / f'seed_{seed}' / f'fold_{fold["fold_id"]:02d}'
@@ -88,7 +88,7 @@ def aggregate_group(group, output=None, update_docs=True):
             meta = read_json(folder / 'metadata.json')
             if meta['manifest_checksum'] != manifest['manifest_checksum'] or not same_training_config(meta['effective_config'], config) or meta['subjects'] != fold or meta['training_seed'] != seed:
                 raise ValueError('Completed fold does not belong to this experiment.')
-            expected = [r for subject in fold['test'] for r in read_csv(cache / subject / 'windows.csv')]
+            expected = [r for subject in fold['test'] for r in read_csv(window_index / subject / 'windows.csv')]
             rows = read_csv(folder / 'metrics/predictions.csv')
             metrics = validate_predictions(rows, fold, expected)
             for metric in ('macro_f1', 'balanced_accuracy', 'accuracy'):
@@ -102,7 +102,7 @@ def aggregate_group(group, output=None, update_docs=True):
                           'best_epoch': meta['best_epoch'], 'completed_epochs': meta['completed_epochs'],
                           **{key: metrics[key] for key in ('macro_f1', 'balanced_accuracy', 'accuracy')},
                           'training_duration_seconds': meta['training_duration_seconds']})
-            if common_rate:
+            if indexed_windows:
                 folds[-1]['stress_recall'] = metrics['recall_per_class'][1]
                 if 'best_val_subject_macro_f1' in meta:
                     folds[-1]['best_val_subject_macro_f1'] = meta['best_val_subject_macro_f1']
@@ -113,7 +113,7 @@ def aggregate_group(group, output=None, update_docs=True):
                 sm = by_subject[subject]
                 subjects.append({'training_seed': seed, 'fold_id': fold['fold_id'], 'subject_id': subject, 'windows': sum(sm['support']),
                                  **{key: sm[key] for key in ('macro_f1', 'balanced_accuracy', 'accuracy')}})
-                if common_rate:
+                if indexed_windows:
                     subjects[-1]['stress_recall'] = sm['recall_per_class'][1]
     all_keys = [(r['training_seed'], r['subject_id'], r['window_id']) for r in predictions]
     if len(set(all_keys)) != len(all_keys):
@@ -130,7 +130,7 @@ def aggregate_group(group, output=None, update_docs=True):
             summary['per_seed'][str(seed)] = {'fold_level': stats(fr), 'subject_level': stats(sr),
                                               'pooled_oof': classification_metrics([int(r['true_label']) for r in pr], [int(r['predicted_label']) for r in pr]),
                                               'oof_windows': len(pr), 'training_duration_seconds': sum(r['training_duration_seconds'] for r in fr)}
-            if common_rate:
+            if indexed_windows:
                 pooled = summary['per_seed'][str(seed)]['pooled_oof']
                 pooled['stress_recall'] = pooled['recall_per_class'][1]
     for filename, rows in [('fold_results.csv', folds), ('subject_metrics.csv', subjects), ('oof_predictions.csv', predictions)]:
@@ -183,7 +183,7 @@ def aggregate_group(group, output=None, update_docs=True):
     else:
         text += '\nChưa đủ folds; không báo cáo mean/std cuối cùng. Folds còn thiếu: ' + str(missing)
     (output / 'summary.md').write_text(text + '\n', encoding='utf-8')
-    if update_docs and config['experiment']['model'] == 'cnn1d' and not common_rate:
+    if update_docs and config['experiment']['model'] == 'cnn1d' and not indexed_windows:
         relative = '../../results/experiment_e1/' + group.name
         update_section(ROOT / 'experiments/e1_cnn/README.md', text + f'\n\n[Summary]({relative}/summary.md) · [OOF]({relative}/oof_predictions.csv) · [Figures]({relative}/figures/) · [Runs](../../runs/experiment_e1/{group.name}/)')
         update_section(ROOT / 'README.md', f"E1: **{status}**, {len(folds)}/{summary['expected_folds']} folds. [Kết quả](results/experiment_e1/{group.name}/summary.md) · [Chi tiết E1](experiments/e1_cnn/README.md).")

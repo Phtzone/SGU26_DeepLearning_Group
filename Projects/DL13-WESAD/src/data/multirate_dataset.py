@@ -14,7 +14,7 @@ def fold_identity(fold):
 
 
 class MultiRateDataset(Dataset):
-    def __init__(self,cache,fold,role,mode='window_zscore',scaler=None):
+    def __init__(self,cache,fold,role,mode='window_zscore',scaler=None,*,verified_manifest=None):
         if role not in ('train','validation','test') or mode not in ('control','window_zscore'):
             raise ValueError('Unsupported role or normalization mode.')
         groups=[set(fold[r]) for r in ('train','validation','test')]
@@ -22,10 +22,15 @@ class MultiRateDataset(Dataset):
             raise ValueError('Fold subjects must be nonempty and disjoint.')
         if any(len(fold[r])!=len(set(fold[r])) for r in ('train','validation','test')):
             raise ValueError('Duplicate subjects in split.')
-        self.cache=Path(cache);self.manifest=verify_cache(self.cache)
+        self.cache=Path(cache)
+        self.manifest=verify_cache(self.cache) if verified_manifest is None else verified_manifest
+        if verified_manifest is not None and digest(read_json(self.cache/'cache_manifest.json')) != digest(verified_manifest):
+            raise ValueError('Verified manifest does not belong to this cache.')
         self.fold,self.role,self.mode=fold,role,mode
         self.subjects=list(fold[role]);self.rows=[];self.indices=[];self.arrays={};self.scaler=None
         if not set.union(*groups)<=set(self.manifest['subjects']):raise ValueError('Missing cached subjects.')
+        self.cache_keys={s:self.manifest['subjects'][s] for s in self.subjects}
+        self.input_channels=sum(shape[0] for shape in self.manifest['branch_shapes'].values())
         for subject in self.subjects:
             meta=read_json(self.cache/subject/'metadata.json')
             if meta['identity']['subject']!=subject:raise ValueError('Cached subject identity mismatch.')

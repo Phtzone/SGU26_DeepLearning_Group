@@ -36,20 +36,39 @@ BATCH_TAGS = {'batch/loss': 'train_loss', 'batch/learning_rate': 'learning_rate'
 TEST_TAGS = {'test/' + key: key for key in ('loss', 'accuracy', 'macro_f1', 'balanced_accuracy')}
 
 
-def verify_fold(folder, group_id, fold, seed, config, checksum, cache):
+def verify_fold(folder, group_id, fold, seed, config, checksum, cache, *, native_manifest=None, window_index=None):
     assert completed_fold(folder), folder
     meta = read_json(folder / 'metadata.json')
     assert meta['subjects'] == fold and meta['training_seed'] == seed and meta['group_id'] == group_id
-    assert meta['input_shape'] == [len(config['data']['channels']), 1920]
     assert meta['manifest_checksum'] == checksum and same_training_config(meta['effective_config'], config)
-    window_centering = config.get('preprocessing', {}).get('window_centering')
-    train = WindowDataset(cache, fold['train'], window_centering=window_centering)
-    scaler = ChannelScaler().fit(train)
     normalization = read_json(folder / 'normalization.json')
-    assert normalization['train_subjects'] == fold['train'] and normalization['sample_count_per_channel'] == scaler.count
-    assert normalization.get('window_centering') == scaler.window_centering
-    close(normalization['mean'], scaler.mean, 1e-7)
-    close(normalization['std'], scaler.std, 1e-7)
+    if native_manifest is not None:
+        from src.data.multirate_dataset import MultiRateDataset, MultiRateScaler
+
+        train = MultiRateDataset(cache, fold, 'train', verified_manifest=native_manifest)
+        try:
+            assert meta['input_shape'] == native_manifest['branch_shapes'] and window_index is not None
+            scaler = MultiRateScaler().fit(train)
+            saved = MultiRateScaler.load(folder / 'normalization.json')
+            saved.validate_dataset(train)
+            assert saved.subjects == scaler.subjects == fold['train'] and normalization['ddof'] == 0
+            for name, stats in saved.stats.items():
+                expected = scaler.stats[name]
+                assert stats['count'] == expected['count'] and stats['std_floor_applied'] == expected['std_floor_applied']
+                assert stats['count'] == len(train) * meta['input_shape'][name][1]
+                for key in ('mean', 'std'):
+                    close(stats[key], expected[key], 1e-7)
+        finally:
+            train.close()
+    else:
+        assert meta['input_shape'] == [len(config['data']['channels']), 1920]
+        window_centering = config.get('preprocessing', {}).get('window_centering')
+        train = WindowDataset(cache, fold['train'], window_centering=window_centering)
+        scaler = ChannelScaler().fit(train)
+        assert normalization['train_subjects'] == fold['train'] and normalization['sample_count_per_channel'] == scaler.count
+        assert normalization.get('window_centering') == scaler.window_centering
+        close(normalization['mean'], scaler.mean, 1e-7)
+        close(normalization['std'], scaler.std, 1e-7)
     close(meta['class_weights'], class_weights(train.labels).numpy(), 1e-7)
 
     model = build_model(config, train.input_channels)
@@ -71,6 +90,10 @@ def verify_fold(folder, group_id, fold, seed, config, checksum, cache):
     epochs = read_csv(folder / 'logs/epochs.csv')
     validation = read_csv(folder / 'logs/validation.csv')
     epoch_tags = dict(EPOCH_TAGS)
+    if native_manifest is not None:
+        epoch_tags.update({'optimization/learning_rate': 'learning_rate',
+                           'optimization/epoch_duration_seconds': 'epoch_duration_seconds'})
+        assert all('train_stress_recall' in row and 'val_stress_recall' in row for row in epochs)
     if epochs and 'train_stress_recall' in epochs[0]:
         epoch_tags.update({'train/stress_recall': 'train_stress_recall', 'val/stress_recall': 'val_stress_recall'})
     tc = config['training']
@@ -99,7 +122,8 @@ def verify_fold(folder, group_id, fold, seed, config, checksum, cache):
     assert {row['run_id'] for row in iterations} == {meta['run_id']}
 
     predictions = read_raw_csv(folder / 'metrics/predictions.csv')
-    expected = [r for subject in fold['test'] for r in read_raw_csv(cache / subject / 'windows.csv')]
+    index = cache if window_index is None else window_index
+    expected = [r for subject in fold['test'] for r in read_raw_csv(index / subject / 'windows.csv')]
     metrics = validate_predictions(predictions, fold, expected)
     saved_metrics = read_json(folder / 'metrics/test.json')
     compare_metrics(metrics, saved_metrics)

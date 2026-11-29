@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "passed": 77,
+  "failed": 0,
+  "skipped": 1,
+  "duration_seconds": 291.59,
+  "skip_reason": "Original runtime source snapshot unavailable (historical E1).",
+  "command": ".\\.venv-tracking\\Scripts\\python.exe -B -u -X utf8 -m pytest -q -p no:cacheprovider tests/test_native_rate_cnn.py tests/test_multirate.py tests/test_multirate_dataset.py tests/test_window_preprocessing.py tests/test_model.py tests/test_metrics.py tests/test_checkpoint.py tests/test_normalization.py tests/test_splits.py tests/test_common_rate_windowing.py tests/test_common_rate_comparison.py tests/test_logging.py tests/test_tensorboard_tracking.py tests/test_resume.py tests/test_aggregation.py tests/test_visualization_upgrade.py tests/test_manual_runner.py",
+  "output": "................. [ 92%]\r\n......                                                                   [100%]Running teardown with pytest sessionfinish...\r\n\r\nTest \r\ntests/test_tensorboard_tracking.py::test_tracking_preserves_original_model_weig\r\nhts was skipped. Reason: \r\n('D:\\\\Deep_learning_group\\\\Projects\\\\DL13-WESAD\\\\tests\\\\test_tensorboard_tracki\r\nng.py', 125, 'Skipped: Original runtime source snapshot unavailable.')\r\n77 passed, 1 skipped in 291.59s (0:04:51)\r\n"
+}

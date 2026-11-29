@@ -1,0 +1,19 @@
+{
+  "group_id": "20261129T143112Z_8c9f8bcf",
+  "verified_at": "2026-11-29T15:10:39.363739+00:00",
+  "validation": "passed",
+  "preflight_sha256": "caaf147b8422eefd8844549eec73dfec42d6dfd83b4f9d4c4fde4e9b835d19d9",
+  "before_evaluator_sha256": "a065deef1616ce376f533c1ead014494e49256fa27426fe8fdeeb5de9c0f7416",
+  "after_evaluator_sha256": "dbc0cee5335572be85789b67fe9ad9fe4447933830976113093f5a29cb0d0396",
+  "fold_id": 1,
+  "last_epoch_before_resume": 23,
+  "best_epoch_before_resume": 8,
+  "global_steps_before_resume": 920,
+  "last_checkpoint_sha256": "52f0734879d1a98ddaf36fbba133cf9816c613e51d0e191082810108f2a9d9f2",
+  "original_predictions_sha256": "73bdb52526ac2770a53e0875408c18c36bf970a9efd6af066830163adbcecefc",
+  "original_best_checkpoint_sha256": "1e188eeaced43789f9acad140e041e59d26bda64bf4ebacc40e6ac3a585827ab",
+  "subject_exports_checked": 3,
+  "same_test_prediction_bytes": true,
+  "cause": "Native cached metadata kept CSV labels as strings; export_test passed them to fixed-label subject metrics.",
+  "change": "Coerce true_label to int at Test export only; input tensors, best selection, probabilities and training were unchanged."
+}

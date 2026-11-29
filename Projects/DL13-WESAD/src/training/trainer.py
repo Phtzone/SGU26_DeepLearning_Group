@@ -12,7 +12,7 @@ from src.models import build_model
 from src.training.optimizer import make_optimizer, class_weights
 from src.training.callbacks import SelectionState
 from src.training.checkpoint import save_checkpoint, load_checkpoint
-from src.evaluation.evaluator import evaluate, export_test
+from src.evaluation.evaluator import evaluate, export_test, inputs_to_device
 from src.evaluation.metrics import metrics_by_subject
 from src.evaluation.visualization import training_plots, confusion_plot
 from src.utils.experiment_tracking import TrainingTracker
@@ -40,7 +40,8 @@ def recover_epoch_logs(logger, history):
             method(row)
 
 
-def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=False, interrupt=None, group_id=None, total_folds=None):
+def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=False, interrupt=None, group_id=None,
+               total_folds=None, *, native_manifest=None):
     folder.mkdir(parents=True, exist_ok=True)
     if completed_fold(folder):
         if not resume:
@@ -62,18 +63,29 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
     write_json(metadata_path, metadata)
     started = time.perf_counter()
     history, elapsed_before = [], 0.0
+    datasets = {}
+    native = config['data'].get('source') == 'native_rate'
     try:
         seed_everything(seed, config['runtime']['deterministic'], config['runtime']['torch_threads'])
         requested = config['runtime']['device']
         device = torch.device(('cuda' if torch.cuda.is_available() else 'cpu') if requested == 'auto' else requested)
         logger.event('fold_start', run_id=metadata['run_id'], attempt_id=attempt, fold_id=fold['fold_id'], seed=seed, device=str(device))
-        window_centering = config.get('preprocessing', {}).get('window_centering')
-        datasets = {role: WindowDataset(cache, fold[role], window_centering=window_centering)
-                    for role in ('train', 'validation', 'test')}
-        scaler = ChannelScaler().fit(datasets['train'])
+        if native:
+            from src.data.multirate_dataset import MultiRateDataset, MultiRateScaler
+
+            for role in ('train', 'validation', 'test'):
+                datasets[role] = MultiRateDataset(cache, fold, role, verified_manifest=native_manifest)
+            scaler = MultiRateScaler().fit(datasets['train'])
+            for dataset in datasets.values():
+                dataset.set_scaler(scaler)
+        else:
+            window_centering = config.get('preprocessing', {}).get('window_centering')
+            datasets = {role: WindowDataset(cache, fold[role], window_centering=window_centering)
+                        for role in ('train', 'validation', 'test')}
+            scaler = ChannelScaler().fit(datasets['train'])
+            for dataset in datasets.values():
+                dataset.scaler = scaler
         scaler.save(folder / 'normalization.json')
-        for dataset in datasets.values():
-            dataset.scaler = scaler
         logger.event('preprocessing', train_subjects=fold['train'], validation_subjects=fold['validation'], test_subjects=fold['test'], window_counts={k: len(v) for k, v in datasets.items()})
         tc = config['training']
         loaders = {role: DataLoader(dataset, batch_size=tc['batch_size'], shuffle=False, num_workers=config['runtime']['num_workers']) for role, dataset in datasets.items()}
@@ -84,9 +96,11 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
         criterion = torch.nn.CrossEntropyLoss(weight=weights)
         selection = SelectionState(tc['early_stopping_patience'], tc['early_stopping_min_delta'])
         subject_selection = config['selection']['metric'] == 'val_subject_macro_f1'
-        if datasets['train'].timeline:
+        if native or datasets['train'].timeline:
+            input_shape = datasets['train'].manifest['branch_shapes'] if native else list(
+                datasets['train'].raw_window(fold['train'][0], 0).shape)
             metadata.update(group_id=group_id or folder.parent.parent.name, selection_metric=config['selection']['metric'],
-                            input_shape=list(datasets['train'].raw_window(fold['train'][0], 0).shape))
+                            input_shape=input_shape)
         last_path, best_path = folder / 'checkpoints/last.pt', folder / 'checkpoints/best.pt'
         epoch_start, step, best_state = 1, 0, None
         cache_keys = {s: key for dataset in datasets.values() for s, key in dataset.cache_keys.items()}
@@ -129,7 +143,7 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
                 numerator, denominator = 0.0, 0.0
                 for batch_index, (x, y, _) in enumerate(train_loader):
                     batch_time = time.perf_counter()
-                    x, y = x.to(device), y.to(device)
+                    x, y = inputs_to_device(x, device), y.to(device)
                     optimizer.zero_grad(set_to_none=True)
                     logits = model(x)
                     loss = criterion(logits, y)
@@ -175,7 +189,7 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
                     epoch_row.update(val_subject_macro_f1=score, best_val_subject_macro_f1=selection.best_score,
                                      best_val_macro_f1=pooled_at_best)
                     val_row.update(val_subject_macro_f1=score, val_macro_f1_by_subject=subject_f1)
-                if scaler.window_centering:
+                if native or scaler.window_centering:
                     epoch_row.update(train_stress_recall=train_metrics['recall_per_class'][1],
                                      val_stress_recall=val['recall_per_class'][1])
                 history.append({**epoch_row, 'epoch_log': epoch_row, 'validation_log': val_row})
@@ -202,7 +216,7 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
             # Test loader is first consumed only after model selection has finished.
             model.load_state_dict(load_checkpoint(best_path)['model'])
             test, probabilities, indices = evaluate(model, loaders['test'], device, weights)
-            if datasets['test'].timeline:
+            if native or datasets['test'].timeline:
                 test['stress_recall'] = test['recall_per_class'][1]
             export_test(folder / 'metrics', datasets['test'], test, probabilities, indices, fold['fold_id'])
             write_json(folder / 'metrics/best_validation.json', history[selection.best_epoch - 1]['validation_log'])
@@ -218,6 +232,13 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
         if subject_selection:
             metadata.update(best_val_subject_macro_f1=selection.best_score,
                             best_val_macro_f1=history[selection.best_epoch - 1]['val_macro_f1'])
+        if native:
+            import psutil
+
+            memory = psutil.Process().memory_info()
+            metadata['process_memory'] = {'final_rss_bytes': memory.rss,
+                                          'process_peak_working_set_bytes': getattr(memory, 'peak_wset', None),
+                                          'peak_cuda_allocated_bytes': torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else None}
         write_json(metadata_path, metadata)
         logger.event('test_completed', macro_f1=test['macro_f1'], balanced_accuracy=test['balanced_accuracy'])
         logger.event('fold_end', status='completed')
@@ -233,3 +254,6 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
         raise
     finally:
         logger.finish_run(metadata.get('status', 'failed'))
+        if native:
+            for dataset in datasets.values():
+                dataset.close()
