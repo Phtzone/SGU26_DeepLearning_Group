@@ -1,0 +1,152 @@
+{
+  "passed": true,
+  "data_fingerprint": "9f2f09b7aee2ec94134a4734d7b9a1382e03936a49ecb9e8c5952e3b92760772",
+  "original_artifacts_unchanged": true,
+  "training_performed": false,
+  "model_evaluation_performed": false,
+  "Test_used_for_preprocessing_statistics": false,
+  "preprocessing_scope": "Fold 1 Train/Validation only",
+  "scalers_shared_across_models": [
+    {
+      "fold": 1,
+      "mode": "control",
+      "CNN_GRU_scalers_equal": true
+    },
+    {
+      "fold": 1,
+      "mode": "window_zscore",
+      "CNN_GRU_scalers_equal": true
+    },
+    {
+      "fold": 2,
+      "mode": "control",
+      "CNN_GRU_scalers_equal": true
+    },
+    {
+      "fold": 2,
+      "mode": "window_zscore",
+      "CNN_GRU_scalers_equal": true
+    },
+    {
+      "fold": 3,
+      "mode": "control",
+      "CNN_GRU_scalers_equal": true
+    },
+    {
+      "fold": 3,
+      "mode": "window_zscore",
+      "CNN_GRU_scalers_equal": true
+    },
+    {
+      "fold": 4,
+      "mode": "control",
+      "CNN_GRU_scalers_equal": true
+    },
+    {
+      "fold": 4,
+      "mode": "window_zscore",
+      "CNN_GRU_scalers_equal": true
+    },
+    {
+      "fold": 5,
+      "mode": "control",
+      "CNN_GRU_scalers_equal": true
+    },
+    {
+      "fold": 5,
+      "mode": "window_zscore",
+      "CNN_GRU_scalers_equal": true
+    }
+  ],
+  "preprocessing_checks": [
+    {
+      "subject": "S7",
+      "split": "train",
+      "windows": 142,
+      "preserved_EDA_temperature": true,
+      "selected_channel_local_zscore_checked": true
+    },
+    {
+      "subject": "S4",
+      "split": "train",
+      "windows": 140,
+      "preserved_EDA_temperature": true,
+      "selected_channel_local_zscore_checked": true
+    },
+    {
+      "subject": "S11",
+      "split": "train",
+      "windows": 144,
+      "preserved_EDA_temperature": true,
+      "selected_channel_local_zscore_checked": true
+    },
+    {
+      "subject": "S5",
+      "split": "train",
+      "windows": 142,
+      "preserved_EDA_temperature": true,
+      "selected_channel_local_zscore_checked": true
+    },
+    {
+      "subject": "S6",
+      "split": "train",
+      "windows": 142,
+      "preserved_EDA_temperature": true,
+      "selected_channel_local_zscore_checked": true
+    },
+    {
+      "subject": "S14",
+      "split": "train",
+      "windows": 143,
+      "preserved_EDA_temperature": true,
+      "selected_channel_local_zscore_checked": true
+    },
+    {
+      "subject": "S2",
+      "split": "train",
+      "windows": 137,
+      "preserved_EDA_temperature": true,
+      "selected_channel_local_zscore_checked": true
+    },
+    {
+      "subject": "S3",
+      "split": "train",
+      "windows": 136,
+      "preserved_EDA_temperature": true,
+      "selected_channel_local_zscore_checked": true
+    },
+    {
+      "subject": "S13",
+      "split": "train",
+      "windows": 144,
+      "preserved_EDA_temperature": true,
+      "selected_channel_local_zscore_checked": true
+    },
+    {
+      "subject": "S8",
+      "split": "validation",
+      "windows": 142,
+      "preserved_EDA_temperature": true,
+      "selected_channel_local_zscore_checked": true
+    },
+    {
+      "subject": "S17",
+      "split": "validation",
+      "windows": 147,
+      "preserved_EDA_temperature": true,
+      "selected_channel_local_zscore_checked": true
+    },
+    {
+      "subject": "S15",
+      "split": "validation",
+      "windows": 144,
+      "preserved_EDA_temperature": true,
+      "selected_channel_local_zscore_checked": true
+    }
+  ],
+  "windows": 2134,
+  "rejected_quality_windows": 2,
+  "Test_variant_counts": 4,
+  "Test_windows_each": 2134,
+  "Test_people_each": 15
+}
