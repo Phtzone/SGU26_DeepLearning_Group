@@ -1,0 +1,195 @@
+{
+  "passed": true,
+  "stage": "dataset_loader_scaler_verified",
+  "cache": "data\\processed\\multirate_native_windows_30s_15s",
+  "cache_bytes": 1478316335,
+  "cache_fingerprint": "f30e5d5b0f2fc7e84a8bce43356dd884e25ccc0a5767eefea75c0b93993dbc13",
+  "cache_normalized": false,
+  "subjects_cached": 15,
+  "input_windows": 2134,
+  "checks": [
+    {
+      "mode": "control",
+      "fold_id": 1,
+      "roles": {
+        "train": {
+          "subjects": [
+            "S7",
+            "S4",
+            "S11",
+            "S5",
+            "S6",
+            "S14",
+            "S2",
+            "S3",
+            "S13"
+          ],
+          "windows": 1270,
+          "batches": 318,
+          "mixed_subject_batches": 318,
+          "first_batch_shapes": {
+            "chest": [
+              4,
+              8,
+              21000
+            ],
+            "wrist_acc": [
+              4,
+              3,
+              960
+            ],
+            "wrist_bvp": [
+              4,
+              1,
+              1920
+            ],
+            "wrist_slow": [
+              4,
+              2,
+              120
+            ]
+          },
+          "full_iteration_seconds": 4.494589000001724,
+          "each_window_once": true
+        },
+        "validation": {
+          "subjects": [
+            "S8",
+            "S17",
+            "S15"
+          ],
+          "windows": 433,
+          "batches": 109,
+          "mixed_subject_batches": 2,
+          "first_batch_shapes": {
+            "chest": [
+              4,
+              8,
+              21000
+            ],
+            "wrist_acc": [
+              4,
+              3,
+              960
+            ],
+            "wrist_bvp": [
+              4,
+              1,
+              1920
+            ],
+            "wrist_slow": [
+              4,
+              2,
+              120
+            ]
+          },
+          "full_iteration_seconds": 1.4826821999995445,
+          "each_window_once": true
+        }
+      },
+      "fit_train_only": true,
+      "scaler_roundtrip_exact": true,
+      "scaler_unchanged_after_validation": true,
+      "train_normalized_mean_std_checked": true,
+      "scaler_fit_seconds": 4.432471199997963,
+      "test_loader_created": false,
+      "test_scoring": false,
+      "model_training": false
+    },
+    {
+      "mode": "window_zscore",
+      "fold_id": 1,
+      "roles": {
+        "train": {
+          "subjects": [
+            "S7",
+            "S4",
+            "S11",
+            "S5",
+            "S6",
+            "S14",
+            "S2",
+            "S3",
+            "S13"
+          ],
+          "windows": 1270,
+          "batches": 318,
+          "mixed_subject_batches": 318,
+          "first_batch_shapes": {
+            "chest": [
+              4,
+              8,
+              21000
+            ],
+            "wrist_acc": [
+              4,
+              3,
+              960
+            ],
+            "wrist_bvp": [
+              4,
+              1,
+              1920
+            ],
+            "wrist_slow": [
+              4,
+              2,
+              120
+            ]
+          },
+          "full_iteration_seconds": 5.2375991999979306,
+          "each_window_once": true
+        },
+        "validation": {
+          "subjects": [
+            "S8",
+            "S17",
+            "S15"
+          ],
+          "windows": 433,
+          "batches": 109,
+          "mixed_subject_batches": 2,
+          "first_batch_shapes": {
+            "chest": [
+              4,
+              8,
+              21000
+            ],
+            "wrist_acc": [
+              4,
+              3,
+              960
+            ],
+            "wrist_bvp": [
+              4,
+              1,
+              1920
+            ],
+            "wrist_slow": [
+              4,
+              2,
+              120
+            ]
+          },
+          "full_iteration_seconds": 1.5339741999996477,
+          "each_window_once": true
+        }
+      },
+      "fit_train_only": true,
+      "scaler_roundtrip_exact": true,
+      "scaler_unchanged_after_validation": true,
+      "train_normalized_mean_std_checked": true,
+      "scaler_fit_seconds": 4.261637899999187,
+      "test_loader_created": false,
+      "test_scoring": false,
+      "model_training": false
+    }
+  ],
+  "source_files_unchanged": true,
+  "model_training": false,
+  "test_evaluated": false,
+  "split_changed": false,
+  "LOSO_created": false,
+  "torch_version": "2.14.0+cpu",
+  "normalization_policy_locked_for_future_experiments": false
+}

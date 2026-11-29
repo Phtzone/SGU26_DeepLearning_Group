@@ -1,0 +1,125 @@
+{
+  "requested": {
+    "experiment": {
+      "id": "multirate_input_check",
+      "stage": "input_verification_only",
+      "model_training": false,
+      "normalized": false
+    },
+    "data": {
+      "raw_dir": "data/raw/WESAD",
+      "common_rate_dir": "data/processed/common_rate_64hz",
+      "reference_index": "results/window_zscore_test/20261125_cnn_gru_seed42/window_index",
+      "reference_sampling_rate": 64,
+      "window_seconds": 30,
+      "stride_seconds": 15,
+      "labels": [
+        1,
+        2,
+        3
+      ],
+      "quality_policy": "reuse_frozen_common_rate_all_samples_valid"
+    },
+    "split": {
+      "reference": "splits/grouped_5fold_seed42.json",
+      "protocol_changed": false,
+      "loso_created": false
+    },
+    "storage": {
+      "duplicate_raw_arrays": false,
+      "write_window_index_only": true
+    }
+  },
+  "branches": {
+    "chest": {
+      "rate": 700,
+      "channels": [
+        "chest_ACC_X",
+        "chest_ACC_Y",
+        "chest_ACC_Z",
+        "chest_ECG",
+        "chest_EMG",
+        "chest_EDA",
+        "chest_Temp",
+        "chest_Resp"
+      ],
+      "sources": [
+        [
+          "chest",
+          "ACC"
+        ],
+        [
+          "chest",
+          "ECG"
+        ],
+        [
+          "chest",
+          "EMG"
+        ],
+        [
+          "chest",
+          "EDA"
+        ],
+        [
+          "chest",
+          "Temp"
+        ],
+        [
+          "chest",
+          "Resp"
+        ]
+      ]
+    },
+    "wrist_acc": {
+      "rate": 32,
+      "channels": [
+        "wrist_ACC_X",
+        "wrist_ACC_Y",
+        "wrist_ACC_Z"
+      ],
+      "sources": [
+        [
+          "wrist",
+          "ACC"
+        ]
+      ]
+    },
+    "wrist_bvp": {
+      "rate": 64,
+      "channels": [
+        "wrist_BVP"
+      ],
+      "sources": [
+        [
+          "wrist",
+          "BVP"
+        ]
+      ]
+    },
+    "wrist_slow": {
+      "rate": 4,
+      "channels": [
+        "wrist_EDA",
+        "wrist_TEMP"
+      ],
+      "sources": [
+        [
+          "wrist",
+          "EDA"
+        ],
+        [
+          "wrist",
+          "TEMP"
+        ]
+      ]
+    }
+  },
+  "reference_data_fingerprint": "9f2f09b7aee2ec94134a4734d7b9a1382e03936a49ecb9e8c5952e3b92760772",
+  "normalized": false,
+  "sample_interval": "each branch keeps native sample timestamps in [start_64/64,end_64/64)",
+  "origin_assumption": "relative time origin follows the supplied WESAD recordings; no estimated device-lag correction",
+  "sampling_clock_rounding": "integer ceil endpoints; first native timestamp can be later by less than 1/native_rate",
+  "split_changed": false,
+  "model_training": false,
+  "model_evaluation": false
+}

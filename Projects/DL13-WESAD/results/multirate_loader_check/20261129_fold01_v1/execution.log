@@ -1,0 +1,14 @@
+2026-11-29 17:01:46,207 INFO PASS cache S2: 137 windows, raw SHA-256 matches input audit
+2026-11-29 17:01:51,616 INFO PASS cache S3: 136 windows, raw SHA-256 matches input audit
+2026-11-29 17:01:56,864 ERROR Loader check failed.
+Traceback (most recent call last):
+  File "D:\SGU26_DeepLearning_Group\Projects\DL13-WESAD\scripts\check_multirate_loader.py", line 196, in run
+    cache,split,manifest,source=build_cache(cfg,logger,output)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SGU26_DeepLearning_Group\Projects\DL13-WESAD\scripts\check_multirate_loader.py", line 68, in build_cache
+    write_subject(cache/subject,recording,subject_rows,entry['sha256'])
+  File "D:\SGU26_DeepLearning_Group\Projects\DL13-WESAD\src\data\multirate_cache.py", line 45, in write_subject
+    stage.rename(folder)
+  File "C:\Users\thach\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1364, in rename
+    os.rename(self, target)
+PermissionError: [WinError 5] Access is denied: 'D:\\SGU26_DeepLearning_Group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\.native-4berbn_5\\subject' -> 'D:\\SGU26_DeepLearning_Group\\Projects\\DL13-WESAD\\data\\processed\\multirate_native_windows_30s_15s\\S4'
