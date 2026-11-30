@@ -37,7 +37,7 @@ def load_config(path=None):
             'experiments/common_rate64_gru_grouped5fold_v1/config.yaml. '
             'Refusing to fall back to historical wrist preprocessing.')
     if config['experiment']['status'] == 'planned':
-        raise NotImplementedError('This experiment is planned; only CNN-1D and GRU are implemented.')
+        raise NotImplementedError('This experiment is planned; it cannot be run.')
     if config['data']['max_windows_per_subject'] is not None:
         raise ValueError('Research runs must use every valid window.')
     if config['split']['protocol'] != 'grouped_subject_wise_5fold' or config['split']['split_seed'] != 42:
@@ -45,18 +45,19 @@ def load_config(path=None):
     data, selection = config['data'], config['selection']
     source = data.get('source', 'legacy_wrist')
     allowed_selection = {'val_macro_f1', 'val_subject_macro_f1'} if source in ('common_rate', 'native_rate') else {'val_macro_f1'}
-    if (config['experiment']['model'] not in ('cnn1d', 'gru') or selection.get('metric') not in allowed_selection
+    model_name = config['experiment']['model']
+    if (model_name not in ('cnn1d', 'gru', 'cnn_gru') or selection.get('metric') not in allowed_selection
             or selection != {'metric': selection.get('metric'), 'mode': 'max', 'tie_breaker': 'val_loss'}):
         raise ValueError('Unsupported model/selection protocol.')
-    if config['experiment']['model'] == 'gru':
+    if model_name in ('gru', 'cnn_gru'):
         options = config.get('model', {})
         if set(options) - {'hidden_size', 'dropout'}:
-            raise ValueError('Unsupported GRU model options.')
+            raise ValueError('Unsupported recurrent model options.')
         hidden = options.get('hidden_size', 64)
         if isinstance(hidden, bool) or not isinstance(hidden, int) or hidden <= 0:
-            raise ValueError('GRU hidden_size must be a positive integer.')
+            raise ValueError('Recurrent hidden_size must be a positive integer.')
         if not 0 <= options.get('dropout', 0.3) < 1:
-            raise ValueError('GRU dropout must be in [0, 1).')
+            raise ValueError('Recurrent dropout must be in [0, 1).')
     elif set(config.get('model', {})) - {'dropout'} or not 0 <= config.get('model', {}).get('dropout', 0.3) < 1:
         raise ValueError('CNN options support only dropout in [0, 1).')
     if config['data']['labels'] != [1, 2, 3] or config['runtime']['parallel_folds'] != 1:
@@ -78,6 +79,8 @@ def load_config(path=None):
             raise ValueError('The common-rate protocol requires 64 Hz, 30/15 s windows and all samples valid.')
         if not channels or channels != [c for c in CHANNELS if c in channels] or not data.get('processed_dir'):
             raise ValueError('Common-rate data require an ordered channel list and processed directory.')
+        if model_name == 'cnn_gru' and tuple(channels) != CHANNELS:
+            raise ValueError('E3 CNN-GRU requires all 14 Common-rate channels.')
         if config['experiment']['id'] == 'common_rate64_cnn1d_grouped5fold_v1' and (
                 tuple(channels) != CHANNELS or config['experiment']['model'] != 'cnn1d'
                 or selection['metric'] != 'val_subject_macro_f1'):
@@ -101,6 +104,8 @@ def load_config(path=None):
                 or not all(data.get(key) for key in ('processed_dir', 'input_audit', 'common_rate_train', 'common_rate_test'))):
             raise ValueError('Native-rate requires the audited channels, ten-channel transform, cache and comparator paths.')
     elif source == 'legacy_wrist':
+        if model_name == 'cnn_gru':
+            raise ValueError('CNN-GRU E3 requires the Common-rate 14-channel protocol.')
         sensors = data['sensors']
         if not sensors or len(set(sensors)) != len(sensors) or not set(sensors) <= {'ACC', 'BVP', 'EDA'}:
             raise ValueError('Unsupported or duplicate sensors.')
@@ -110,9 +115,23 @@ def load_config(path=None):
         from src.data.normalization import window_centering_channels
 
         preprocessing = config['preprocessing']
-        if not isinstance(preprocessing, dict) or set(preprocessing) - {'window_centering'}:
+        if not isinstance(preprocessing, dict) or set(preprocessing) - {'window_centering', 'window_zscore'}:
             raise ValueError('Invalid preprocessing options.')
         window_centering_channels(preprocessing.get('window_centering'), data.get('channels', ()) if source == 'common_rate' else ())
+        window_zscore = preprocessing.get('window_zscore', False)
+        if type(window_zscore) is not bool:
+            raise ValueError('preprocessing.window_zscore must be a boolean.')
+        if window_zscore:
+            from src.data.window_preprocessing import OSCILLATORY_CHANNELS
+
+            if source != 'common_rate' or not set(OSCILLATORY_CHANNELS) <= set(data.get('channels', ())):
+                raise ValueError('Window z-score requires all ten audited oscillatory channels in Common-rate data.')
+    if model_name == 'cnn_gru':
+        preprocessing = config.get('preprocessing', {})
+        if source != 'common_rate' or not preprocessing.get('window_zscore', False):
+            raise ValueError('E3 CNN-GRU requires Common-rate data with window_zscore enabled.')
+        if preprocessing.get('window_centering') is not None:
+            raise ValueError('E3 CNN-GRU does not combine window_zscore with window_centering.')
     from src.utils.tensorboard_tracker import tracking_options
     tracking_options(config)
     return config

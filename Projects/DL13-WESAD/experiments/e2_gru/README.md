@@ -1,5 +1,7 @@
 # E2 — GRU
 
+> Đây là kết quả lịch sử của giao thức cổ tay 5 kênh. E2 Common-rate 14 kênh là một experiment độc lập; E3 hiện cũng được triển khai riêng. Xem [Common-rate E2](../common_rate64_gru_grouped5fold_v1/README.md) và [E3](../e3_cnn_gru/README.md).
+
 Đã chạy xong 5 folds ngày 17/11/2026. GROUP_ID: `20261117T075316Z_14889891`. Tổng 151 epochs, 6.133 batches và 2.136 dự đoán Test, đủ 15 người.
 
 | Model, seed 42 | Macro-F1 trung bình 15 người |
@@ -22,7 +24,7 @@ GRU một chiều, một lớp, 64 hidden units. Mỗi cửa sổ có 5 kênh v�
 
 Đợt này chạy một cấu hình, seed 42; không dò thêm thông số. Learning rate 0.001, weight decay 0.0001, batch size 32, tối đa 100 epochs và patience 15, giống CNN gốc. Giữ nguyên cache, split, chuẩn hóa Train-only, weighted cross-entropy và cách chọn checkpoint bằng Validation Macro-F1. Không sửa cấu hình giữa lượt chạy.
 
-Đây là lượt đầu triển khai GRU. Kết quả một seed chưa đủ để kết luận RQ1 hay lập báo cáo độ ổn định giữa seeds. CNN-GRU chưa được triển khai. Các lượt tuning CNN trước đó vẫn giữ trong lịch sử; không xem chúng như ngân sách tuning đã cân bằng cho mọi kiến trúc.
+Đây là lượt đầu triển khai GRU. Kết quả một seed chưa đủ để kết luận RQ1 hay lập báo cáo độ ổn định giữa seeds. Tại thời điểm lượt chạy cổ tay 5 kênh này, CNN-GRU chưa được triển khai; E3 hiện hành thuộc benchmark Common-rate 14 kênh riêng. Các lượt tuning CNN trước đó vẫn giữ trong lịch sử; không xem chúng như ngân sách tuning đã cân bằng cho mọi kiến trúc.
 
 Metric chính để báo cáo là `subject_level.macro_f1.mean` trong `summary.json`: tính Macro-F1 riêng từng người, rồi lấy trung bình đều 15 người. Đây là điểm Test sau chọn checkpoint. `fold_level` và `pooled_oof` là các cách tổng hợp bổ sung. Độ lệch chuẩn giữa 15 người không phải độ lệch chuẩn giữa seeds.
 

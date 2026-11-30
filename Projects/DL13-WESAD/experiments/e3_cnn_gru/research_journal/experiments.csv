@@ -1,0 +1,5 @@
+﻿,Thí Nghiệm,Ngày chạy,Người làm,Nội dung,Kết quả,code/notebook,log,Trạng Thái
+,common_rate64_cnn_gru_window_zscore_grouped5fold_v1,2026-12-01,,"CNN-GRU Common-rate 14 kênh, 64 Hz; cửa sổ 30 giây, stride 15 giây; grouped subject-wise 5-fold (9 Train/3 Validation/3 Test), seed 42. Window z-score trên 10 kênh dao động; scaler được fit trên Train của từng fold. GROUP_ID: 20261130T175245Z_f7d2d48c.","Test theo subject (mean ± SD, n=15): Macro-F1 0.4178 ± 0.1726; Balanced Accuracy 0.4727 ± 0.1567; Accuracy 0.5726 ± 0.1686. Pooled OOF (2,134 windows): Macro-F1 0.4779; Balanced Accuracy 0.4714; Accuracy 0.5722; Stress Recall 0.4107. Hậu kiểm: PASS 5/5 folds.","config.yaml
+../../src/models/cnn_gru.py","../../runs/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T175245Z_f7d2d48c
+../../results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T175245Z_f7d2d48c/summary.json
+../../results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T175245Z_f7d2d48c/verification.json",Hoàn thành; đã kiểm chứng đủ 5/5 folds

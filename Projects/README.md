@@ -98,7 +98,7 @@ python -m scripts.run_grouped_cv --experiment experiments/e1_cnn/config.yaml
 
 Một lệnh chạy tuần tự đủ 5 folds, tự tạo GROUP_ID mới. Không dùng canonical GROUP_ID để thử cấu hình. Mỗi fold khởi tạo model mới; selection chỉ dựa Validation, Test đánh giá sau khi chọn best checkpoint. Cách chạy một fold và resume an toàn đã có trong [README E1](DL13-WESAD/experiments/e1_cnn/README.md).
 
-E2 GRU, E3 CNN-GRU còn là placeholders với trạng thái `planned`; sensor ablations là kế hoạch. Khi triển khai, dùng experiment directories và GROUP_ID riêng, cùng protocol để so sánh; không sửa weights, logs, predictions hoặc figures E1 để phục vụ model mới.
+Common-rate E1 CNN và E2 GRU 14 kênh đã hoàn tất 5 folds. E3 CNN-GRU hiện đã được triển khai theo cùng dữ liệu/split/training protocol, với window z-score; chưa có lượt huấn luyện E3. Xem [E3 protocol và lệnh preflight](DL13-WESAD/experiments/e3_cnn_gru/README.md). Ablations cảm biến vẫn là kế hoạch. Dùng GROUP_ID riêng cho lượt mới, không sửa artifacts E1/E2.
 
 ## Sử dụng checkpoint cho inference
 

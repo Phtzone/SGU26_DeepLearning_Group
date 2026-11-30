@@ -28,6 +28,7 @@ class WindowDataset(Dataset):
             self.input_channels = len(channel_indices)
         centered_channels = window_centering_channels(window_centering, selected_channels)
         self.center_indices = [selected_channels.index(channel) for channel in centered_channels]
+        self.window_zscore_channels = ()
         self.window_centering = ({'enabled': True, 'method': 'median', 'channels': list(centered_channels)}
                                  if centered_channels else None)
         for subject in self.subjects:
@@ -91,3 +92,16 @@ class WindowDataset(Dataset):
         if self.scaler is not None:
             x = self.scaler.transform(x)
         return torch.from_numpy(x), int(self.labels[index]), index
+
+
+def make_window_dataset(cache, subjects, config):
+    preprocessing = config.get('preprocessing', {})
+    window_centering = preprocessing.get('window_centering')
+    if preprocessing.get('window_zscore', False):
+        from src.data.window_preprocessing import PreprocessedWindowDataset
+
+        return PreprocessedWindowDataset(
+            cache, subjects, config['data']['channels'], 'window_zscore',
+            window_centering=window_centering,
+        )
+    return WindowDataset(cache, subjects, window_centering=window_centering)

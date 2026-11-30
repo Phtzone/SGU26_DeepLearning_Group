@@ -6,7 +6,7 @@ import numpy as np
 import torch
 import yaml
 from torch.utils.data import DataLoader
-from src.data.dataset import WindowDataset
+from src.data.dataset import make_window_dataset
 from src.data.normalization import ChannelScaler
 from src.models import build_model
 from src.training.optimizer import make_optimizer, class_weights
@@ -79,14 +79,21 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
             for dataset in datasets.values():
                 dataset.set_scaler(scaler)
         else:
-            window_centering = config.get('preprocessing', {}).get('window_centering')
-            datasets = {role: WindowDataset(cache, fold[role], window_centering=window_centering)
-                        for role in ('train', 'validation', 'test')}
+            datasets = {
+                role: make_window_dataset(cache, fold[role], config)
+                for role in ('train', 'validation', 'test')
+            }
             scaler = ChannelScaler().fit(datasets['train'])
             for dataset in datasets.values():
                 dataset.scaler = scaler
         scaler.save(folder / 'normalization.json')
-        logger.event('preprocessing', train_subjects=fold['train'], validation_subjects=fold['validation'], test_subjects=fold['test'], window_counts={k: len(v) for k, v in datasets.items()})
+        logger.event(
+            'preprocessing', train_subjects=fold['train'], validation_subjects=fold['validation'],
+            test_subjects=fold['test'], window_counts={k: len(v) for k, v in datasets.items()},
+            window_zscore_channels=list(getattr(
+                scaler, 'window_zscore_channels', config['data'].get('window_zscore_channels', ())
+            )),
+        )
         tc = config['training']
         loaders = {role: DataLoader(dataset, batch_size=tc['batch_size'], shuffle=False, num_workers=config['runtime']['num_workers']) for role, dataset in datasets.items()}
         train_loader = DataLoader(datasets['train'], batch_size=tc['batch_size'], shuffle=True, num_workers=config['runtime']['num_workers'])

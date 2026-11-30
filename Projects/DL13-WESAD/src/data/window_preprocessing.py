@@ -1,4 +1,4 @@
-"""Window-local preprocessing for a validation-only CNN diagnostic."""
+"""Window-local preprocessing for Common-rate experiments and diagnostics."""
 import numpy as np
 from src.data.dataset import WindowDataset
 
@@ -21,11 +21,14 @@ def window_zscore(window, channels):
 
 
 class PreprocessedWindowDataset(WindowDataset):
-    def __init__(self, cache, subjects, channels, mode):
-        super().__init__(cache,subjects)
+    def __init__(self, cache, subjects, channels, mode, *, window_centering=None):
+        super().__init__(cache, subjects, window_centering=window_centering)
         if not self.timeline or mode not in ('control','window_zscore'):
             raise ValueError('Expected common-rate timelines and supported preprocessing mode.')
         self.channels,self.mode=list(channels),mode
+        self.window_zscore_channels = tuple(
+            channel for channel in self.channels if mode == 'window_zscore' and channel in OSCILLATORY_CHANNELS
+        )
 
     def raw_window(self,subject,offset):
         x=super().raw_window(subject,offset)

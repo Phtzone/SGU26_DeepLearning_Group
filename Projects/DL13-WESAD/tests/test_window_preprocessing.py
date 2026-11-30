@@ -25,7 +25,7 @@ def test_nonfinite_input_fails():
 
 
 def test_dataset_scaler_fits_transformed_train_and_applies_once(tmp_path):
-    from src.data.window_preprocessing import PreprocessedWindowDataset
+    from src.data.dataset import make_window_dataset
     from src.data.normalization import ChannelScaler
     from src.utils.tracking import write_json
     import csv
@@ -41,8 +41,9 @@ def test_dataset_scaler_fits_transformed_train_and_applies_once(tmp_path):
             w=csv.DictWriter(f,fieldnames=['subject_id','window_id','label','start_index','end_index']);w.writeheader()
             w.writerows({'subject_id':subject,'window_id':f'{subject}_{i}','label':i,'start_index':i*64,'end_index':(i+1)*64} for i in range(2))
     write_json(cache/'common_rate_index.json',{'audit':{'source':str(source),'notebook_config':{'channels':channels},'policy':{'channels':channels}}})
-    train=PreprocessedWindowDataset(cache,['S2'],channels,'window_zscore')
-    val=PreprocessedWindowDataset(cache,['S3'],channels,'window_zscore')
+    config={'data':{'channels':channels},'preprocessing':{'window_zscore':True}}
+    train=make_window_dataset(cache,['S2'],config)
+    val=make_window_dataset(cache,['S3'],config)
     scaler=ChannelScaler().fit(train)
     assert scaler.subjects==['S2']
     np.testing.assert_allclose(scaler.mean,[0,73.5,33],atol=1e-6)
@@ -51,3 +52,12 @@ def test_dataset_scaler_fits_transformed_train_and_applies_once(tmp_path):
     train.scaler=scaler
     assert np.array_equal(train[0][0].numpy(),expected)
     assert val.raw_window('S3',0)[1].mean()>100000
+    scaler.save(tmp_path/'normalization.json')
+    from src.utils.tracking import read_json
+    saved=read_json(tmp_path/'normalization.json')
+    assert saved['window_zscore']=={
+        'method':'per_window_channel_zscore',
+        'channels':['chest_ECG'],
+        'ddof':0,
+        'std_floor':1e-8,
+    }

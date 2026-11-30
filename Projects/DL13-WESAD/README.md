@@ -1,10 +1,10 @@
 # DL13-WESAD — Nhận diện trạng thái stress từ tín hiệu sinh lý
 
-**Phạm vi chính hiện tại: 14 kênh ngực và cổ tay, 3 lớp.** Đã chuẩn bị Common-rate 64 Hz, [chia cửa sổ 30 giây, stride 15 giây](docs/Common_rate_windowing.md) và tích hợp runner. [CNN 14 kênh](experiments/common_rate64_cnn1d_grouped5fold_v1/README.md) đã chạy đủ 5 folds. [GRU 14 kênh](experiments/common_rate64_gru_grouped5fold_v1/README.md) đã có cấu hình, kiểm tra kỹ thuật và nguồn dữ liệu khớp CNN; xem thư mục runs để theo dõi lượt chạy mới. Các phần kết quả E1/E2 và mô tả đầu vào 5 kênh bên dưới là lịch sử thử nghiệm cũ, không phải kết quả của bài 14 kênh.
+**Phạm vi chính hiện tại: 14 kênh ngực và cổ tay, 3 lớp.** Common-rate 64 Hz, [cửa sổ 30 giây, stride 15 giây](docs/Common_rate_windowing.md) và runner đã được tích hợp. [CNN 14 kênh](experiments/common_rate64_cnn1d_grouped5fold_v1/README.md) và [GRU 14 kênh](experiments/common_rate64_gru_grouped5fold_v1/README.md) đều đã chạy đủ 5 folds. E3 hiện được định nghĩa cho cùng giao thức Common-rate với window z-score; xem [E3 CNN-GRU](experiments/e3_cnn_gru/README.md). Các kết quả và mô tả 5 kênh bên dưới là lịch sử, không đại diện cho thí nghiệm 14 kênh.
 
 Research Journal của thí nghiệm hiện tại và các thí nghiệm mới dùng sáu tệp CSV trong thư mục `research_journal/` của từng experiment. Ghi ngày thực tế, GROUP_ID và đường dẫn minh chứng. [Quy ước Research Journal CSV](experiments/journal/README.md#research-journal-cho-thí-nghiệm-mới) · [Sổ XLSX lịch sử](experiments/journal/research_journal.xlsx).
 
-Dự án sử dụng PyTorch để phân loại ba trạng thái **baseline, stress và amusement** từ tín hiệu cảm biến cổ tay WESAD. Mục tiêu là đánh giá khả năng tổng quát hóa sang người chưa xuất hiện trong huấn luyện, đồng thời xây dựng quy trình thực nghiệm có thể truy xuất từ cấu hình, split, logs đến dự đoán. TensorBoard trình bày diễn biến huấn luyện; dữ liệu gốc của kết quả vẫn là các CSV/JSON và checkpoints cục bộ.
+Dự án sử dụng PyTorch để phân loại ba trạng thái **baseline, stress và amusement** từ tín hiệu WESAD ngực và cổ tay. Mục tiêu là đánh giá khả năng tổng quát hóa sang người chưa xuất hiện trong huấn luyện, đồng thời xây dựng quy trình thực nghiệm có thể truy xuất từ cấu hình, split, logs đến dự đoán. TensorBoard trình bày diễn biến huấn luyện; dữ liệu gốc của kết quả vẫn là các CSV/JSON và checkpoints cục bộ.
 
 ## 1. Mục tiêu nghiên cứu và tiến độ
 
@@ -12,14 +12,17 @@ Các câu hỏi nghiên cứu gồm: CNN-1D, GRU và CNN-GRU phân loại ba tr�
 
 | Thành phần | Trạng thái thực tế |
 |---|---|
-| E1 CNN-1D | Đã huấn luyện từ đầu và hoàn tất 5 folds; group chính thức `20261108T154303Z_474b38f9` |
-| E2 GRU | Đã triển khai và chạy đủ 5 folds, seed 42; [kết quả E2](experiments/e2_gru/README.md), group `20261117T075316Z_14889891` |
-| E3 CNN-GRU | Chưa triển khai: module còn là placeholder, cấu hình `planned` |
+| Common-rate CNN (E1 hiện hành) | 14 kênh, hoàn tất 5 folds; group `20261123T072126Z_2c81daac` |
+| Common-rate GRU (E2 hiện hành) | 14 kênh, hoàn tất 5 folds; group `20261124T100241Z_204cb671` |
+| Common-rate CNN-GRU (E3) | Hoàn tất 5 folds, group `20261130T175245Z_f7d2d48c`; subject-level Macro-F1 `0.4178 ± 0.1726`; [kết quả và evidence](experiments/e3_cnn_gru/README.md) |
+| E1/E2 cổ tay 5 kênh | Kết quả lịch sử; không trộn với benchmark Common-rate 14 kênh |
 | Loại bỏ từng cảm biến | Đã có cấu hình dự kiến; chưa có kết quả để báo cáo |
 
-[Registry E1](experiments/e1_cnn/baseline_registry.json) ghi trạng thái finalization và hash bằng chứng. Đây là baseline cố định để so sánh công bằng, không được chọn lại theo Test score. Xem [tài liệu E1](experiments/e1_cnn/README.md) để biết kiến trúc, splits và kết quả chi tiết.
+Benchmark Common-rate cố định dữ liệu, split và quy tắc chọn checkpoint; Test không được dùng để chọn model hay điều chỉnh cấu hình. E3 dùng cùng 14 kênh, cùng training/selection settings và tham chiếu run CNN để kiểm tra provenance. Các trang E1/E2 5 kênh giữ nguyên làm hồ sơ lịch sử.
 
-## 2. Dữ liệu và tiền xử lý
+## 2. Dữ liệu và tiền xử lý lịch sử — nhánh cổ tay 5 kênh
+
+Phần này cùng các kết quả E1/E2 ở dưới ghi lại benchmark cổ tay 5 kênh cũ. Benchmark hiện hành là Common-rate 14 kênh; xem cấu hình và báo cáo trong `experiments/common_rate64_*`.
 
 Nguồn dữ liệu là [WESAD tại UCI](https://archive.ics.uci.edu/dataset/465/wesad+wearable+stress+and+affect+detection). Dự án sử dụng đủ **15 subjects: S2–S11 và S13–S17**. Các nhóm subjects được cố định trong [split manifest](splits/grouped_5fold_seed42.json).
 
@@ -52,13 +55,13 @@ Checksum SHA256 của JSON canonical cho split: `239949dfebabd802091d14a4494d221
 DL13-WESAD/
 ├── src/
 │   ├── data/             # Kiểm tra, resampling, windows, cache, chuẩn hóa và splits
-│   ├── models/           # CNN-1D, GRU; CNN-GRU hiện còn placeholder
+│   ├── models/           # CNN-1D, GRU, CNN-GRU
 │   ├── training/         # Trainer, optimizer, selection và checkpoints
 │   ├── evaluation/       # Metrics, OOF, lịch sử và trực quan hóa
 │   └── utils/            # Cấu hình, console, CSV/JSON và TensorBoard
 ├── scripts/              # Các lệnh điều phối, tổng hợp và hậu kiểm
 ├── configs/              # Cấu hình nền
-├── experiments/          # Cấu hình/tài liệu E1, E2; kế hoạch E3 và ablation
+├── experiments/          # Common-rate E1/E2/E3, lịch sử 5 kênh và ablations
 ├── splits/               # Manifest subject-wise dùng chung
 ├── tests/                # Unit và regression tests với dữ liệu tổng hợp
 ├── data/                 # Raw/interim/processed cục bộ; không đóng gói audit
@@ -158,7 +161,7 @@ Canonical GROUP_ID: `20261108T154303Z_474b38f9`. **5/5 folds, 15 Test subjects d
 Độ lệch chuẩn giữa folds dùng `ddof=1`. Pooled OOF tính trực tiếp trên tất cả dự đoán, không phải trung bình năm scores. [Bảng từng fold và phân tích E1](experiments/e1_cnn/README.md) · [Summary](results/experiment_e1/20261108T154303Z_474b38f9/summary.json).
 <!-- ACTUAL_RESULTS_END -->
 
-E2 đã có một lượt thử hoàn chỉnh; xem [so sánh CNN và GRU theo người](results/experiment_e2/20261117T075316Z_14889891/cnn_gru_comparison.md). Chưa có E3 và chưa đánh giá nhiều seeds để kết luận RQ1. Registry E1 giữ group được chỉ định trước, không lựa chọn group có Test score cao nhất. Báo cáo mới dùng Macro-F1 trung bình đều theo người làm metric chính; trung bình theo folds và pooled OOF là các số bổ sung.
+Đây là kết quả E1/E2 lịch sử của nhánh 5 kênh. Benchmark 14 kênh hiện hành: [CNN E1](experiments/common_rate64_cnn1d_grouped5fold_v1/README.md), [GRU E2](experiments/common_rate64_gru_grouped5fold_v1/README.md), và [thiết kế E3 CNN-GRU + window z-score](experiments/e3_cnn_gru/README.md). Các kết quả window-z-score trước đó là thăm dò trên cùng cohort; không dùng Test đã xem để chọn hay điều chỉnh E3.
 
 ## 10. Kiểm chứng và tái lập
 
@@ -182,4 +185,4 @@ Mười lăm người trong bối cảnh thu thập WESAD và một training see
 
 ## 12. Hướng phát triển
 
-E2 GRU đã chạy một cấu hình với seed 42. Tiếp theo cần thống nhất ngân sách tuning và kế hoạch seeds trước khi mở rộng so sánh, rồi triển khai E3 CNN-GRU. Giữ cùng preprocessing, split và quy tắc selection. Với ablation EDA/BVP của CNN-GRU, đặt riêng kênh cần vô hiệu hóa bằng 0 sau chuẩn hóa và huấn luyện lại, giữ kích thước đầu vào. Các YAML ablation hiện mới là bản dự kiến, cần điều chỉnh trước khi chạy. Mỗi thiết kế/lượt chạy lưu riêng; không dùng Test để quyết định thay đổi thông số.
+E3 CNN-GRU đã hoàn tất một lượt grouped 5-fold trên Common-rate 14 kênh với window z-score trên 10 kênh dao động và scaler Train-only trên toàn bộ kênh. Kết quả và evidence được ghi tại [tài liệu E3](experiments/e3_cnn_gru/README.md). Đây là kết quả trên cùng cohort, không dùng để điều chỉnh thông số; các lượt chạy thêm cần group và seed riêng. Ablations EDA/BVP là các thí nghiệm riêng, cần cấu hình và group riêng.

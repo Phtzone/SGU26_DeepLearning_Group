@@ -4,7 +4,7 @@
 
 E1 là baseline CNN-1D được **huấn luyện từ đầu**, không dùng pretrained weights. Group chính thức là **`20261108T154303Z_474b38f9`**, hoàn tất đủ năm folds. Baseline giữ cố định thiết kế khoa học và kết quả để đối chiếu với E2 GRU/E3 CNN-GRU sau này. Chất lượng Fold 2 thấp không phải lý do chỉnh weights, splits hoặc chọn lại baseline theo Test score.
 
-[Baseline registry](baseline_registry.json) là điểm truy xuất trạng thái finalization, paths và SHA256. [Hậu kiểm](../../results/experiment_e1/20261108T154303Z_474b38f9/baseline_verification.json) ghi bằng chứng đọc checkpoints, tính lại metrics và đối chiếu TensorBoard. E2/E3 hiện còn placeholders với cấu hình `planned`; không có kết quả E2/E3 để so sánh.
+[Baseline registry](baseline_registry.json) là điểm truy xuất trạng thái finalization, paths và SHA256 cho baseline cổ tay 5 kênh này. [Hậu kiểm](../../results/experiment_e1/20261108T154303Z_474b38f9/baseline_verification.json) ghi bằng chứng đọc checkpoints, tính lại metrics và đối chiếu TensorBoard. E2 GRU và E3 CNN-GRU thuộc benchmark Common-rate 14 kênh riêng; không trộn kết quả giữa hai giao thức. Xem [Common-rate E1](../common_rate64_cnn1d_grouped5fold_v1/README.md), [Common-rate E2](../common_rate64_gru_grouped5fold_v1/README.md), và [E3](../e3_cnn_gru/README.md).
 
 ## 2. Dữ liệu, nhãn và tensor đầu vào
 
@@ -221,6 +221,6 @@ python -m pytest -q
 
 Kết quả toàn bộ pytest sau thay đổi: **50 passed, 2 skipped, 0 failed**. Hai skips là kiểm tra source snapshot/artifacts lịch sử đã xóa. Môi trường `.venv_new` chưa cài pytest; lần finalization chạy cùng Python/dependencies E1 bằng pytest 9.1.1 thuần Python trong thư mục tạm và tắt plugins ngoài dự án, không sửa môi trường training. Kết quả tests và môi trường kiểm thử được lưu trong registry/XML.
 
-Sau finalization, triển khai E2 GRU rồi E3 CNN-GRU; dùng cùng 15 subjects, preprocessing, split seed/training seed, Train-only normalization, validation selection và tổng hợp OOF để đối chiếu. Sensor ablations có group riêng. Không sửa baseline vì Test score thấp và chưa tuyên bố lợi ích của model chưa được triển khai.
+Lượt E1 này là kết quả lịch sử 5 kênh. Các mô hình 14 kênh được chạy trong experiment directories riêng, với cùng nguồn/split/selection của benchmark Common-rate. Sensor ablations cần group riêng. Không sửa baseline này vì Test score thấp hay dùng Test để chọn cấu hình.
 
 ZIP audit trước finalization vẫn được giữ nguyên để truy xuất lịch sử; nó chưa chứa source/README/metadata/hình v2 và registry mới. Muốn gửi trạng thái finalized đi audit cần đóng gói lại sau khi nhiệm vụ này hoàn tất; tác vụ hiện tại không tự tạo ZIP mới.

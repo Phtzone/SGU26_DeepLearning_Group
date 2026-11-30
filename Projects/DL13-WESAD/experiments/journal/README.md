@@ -1,5 +1,7 @@
 # Nhật ký nghiên cứu DL13
 
+> **Phân biệt giao thức:** Các hướng dẫn và ví dụ E1 5 kênh bên dưới là hồ sơ lịch sử. Benchmark hiện hành dùng Common-rate 14 kênh; E1/E2 14 kênh và E3 CNN-GRU dùng window z-score đã hoàn tất các lượt 5-fold được ghi tại [tài liệu E3](../e3_cnn_gru/README.md). Các run mới phải lưu cấu hình, GROUP_ID và evidence riêng; không trộn artifacts 5 kênh, Common-rate, và native-rate.
+
 ## Research Journal cho thí nghiệm mới
 
 Từ group `20261126T025058Z_fa1c92ea`, định dạng chính thức là sáu CSV dưới `experiments/<EXPERIMENT_ID>/research_journal/`. Sau khi tạo thư mục thí nghiệm, khởi tạo bảng ngay tại thư mục gốc của dự án.
@@ -27,7 +29,7 @@ Research Journal ghi diễn giải và liên kết hiện vật. Iteration logs,
 
 DL13 nhận diện ba trạng thái baseline, stress, amusement từ tín hiệu cổ tay WESAD: ACC, BVP và EDA. Có 15 người, 5 kênh ở 32 Hz; mỗi cửa sổ dài 30 giây, bước 15 giây. Đánh giá bằng grouped subject-wise 5-fold: mỗi fold có 9 người Train, 3 Validation, 3 Test. Chuẩn hóa chỉ fit trên Train; chọn checkpoint bằng Validation Macro-F1.
 
-E1 CNN-1D đã hoàn tất 5 folds. Trung bình Accuracy = 0.5072 ± 0.1117, Macro-F1 = 0.4493 ± 0.0933. Đây là mean/std giữa folds, không phải pooled OOF. GRU, CNN-GRU và sensor ablation chưa có kết quả để báo cáo.
+E1 CNN-1D đã hoàn tất 5 folds. Trung bình Accuracy = 0.5072 ± 0.1117, Macro-F1 = 0.4493 ± 0.0933. Đây là kết quả lịch sử của benchmark cổ tay 5 kênh, mean/std giữa folds chứ không phải pooled OOF; tại thời điểm ghi tài liệu này GRU/CNN-GRU chưa có kết quả.
 
 ## Bắt đầu từ đâu?
 
@@ -67,7 +69,7 @@ Kiểm tra `missing_subjects` rỗng và đủ 15 người trong kết quả dry
 - **Chạy CNN mới:** `python -m scripts.run_grouped_cv --experiment experiments/e1_cnn/config.yaml`. Runner tạo GROUP_ID mới và lưu logs/config/source/checkpoints. Dòng lệnh này dùng cấu hình E1 hiện tại.
 - **Tiếp tục lượt chạy bị gián đoạn:** thêm `--resume --group-id GROUP_ID_DANG_DO`. Giữ nguyên cấu hình khoa học và split. Group E1 chính thức đã hoàn tất, không cần resume để train thêm.
 - **Thay siêu tham số CNN:** sao chép YAML sang một thư mục thí nghiệm mới trong `experiments/`, ghi giả thuyết và thay đổi vào `research_journal/experiments.csv`, rồi chạy runner với YAML mới. Hiện runner vẫn ghi dưới `runs/experiment_e1` và `results/experiment_e1`, kể cả đổi experiment ID; dùng GROUP_ID để truy xuất chính xác.
-- **Thêm GRU/CNN-GRU:** triển khai tại `src/models/gru.py` hoặc `src/models/cnn_gru.py`; cập nhật chỗ tạo model trong `src/training/trainer.py`, validation trong `src/utils/config.py`, và runner `scripts/run_grouped_cv.py` để định tuyến output theo experiment. YAML tương ứng nằm tại `experiments/e2_gru/config.yaml` và `experiments/e3_cnn_gru/config.yaml`. Hiện chỉ đổi `planned` thành `implemented` chưa đủ vì trainer đang khởi tạo CNN trực tiếp và config chỉ nhận `cnn1d`.
+- **Thêm GRU/CNN-GRU (hướng dẫn lịch sử):** dòng hướng dẫn này được viết trước khi các mô hình được triển khai. Benchmark Common-rate hiện hành có [E2 GRU](../common_rate64_gru_grouped5fold_v1/README.md) và [E3 CNN-GRU](../e3_cnn_gru/README.md) riêng; không dùng YAML hay artifacts của E1/E2 cổ tay 5 kênh để chạy chúng.
 - **Bỏ từng cảm biến:** cấu hình dự kiến nằm trong `experiments/ablation/`; đọc và kiểm tra cấu hình trước khi chạy, ghi lượt chạy riêng.
 
 Giữ nguyên baseline chính thức để so sánh. Thí nghiệm mới phải có GROUP_ID mới. Khi so mô hình, giữ cùng dữ liệu, splits, preprocessing và nguyên tắc chọn checkpoint; không chọn cấu hình theo Test score.

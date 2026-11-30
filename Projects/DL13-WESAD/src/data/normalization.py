@@ -47,6 +47,7 @@ class ChannelScaler:
         self.std[self.std < 1e-8] = 1
         self.subjects, self.count = dataset.subjects, count
         self.window_centering = dataset.window_centering
+        self.window_zscore_channels = dataset.window_zscore_channels
         return self
 
     def transform(self, x):
@@ -58,4 +59,11 @@ class ChannelScaler:
                     'weighting': 'all timesteps in training windows, including overlap', 'ddof': 0}
         if self.window_centering:
             metadata['window_centering'] = self.window_centering
+        if self.window_zscore_channels:
+            metadata['window_zscore'] = {
+                'method': 'per_window_channel_zscore',
+                'channels': list(self.window_zscore_channels),
+                'ddof': 0,
+                'std_floor': 1e-8,
+            }
         write_json(path, metadata)

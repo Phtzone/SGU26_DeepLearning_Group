@@ -1,5 +1,6 @@
 """Construct implemented models without changing the historical CNN layout."""
 from src.models.cnn import CNN1D
+from src.models.cnn_gru import CNNGRUClassifier
 from src.models.gru import GRUClassifier
 
 
@@ -15,4 +16,6 @@ def build_model(config, input_channels):
         return CNN1D(input_channels, **config.get('model', {}))
     if name == 'gru':
         return GRUClassifier(input_channels, **config.get('model', {}))
+    if name == 'cnn_gru':
+        return CNNGRUClassifier(input_channels, **config.get('model', {}))
     raise ValueError(f'Unsupported model: {name}')

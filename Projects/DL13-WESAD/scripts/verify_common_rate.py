@@ -8,7 +8,7 @@ import torch
 
 from scripts.verify_e1_baseline import close, compare_metrics, safe_load_checkpoint, verify_scalars
 from src.data.common_rate import INDEX_METADATA, build_index
-from src.data.dataset import WindowDataset
+from src.data.dataset import make_window_dataset
 from src.data.normalization import ChannelScaler
 from src.data.splits import load_manifest
 from src.evaluation.aggregation import audit_iterations, read_csv as read_raw_csv, stats, validate_predictions
@@ -62,11 +62,17 @@ def verify_fold(folder, group_id, fold, seed, config, checksum, cache, *, native
             train.close()
     else:
         assert meta['input_shape'] == [len(config['data']['channels']), 1920]
-        window_centering = config.get('preprocessing', {}).get('window_centering')
-        train = WindowDataset(cache, fold['train'], window_centering=window_centering)
+        train = make_window_dataset(cache, fold['train'], config)
         scaler = ChannelScaler().fit(train)
         assert normalization['train_subjects'] == fold['train'] and normalization['sample_count_per_channel'] == scaler.count
         assert normalization.get('window_centering') == scaler.window_centering
+        expected_window_zscore = {
+            'method': 'per_window_channel_zscore',
+            'channels': list(scaler.window_zscore_channels),
+            'ddof': 0,
+            'std_floor': 1e-8,
+        } if scaler.window_zscore_channels else None
+        assert normalization.get('window_zscore') == expected_window_zscore
         close(normalization['mean'], scaler.mean, 1e-7)
         close(normalization['std'], scaler.std, 1e-7)
     close(meta['class_weights'], class_weights(train.labels).numpy(), 1e-7)
