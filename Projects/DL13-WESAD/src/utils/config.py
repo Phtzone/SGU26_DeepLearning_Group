@@ -115,10 +115,18 @@ def load_config(path=None):
         from src.data.normalization import window_centering_channels
 
         preprocessing = config['preprocessing']
-        if not isinstance(preprocessing, dict) or set(preprocessing) - {'window_centering', 'window_zscore'}:
+        if not isinstance(preprocessing, dict) or set(preprocessing) - {'window_centering', 'window_zscore', 'mode'}:
             raise ValueError('Invalid preprocessing options.')
         window_centering_channels(preprocessing.get('window_centering'), data.get('channels', ()) if source == 'common_rate' else ())
-        window_zscore = preprocessing.get('window_zscore', False)
+        if 'mode' in preprocessing and (
+                preprocessing != {'mode': 'window_zscore'} or model_name != 'cnn_gru'
+                or config['experiment']['id'] != 'common_rate64_cnn_gru_window_zscore_grouped5fold_v1'
+                or not config.get('reference_run') or not config.get('comparison', {}).get('frozen_test')
+                or len(config.get('comparison', {}).get('scaler_sources', [])) != 2
+                or selection['metric'] != 'val_subject_macro_f1'
+                or config['training']['seeds'] != [42] or config['runtime']['device'] != 'cpu'):
+            raise ValueError('The two-block CNN-GRU requires its recorded comparison protocol.')
+        window_zscore = preprocessing.get('window_zscore', preprocessing.get('mode') == 'window_zscore')
         if type(window_zscore) is not bool:
             raise ValueError('preprocessing.window_zscore must be a boolean.')
         if window_zscore:
@@ -128,7 +136,8 @@ def load_config(path=None):
                 raise ValueError('Window z-score requires all ten audited oscillatory channels in Common-rate data.')
     if model_name == 'cnn_gru':
         preprocessing = config.get('preprocessing', {})
-        if source != 'common_rate' or not preprocessing.get('window_zscore', False):
+        if source != 'common_rate' or not (preprocessing.get('window_zscore', False)
+                                           or preprocessing.get('mode') == 'window_zscore'):
             raise ValueError('E3 CNN-GRU requires Common-rate data with window_zscore enabled.')
         if preprocessing.get('window_centering') is not None:
             raise ValueError('E3 CNN-GRU does not combine window_zscore with window_centering.')

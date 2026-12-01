@@ -17,5 +17,9 @@ def build_model(config, input_channels):
     if name == 'gru':
         return GRUClassifier(input_channels, **config.get('model', {}))
     if name == 'cnn_gru':
+        if config.get('preprocessing', {}).get('mode') == 'window_zscore':
+            from src.models.cnn_gru_two_block import CNNGRUClassifier as TwoBlockCNNGRU
+
+            return TwoBlockCNNGRU(input_channels, **config.get('model', {}))
         return CNNGRUClassifier(input_channels, **config.get('model', {}))
     raise ValueError(f'Unsupported model: {name}')

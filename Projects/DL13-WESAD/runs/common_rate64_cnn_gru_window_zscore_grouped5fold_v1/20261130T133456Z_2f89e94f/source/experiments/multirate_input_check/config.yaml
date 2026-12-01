@@ -1,0 +1,21 @@
+experiment:
+  id: multirate_input_check
+  stage: input_verification_only
+  model_training: false
+  normalized: false
+data:
+  raw_dir: data/raw/WESAD
+  common_rate_dir: data/processed/common_rate_64hz
+  reference_index: results/window_zscore_test/20261125_cnn_gru_seed42/window_index
+  reference_sampling_rate: 64
+  window_seconds: 30
+  stride_seconds: 15
+  labels: [1, 2, 3]
+  quality_policy: reuse_frozen_common_rate_all_samples_valid
+split:
+  reference: splits/grouped_5fold_seed42.json
+  protocol_changed: false
+  loso_created: false
+storage:
+  duplicate_raw_arrays: false
+  write_window_index_only: true
