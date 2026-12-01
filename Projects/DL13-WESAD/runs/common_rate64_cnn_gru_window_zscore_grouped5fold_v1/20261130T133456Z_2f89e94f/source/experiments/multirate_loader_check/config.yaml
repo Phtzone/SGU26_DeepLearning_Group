@@ -1,0 +1,23 @@
+experiment:
+  id: multirate_loader_check
+  stage: dataset_loader_scaler_only
+  model_training: false
+  test_evaluation: false
+input:
+  verified_input: results/multirate_input_check/20261129_native_v1
+  split: splits/grouped_5fold_seed42.json
+  cache: data/processed/multirate_native_windows_30s_15s
+  cache_normalized: false
+normalization:
+  modes: [control, window_zscore]
+  fit_role: train
+  window_zscore_channels: oscillatory_ten_only
+  train_scaler: per_channel_population_mean_std
+  overlap_weighting: all_window_timesteps
+loader:
+  folds_to_check: [1]
+  batch_size: 4
+  num_workers: 0
+  train_shuffle: true
+  seed: 42
+  drop_last: false

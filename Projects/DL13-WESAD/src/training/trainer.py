@@ -84,6 +84,10 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
                 for role in ('train', 'validation', 'test')
             }
             scaler = ChannelScaler().fit(datasets['train'])
+            if config.get('comparison') and config.get('preprocessing', {}).get('mode') == 'window_zscore':
+                from src.data.window_preprocessing import verify_reference_scalers
+
+                verify_reference_scalers(config, fold, scaler)
             for dataset in datasets.values():
                 dataset.scaler = scaler
         scaler.save(folder / 'normalization.json')

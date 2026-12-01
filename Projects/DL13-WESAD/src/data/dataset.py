@@ -97,7 +97,7 @@ class WindowDataset(Dataset):
 def make_window_dataset(cache, subjects, config):
     preprocessing = config.get('preprocessing', {})
     window_centering = preprocessing.get('window_centering')
-    if preprocessing.get('window_zscore', False):
+    if preprocessing.get('window_zscore', False) or preprocessing.get('mode') == 'window_zscore':
         from src.data.window_preprocessing import PreprocessedWindowDataset
 
         return PreprocessedWindowDataset(

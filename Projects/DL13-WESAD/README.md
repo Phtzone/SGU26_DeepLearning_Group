@@ -15,6 +15,7 @@ Các câu hỏi nghiên cứu gồm: CNN-1D, GRU và CNN-GRU phân loại ba tr�
 | Common-rate CNN (E1 hiện hành) | 14 kênh, hoàn tất 5 folds; group `20261123T072126Z_2c81daac` |
 | Common-rate GRU (E2 hiện hành) | 14 kênh, hoàn tất 5 folds; group `20261124T100241Z_204cb671` |
 | Common-rate CNN-GRU (E3) | Hoàn tất 5 folds, group `20261130T175245Z_f7d2d48c`; subject-level Macro-F1 `0.4178 ± 0.1726`; [kết quả và evidence](experiments/e3_cnn_gru/README.md) |
+| E3 CNN-GRU (2 Conv1D blocks) | Hoàn tất 5 fold trên 14 kênh, 64 Hz và Window Z-score. Test Macro-F1 trung bình theo người đạt **0,4224 ± 0,1995**. [So sánh với CNN và GRU](results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T133456Z_2f89e94f/comparison.md) |
 | E1/E2 cổ tay 5 kênh | Kết quả lịch sử; không trộn với benchmark Common-rate 14 kênh |
 | Loại bỏ từng cảm biến | Đã có cấu hình dự kiến; chưa có kết quả để báo cáo |
 
