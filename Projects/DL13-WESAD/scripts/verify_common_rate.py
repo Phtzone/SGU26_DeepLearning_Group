@@ -162,7 +162,10 @@ def verify(group_id):
     assert manifest == read_json(result / 'experiment_manifest.json')
     assert manifest['status'] == summary['status'] == 'completed'
     assert manifest['group_id'] == group_id and manifest['requested_folds'] == [1, 2, 3, 4, 5]
-    assert summary['completed_folds'] == summary['expected_folds'] == 5 and not summary['missing_folds']
+    seeds = config['training']['seeds']
+    expected_folds = 5 * len(seeds)
+    assert summary['completed_folds'] == summary['expected_folds'] == expected_folds and not summary['missing_folds']
+    assert set(summary['per_seed']) == {str(seed) for seed in seeds}
 
     split = load_manifest(group / 'split_manifest.json')
     split_checksum = digest(split)
@@ -179,49 +182,66 @@ def verify(group_id):
     assert manifest_rows == [{k: str(v) for k, v in row.items()} for rows in rebuilt.values() for row in rows]
     source = read_json(group / 'source_checksums.json')
     assert all(file_hash(group / 'source' / name) == checksum for name, checksum in source.items())
-    seed, = config['training']['seeds']
-
     torch.set_num_threads(config['runtime']['torch_threads'])
     folds, original = [], []
-    for fold in split['folds']:
-        folder = group / f'seed_{seed}' / f"fold_{fold['fold_id']:02d}"
-        verification, predictions = verify_fold(folder, group_id, fold, seed, config, split_checksum, cache)
-        folds.append(verification)
-        original.extend({'training_seed': str(seed), **row} for row in predictions)
-        print(f"Fold {fold['fold_id']}: artifacts, checkpoint selection and TensorBoard verified.", flush=True)
-    assert len({r['run_id'] for r in folds}) == 5
+    for seed in seeds:
+        seed_folds = []
+        for fold in split['folds']:
+            folder = group / f'seed_{seed}' / f"fold_{fold['fold_id']:02d}"
+            verification, predictions = verify_fold(folder, group_id, fold, seed, config, split_checksum, cache)
+            verification['training_seed'] = seed
+            folds.append(verification)
+            seed_folds.append(verification)
+            original.extend({'training_seed': str(seed), **row} for row in predictions)
+            print(f"Seed {seed}, Fold {fold['fold_id']}: artifacts, checkpoint selection and TensorBoard verified.", flush=True)
+        assert len({r['run_id'] for r in seed_folds}) == 5
     oof = read_raw_csv(result / 'oof_predictions.csv')
-    assert oof == original and len(oof) == audit['windows']
-    assert len({r['window_id'] for r in oof}) == len(oof)
+    assert oof == original and len(oof) == audit['windows'] * len(seeds)
+    assert len({(str(r['training_seed']), r['window_id']) for r in oof}) == len(oof)
     test_subjects = Counter(subject for fold in split['folds'] for subject in fold['test'])
     assert test_subjects == Counter(split['original_subject_order'])
-    labels, predicted = ([int(row[k]) for row in oof] for k in ('true_label', 'predicted_label'))
-    pooled = classification_metrics(labels, predicted)
-    breakdown = summary['per_seed'][str(seed)]
-    compare_metrics(pooled, breakdown['pooled_oof'])
-    close(pooled['recall_per_class'][1], breakdown['pooled_oof']['stress_recall'])
-    close(pooled['confusion_matrix'], np.loadtxt(result / 'aggregate_confusion_matrix.csv', delimiter=',', skiprows=1))
-    by_subject = metrics_by_subject(labels, predicted, [r['subject_id'] for r in oof])
     subjects = read_csv(result / 'subject_metrics.csv')
-    assert len(subjects) == len(by_subject) == 15 and {r['subject_id'] for r in subjects} == set(test_subjects)
     test_fold = {subject: fold['fold_id'] for fold in split['folds'] for subject in fold['test']}
-    for row in subjects:
-        subject = row['subject_id']
-        metrics = by_subject[subject]
-        assert row['fold_id'] == test_fold[subject] and row['windows'] == sum(metrics['support'])
-        compare_metrics(metrics, row)
-        close(metrics['recall_per_class'][1], row['stress_recall'])
+    for seed in seeds:
+        seed_oof = [row for row in oof if str(row['training_seed']) == str(seed)]
+        assert len(seed_oof) == audit['windows']
+        labels, predicted = ([int(row[k]) for row in seed_oof] for k in ('true_label', 'predicted_label'))
+        pooled = classification_metrics(labels, predicted)
+        breakdown = summary['per_seed'][str(seed)]
+        compare_metrics(pooled, breakdown['pooled_oof'])
+        close(pooled['recall_per_class'][1], breakdown['pooled_oof']['stress_recall'])
+        by_subject = metrics_by_subject(labels, predicted, [r['subject_id'] for r in seed_oof])
+        seed_subjects = [row for row in subjects if str(row['training_seed']) == str(seed)]
+        assert len(seed_subjects) == len(by_subject) == 15
+        assert {r['subject_id'] for r in seed_subjects} == set(test_subjects)
+        for row in seed_subjects:
+            subject = row['subject_id']
+            metrics = by_subject[subject]
+            assert row['fold_id'] == test_fold[subject] and row['windows'] == sum(metrics['support'])
+            compare_metrics(metrics, row)
+            close(metrics['recall_per_class'][1], row['stress_recall'])
+    last_seed = str(seeds[-1])
+    confusion_path = result / 'aggregate_confusion_matrix.csv'
+    if len(seeds) > 1:
+        confusion_path = result / 'figures/aggregate_confusion_matrix.csv'
+    close(summary['per_seed'][last_seed]['pooled_oof']['confusion_matrix'],
+          np.loadtxt(confusion_path, delimiter=',', skiprows=1))
     exported_folds = read_csv(result / 'fold_results.csv')
     assert len(exported_folds) == len(folds)
     for outcome, row in zip(folds, exported_folds):
+        assert outcome['training_seed'] == int(row['training_seed'])
         assert outcome['fold_id'] == row['fold_id'] and outcome['run_id'] == row['run_id']
         assert outcome['best_epoch'] == row['best_epoch'] and outcome['epochs'] == row['completed_epochs']
         compare_metrics(outcome['test_metrics'], row)
         close(outcome['test_metrics']['stress_recall'], row['stress_recall'])
-    for level, rows in [('subject_level', subjects), ('fold_level', exported_folds)]:
-        for metric, data in stats(rows).items():
-            for key, value in data.items():
-                close(value, breakdown[level][metric][key])
+    for seed in seeds:
+        breakdown = summary['per_seed'][str(seed)]
+        seed_folds = [row for row in exported_folds if str(row['training_seed']) == str(seed)]
+        seed_subjects = [row for row in subjects if str(row['training_seed']) == str(seed)]
+        for level, rows in [('subject_level', seed_subjects), ('fold_level', seed_folds)]:
+            for metric, data in stats(rows).items():
+                for key, value in data.items():
+                    close(value, breakdown[level][metric][key])
 
     visual = result / 'enhanced_visualizations'
     figures = read_json(visual / 'generation_manifest.json')
@@ -233,7 +253,9 @@ def verify(group_id):
         assert path.stat().st_size > 0 and file_hash(path) == item['sha256']
     evidence = {'status': 'passed', 'verified_at': now(), 'group_id': group_id, 'data_fingerprint': audit['dataset_fingerprint'],
                 'split_manifest_sha256': split_checksum, 'source_snapshot_files': len(source),
-                'verified_folds': len(folds), 'folds': folds, 'oof_windows': len(oof), 'test_subjects': len(test_subjects),
+                'verified_seeds': seeds, 'verified_folds': len(folds), 'folds': folds,
+                'oof_windows': len(oof), 'oof_windows_per_seed': audit['windows'],
+                'total_oof_windows': len(oof), 'test_subjects': len(test_subjects),
                 'tensorboard_files': sum(len(fold['tensorboard_files']) for fold in folds),
                 'checkpoint_count': sum(len(fold['checkpoints']) for fold in folds),
                 'verified_figures': figures['figure_count'], 'verified_figure_files': len(files),
@@ -247,8 +269,9 @@ def main():
     parser.add_argument('--group-id', required=True)
     args = parser.parse_args()
     report = verify(args.group_id)
-    print(f"PASS: {report['verified_folds']} folds, {report['test_subjects']} Test subjects, "
-          f"{report['oof_windows']} OOF windows, {report['checkpoint_count']} checkpoints, "
+    print(f"PASS: {report['verified_folds']} folds across {len(report['verified_seeds'])} seeds, "
+          f"{report['test_subjects']} Test subjects per seed, {report['total_oof_windows']} OOF predictions, "
+          f"{report['checkpoint_count']} checkpoints, "
           f"{report['tensorboard_files']} TensorBoard files, {report['verified_figures']} figures.")
 
 

@@ -1,10 +1,13 @@
 {
   "status": "passed",
-  "verified_at": "2026-11-30T18:36:55.024797+00:00",
+  "verified_at": "2026-12-01T07:54:14.846517+00:00",
   "group_id": "20261130T175245Z_f7d2d48c",
   "data_fingerprint": "9f2f09b7aee2ec94134a4734d7b9a1382e03936a49ecb9e8c5952e3b92760772",
   "split_manifest_sha256": "239949dfebabd802091d14a4494d2216aee9809b0e2993dacdbdfbcdc7133f2c",
   "source_snapshot_files": 102,
+  "verified_seeds": [
+    42
+  ],
   "verified_folds": 5,
   "folds": [
     {
@@ -96,7 +99,8 @@
         "absent_classes": [],
         "loss": 1.7156372199499785,
         "stress_recall": 0.35877862595419846
-      }
+      },
+      "training_seed": 42
     },
     {
       "fold_id": 2,
@@ -187,7 +191,8 @@
         "absent_classes": [],
         "loss": 3.48949580660091,
         "stress_recall": 0.08955223880597014
-      }
+      },
+      "training_seed": 42
     },
     {
       "fold_id": 3,
@@ -278,7 +283,8 @@
         "absent_classes": [],
         "loss": 4.270682659057302,
         "stress_recall": 0.9761904761904762
-      }
+      },
+      "training_seed": 42
     },
     {
       "fold_id": 4,
@@ -369,7 +375,8 @@
         "absent_classes": [],
         "loss": 1.9495460235755813,
         "stress_recall": 0.21428571428571427
-      }
+      },
+      "training_seed": 42
     },
     {
       "fold_id": 5,
@@ -460,10 +467,12 @@
         "absent_classes": [],
         "loss": 4.477555087720287,
         "stress_recall": 0.4380165289256198
-      }
+      },
+      "training_seed": 42
     }
   ],
-  "oof_windows": 2134,
+  "oof_windows_per_seed": 2134,
+  "total_oof_windows": 2134,
   "test_subjects": 15,
   "tensorboard_files": 15,
   "checkpoint_count": 10,

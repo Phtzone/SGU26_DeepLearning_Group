@@ -38,6 +38,30 @@ def test_matching_input_keys_and_windows_allow_metadata_format_difference(refere
     assert result['passed'] and not result['fingerprint_matches']
 
 
+def test_reference_allows_seed_only_variation_when_explicit(reference_case):
+    root, config, split, audit, rows = reference_case
+    config['reference_run']['allow_seed_variation'] = True
+    config['training']['seeds'] = [43, 44, 45, 46, 47]
+
+    result = require_matching_reference(root, config, split, audit, rows)
+
+    assert result['passed']
+    assert result['training_seed_variation_allowed']
+    assert not result['training_seeds_match_reference']
+    assert result['protocol_sections_match']['training']
+
+
+def test_reference_seed_variation_does_not_allow_other_training_changes(reference_case):
+    root, config, split, audit, rows = reference_case
+    config['reference_run']['allow_seed_variation'] = True
+    config['training'].update(seeds=[43, 44], batch_size=64)
+
+    result = compare_reference(root, config, split, audit, rows)
+
+    assert not result['passed']
+    assert not result['protocol_sections_match']['training']
+
+
 @pytest.mark.parametrize('change', ['source_key', 'label', 'interval', 'duplicate', 'protocol', 'roster'])
 def test_changed_scientific_inputs_are_blocked(reference_case, change):
     root, config, split, audit, rows = reference_case

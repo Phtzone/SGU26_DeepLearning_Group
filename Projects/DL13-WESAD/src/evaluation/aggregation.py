@@ -179,7 +179,12 @@ def aggregate_group(group, output=None, update_docs=True):
             plt.close(fig)
         text += '\n\n| Seed | Subject | Fold | Windows | Macro-F1 | Balanced Accuracy |\n|---|---|---|---|---|---|\n'
         text += '\n'.join(f"| {r['training_seed']} | {r['subject_id']} | {r['fold_id']} | {r['windows']} | {r['macro_f1']:.4f} | {r['balanced_accuracy']:.4f} |" for r in subjects)
-        text += '\n\nCác metrics được tính lại từ predictions và kiểm tra với manifest. Một training seed chưa đánh giá được độ ổn định theo khởi tạo. Cần đối chiếu các lượt chạy có cùng giao thức để so sánh kiến trúc.'
+        text += '\n\nCác metrics được tính lại từ predictions và kiểm tra với manifest. '
+        if len(config['training']['seeds']) == 1:
+            text += 'Một training seed chưa đánh giá được độ ổn định theo khởi tạo. '
+        else:
+            text += f"{len(config['training']['seeds'])} training seeds giúp mô tả độ nhạy theo khởi tạo trên cùng cohort, không thay thế đánh giá độc lập. "
+        text += 'Cần đối chiếu các lượt chạy có cùng giao thức để so sánh kiến trúc.'
     else:
         text += '\nChưa đủ folds; không báo cáo mean/std cuối cùng. Folds còn thiếu: ' + str(missing)
     (output / 'summary.md').write_text(text + '\n', encoding='utf-8')

@@ -10,10 +10,19 @@ def compare_reference(root, config, split, audit, rows_by_subject):
     experiment, group_id = reference['experiment'], reference['group_id']
     if not all(re.fullmatch(r'[A-Za-z0-9_-]+', x) for x in (experiment, group_id)):
         raise ValueError('Invalid reference run identifier.')
+    allow_seed_variation = reference.get('allow_seed_variation', False)
+    if type(allow_seed_variation) is not bool:
+        raise ValueError('reference_run.allow_seed_variation must be a boolean.')
     group = root / 'runs' / experiment / group_id
     saved = read_json(group / 'experiment_manifest.json')
     expected = saved['effective_config']
-    protocol = {k: config[k] == expected[k] for k in ('data', 'split', 'training', 'selection')}
+    training_matches = config['training'] == expected['training']
+    if allow_seed_variation:
+        current_training = {k: v for k, v in config['training'].items() if k != 'seeds'}
+        reference_training = {k: v for k, v in expected['training'].items() if k != 'seeds'}
+        training_matches = current_training == reference_training
+    protocol = {k: config[k] == expected[k] for k in ('data', 'split', 'selection')}
+    protocol['training'] = training_matches
     saved_keys = saved['cache_keys']
     actual_keys = {r['subject_id']: r['cache_key'] for r in audit['subjects']}
     roster_matches = set(actual_keys) == set(saved_keys) == set(split['original_subject_order'])
@@ -36,6 +45,8 @@ def compare_reference(root, config, split, audit, rows_by_subject):
               and all(r['matches'] for r in subjects) and windows_match)
     return {'passed': passed, 'reference_run': reference, 'reference_status': saved['status'],
             'protocol_sections_match': protocol, 'subject_roster_matches': roster_matches,
+            'training_seed_variation_allowed': allow_seed_variation,
+            'training_seeds_match_reference': config['training'].get('seeds') == expected['training'].get('seeds'),
             'split_matches': saved['manifest_checksum'] == digest(split),
             'window_identity_labels_and_times_match': windows_match,
             'subjects': subjects,

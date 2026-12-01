@@ -1,0 +1,341 @@
+{
+  "status": "completed",
+  "analysis": "descriptive_paired_subject_comparison",
+  "training_seed": 42,
+  "subjects": 15,
+  "oof_windows": 2134,
+  "verified_common_data_fingerprint": "9f2f09b7aee2ec94134a4734d7b9a1382e03936a49ecb9e8c5952e3b92760772",
+  "verified_common_split_checksum": "239949dfebabd802091d14a4494d2216aee9809b0e2993dacdbdfbcdc7133f2c",
+  "same_window_subject_fold_label_intervals": true,
+  "shared_training_and_selection_config": true,
+  "preprocessing_difference": "CNN-GRU applies per-window z-score to the 10 oscillatory channels; CNN and GRU configs do not.",
+  "models": {
+    "CNN": {
+      "experiment_id": "common_rate64_cnn1d_grouped5fold_v1",
+      "group_id": "20261123T072126Z_2c81daac",
+      "source_snapshot_files": 61,
+      "subject_level": {
+        "macro_f1": {
+          "mean": 0.2961869252913492,
+          "sample_sd": 0.14669103280880863,
+          "n": 15
+        },
+        "balanced_accuracy": {
+          "mean": 0.3857780324702736,
+          "sample_sd": 0.13647935209477577,
+          "n": 15
+        },
+        "accuracy": {
+          "mean": 0.4324713432895892,
+          "sample_sd": 0.1732802706791105,
+          "n": 15
+        },
+        "stress_recall": {
+          "mean": 0.37834654473905754,
+          "sample_sd": 0.4437406796771871,
+          "n": 15
+        }
+      },
+      "subject_level_mean_class_recall": {
+        "baseline": 0.5123208860050965,
+        "stress": 0.3783465447390575,
+        "amusement": 0.26666666666666666
+      },
+      "pooled_oof": {
+        "macro_f1": 0.38655107611808215,
+        "balanced_accuracy": 0.38469122769146163,
+        "accuracy": 0.4311152764761012,
+        "recall_per_class": [
+          0.5104347826086957,
+          0.3777429467084639,
+          0.2658959537572254
+        ],
+        "support": [
+          1150,
+          638,
+          346
+        ],
+        "stress_recall": 0.3777429467084639
+      }
+    },
+    "GRU": {
+      "experiment_id": "common_rate64_gru_grouped5fold_v1",
+      "group_id": "20261124T100241Z_204cb671",
+      "source_snapshot_files": 72,
+      "subject_level": {
+        "macro_f1": {
+          "mean": 0.28644542000441325,
+          "sample_sd": 0.1912510577029724,
+          "n": 15
+        },
+        "balanced_accuracy": {
+          "mean": 0.3609409091348849,
+          "sample_sd": 0.18899705848691697,
+          "n": 15
+        },
+        "accuracy": {
+          "mean": 0.40310282381974283,
+          "sample_sd": 0.22786790308997582,
+          "n": 15
+        },
+        "stress_recall": {
+          "mean": 0.34766288309149246,
+          "sample_sd": 0.408387084880207,
+          "n": 15
+        }
+      },
+      "subject_level_mean_class_recall": {
+        "baseline": 0.4771888298204088,
+        "stress": 0.34766288309149246,
+        "amusement": 0.2579710144927536
+      },
+      "pooled_oof": {
+        "macro_f1": 0.36135204755202815,
+        "balanced_accuracy": 0.36027999662806537,
+        "accuracy": 0.4020618556701031,
+        "recall_per_class": [
+          0.4756521739130435,
+          0.34796238244514105,
+          0.25722543352601157
+        ],
+        "support": [
+          1150,
+          638,
+          346
+        ],
+        "stress_recall": 0.34796238244514105
+      }
+    },
+    "CNN-GRU": {
+      "experiment_id": "common_rate64_cnn_gru_window_zscore_grouped5fold_v1",
+      "group_id": "20261130T175245Z_f7d2d48c",
+      "source_snapshot_files": 102,
+      "subject_level": {
+        "macro_f1": {
+          "mean": 0.41780137367685277,
+          "sample_sd": 0.17257783610137462,
+          "n": 15
+        },
+        "balanced_accuracy": {
+          "mean": 0.472657526278271,
+          "sample_sd": 0.15673031680752147,
+          "n": 15
+        },
+        "accuracy": {
+          "mean": 0.5726162848772358,
+          "sample_sd": 0.1686190960907609,
+          "n": 15
+        },
+        "stress_recall": {
+          "mean": 0.41231335841586747,
+          "sample_sd": 0.40306820368562807,
+          "n": 15
+        }
+      },
+      "subject_level_mean_class_recall": {
+        "baseline": 0.7621809595493806,
+        "stress": 0.4123133584158674,
+        "amusement": 0.24347826086956523
+      },
+      "pooled_oof": {
+        "macro_f1": 0.47785485752205115,
+        "balanced_accuracy": 0.47143414630047037,
+        "accuracy": 0.5721649484536082,
+        "recall_per_class": [
+          0.7608695652173914,
+          0.4106583072100313,
+          0.24277456647398843
+        ],
+        "support": [
+          1150,
+          638,
+          346
+        ],
+        "stress_recall": 0.4106583072100313
+      }
+    }
+  },
+  "paired_differences": [
+    {
+      "comparison": "GRU minus CNN",
+      "metric": "macro_f1",
+      "mean_delta": -0.00974150528693596,
+      "sd_paired_delta": 0.15640000292265724,
+      "wins": 5,
+      "ties": 2,
+      "losses": 8,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "GRU minus CNN",
+      "metric": "balanced_accuracy",
+      "mean_delta": -0.024837123335388626,
+      "sd_paired_delta": 0.1275657743947999,
+      "wins": 6,
+      "ties": 3,
+      "losses": 6,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "GRU minus CNN",
+      "metric": "accuracy",
+      "mean_delta": -0.029368519469846307,
+      "sd_paired_delta": 0.1932279420387683,
+      "wins": 6,
+      "ties": 3,
+      "losses": 6,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "GRU minus CNN",
+      "metric": "recall_baseline",
+      "mean_delta": -0.03513205618468777,
+      "sd_paired_delta": 0.35760451753030276,
+      "wins": 3,
+      "ties": 7,
+      "losses": 5,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "GRU minus CNN",
+      "metric": "recall_stress",
+      "mean_delta": -0.030683661647565055,
+      "sd_paired_delta": 0.19618393424940225,
+      "wins": 5,
+      "ties": 6,
+      "losses": 4,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "GRU minus CNN",
+      "metric": "recall_amusement",
+      "mean_delta": -0.008695652173913042,
+      "sd_paired_delta": 0.30086741104316245,
+      "wins": 2,
+      "ties": 10,
+      "losses": 3,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "CNN-GRU minus CNN",
+      "metric": "macro_f1",
+      "mean_delta": 0.1216144483855036,
+      "sd_paired_delta": 0.170768894747625,
+      "wins": 11,
+      "ties": 1,
+      "losses": 3,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "CNN-GRU minus CNN",
+      "metric": "balanced_accuracy",
+      "mean_delta": 0.08687949380799752,
+      "sd_paired_delta": 0.1679786482638707,
+      "wins": 9,
+      "ties": 3,
+      "losses": 3,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "CNN-GRU minus CNN",
+      "metric": "accuracy",
+      "mean_delta": 0.14014494158764662,
+      "sd_paired_delta": 0.14977843764835314,
+      "wins": 11,
+      "ties": 3,
+      "losses": 1,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "CNN-GRU minus CNN",
+      "metric": "recall_baseline",
+      "mean_delta": 0.24986007354428408,
+      "sd_paired_delta": 0.2948254948735215,
+      "wins": 10,
+      "ties": 3,
+      "losses": 2,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "CNN-GRU minus CNN",
+      "metric": "recall_stress",
+      "mean_delta": 0.03396681367680994,
+      "sd_paired_delta": 0.42441048142289917,
+      "wins": 4,
+      "ties": 6,
+      "losses": 5,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "CNN-GRU minus CNN",
+      "metric": "recall_amusement",
+      "mean_delta": -0.02318840579710145,
+      "sd_paired_delta": 0.31389922143425464,
+      "wins": 4,
+      "ties": 8,
+      "losses": 3,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "CNN-GRU minus GRU",
+      "metric": "macro_f1",
+      "mean_delta": 0.13135595367243955,
+      "sd_paired_delta": 0.2606128871039291,
+      "wins": 9,
+      "ties": 1,
+      "losses": 5,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "CNN-GRU minus GRU",
+      "metric": "balanced_accuracy",
+      "mean_delta": 0.11171661714338614,
+      "sd_paired_delta": 0.2490286618726804,
+      "wins": 10,
+      "ties": 1,
+      "losses": 4,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "CNN-GRU minus GRU",
+      "metric": "accuracy",
+      "mean_delta": 0.16951346105749293,
+      "sd_paired_delta": 0.24524550493505606,
+      "wins": 11,
+      "ties": 1,
+      "losses": 3,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "CNN-GRU minus GRU",
+      "metric": "recall_baseline",
+      "mean_delta": 0.28499212972897187,
+      "sd_paired_delta": 0.34319315129853434,
+      "wins": 10,
+      "ties": 4,
+      "losses": 1,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "CNN-GRU minus GRU",
+      "metric": "recall_stress",
+      "mean_delta": 0.06465047532437498,
+      "sd_paired_delta": 0.3984690715944147,
+      "wins": 5,
+      "ties": 5,
+      "losses": 5,
+      "n_subjects": 15
+    },
+    {
+      "comparison": "CNN-GRU minus GRU",
+      "metric": "recall_amusement",
+      "mean_delta": -0.014492753623188408,
+      "sd_paired_delta": 0.4139958509300203,
+      "wins": 4,
+      "ties": 6,
+      "losses": 5,
+      "n_subjects": 15
+    }
+  ],
+  "interpretation_limit": "Single training seed per model. The observed CNN-GRU comparison changes both architecture and preprocessing; no causal architecture-only conclusion or test-driven tuning is justified."
+}

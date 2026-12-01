@@ -19,6 +19,7 @@ The E3 YAML references the canonical Common-rate CNN run. The runner must verify
 - Pooled out-of-fold metrics across 2,134 windows: macro-F1 **0.4779**, balanced accuracy **0.4714**, accuracy **0.5722**, and stress recall **0.4107**.
 - Post-run verification passed for all folds, Train-only normalization, validation checkpoint selection, 10 checkpoints, 15 TensorBoard files, and generated figures. See [verification evidence](../../results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T175245Z_f7d2d48c/verification.json) and [summary metrics](../../results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T175245Z_f7d2d48c/summary.json).
 - The run is exploratory on this cohort; its Test/OOF results must not be used to tune this configuration.
+- Five additional frozen training seeds (43-47) completed and passed verification. Across seeds 42-47, subject-level Macro-F1 means averaged **0.4143 ± 0.0202** (sample SD across six seed means; range **0.3740-0.4281**). See the [seed-sensitivity report](../e3_cnn_gru_seed_sensitivity/README.md) and [detailed summary](../../results/common_rate64_cnn_gru_window_zscore_grouped5fold_seed_sensitivity_v1/20261201T045021Z_seed43_47/seed_sensitivity_summary.md).
 
 ## Implementation checks
 
