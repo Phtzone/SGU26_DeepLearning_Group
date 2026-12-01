@@ -1,6 +1,17 @@
-"""Window-local preprocessing for a validation-only CNN diagnostic."""
+"""Window-local preprocessing shared by common-rate experiments."""
 import numpy as np
 from src.data.dataset import WindowDataset
+from src.utils.config import ROOT
+from src.utils.tracking import read_json
+
+
+def verify_reference_scalers(config, fold, scaler):
+    for source in config['comparison']['scaler_sources']:
+        saved = read_json(ROOT / source / f"fold_{fold['fold_id']:02d}/window_zscore/normalization.json")
+        if (saved['train_subjects'] != scaler.subjects or saved['sample_count_per_channel'] != scaler.count
+                or not np.array_equal(saved['mean'], scaler.mean)
+                or not np.array_equal(saved['std'], scaler.std)):
+            raise ValueError(f"Fold {fold['fold_id']} scaler differs from {source}.")
 
 # Preserve absolute level and scale of the two EDA and two temperature channels.
 OSCILLATORY_CHANNELS = ('chest_ACC_X','chest_ACC_Y','chest_ACC_Z','chest_ECG','chest_EMG',

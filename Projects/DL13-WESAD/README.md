@@ -14,7 +14,7 @@ Các câu hỏi nghiên cứu gồm: CNN-1D, GRU và CNN-GRU phân loại ba tr�
 |---|---|
 | E1 CNN-1D | Đã huấn luyện từ đầu và hoàn tất 5 folds; group chính thức `20261108T154303Z_474b38f9` |
 | E2 GRU | Đã triển khai và chạy đủ 5 folds, seed 42; [kết quả E2](experiments/e2_gru/README.md), group `20261117T075316Z_14889891` |
-| E3 CNN-GRU | Chưa triển khai: module còn là placeholder, cấu hình `planned` |
+| E3 CNN-GRU | Hoàn tất 5 fold trên 14 kênh, 64 Hz và Window Z-score. Test Macro-F1 trung bình theo người đạt **0,4224 ± 0,1995**. [So sánh với CNN và GRU](results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T133456Z_2f89e94f/comparison.md) |
 | Loại bỏ từng cảm biến | Đã có cấu hình dự kiến; chưa có kết quả để báo cáo |
 
 [Registry E1](experiments/e1_cnn/baseline_registry.json) ghi trạng thái finalization và hash bằng chứng. Đây là baseline cố định để so sánh công bằng, không được chọn lại theo Test score. Xem [tài liệu E1](experiments/e1_cnn/README.md) để biết kiến trúc, splits và kết quả chi tiết.
@@ -52,13 +52,13 @@ Checksum SHA256 của JSON canonical cho split: `239949dfebabd802091d14a4494d221
 DL13-WESAD/
 ├── src/
 │   ├── data/             # Kiểm tra, resampling, windows, cache, chuẩn hóa và splits
-│   ├── models/           # CNN-1D, GRU; CNN-GRU hiện còn placeholder
+│   ├── models/           # CNN-1D, GRU, CNN-GRU và CNN native-rate
 │   ├── training/         # Trainer, optimizer, selection và checkpoints
 │   ├── evaluation/       # Metrics, OOF, lịch sử và trực quan hóa
 │   └── utils/            # Cấu hình, console, CSV/JSON và TensorBoard
 ├── scripts/              # Các lệnh điều phối, tổng hợp và hậu kiểm
 ├── configs/              # Cấu hình nền
-├── experiments/          # Cấu hình/tài liệu E1, E2; kế hoạch E3 và ablation
+├── experiments/          # Cấu hình/tài liệu E1, E2, E3 và kế hoạch ablation
 ├── splits/               # Manifest subject-wise dùng chung
 ├── tests/                # Unit và regression tests với dữ liệu tổng hợp
 ├── data/                 # Raw/interim/processed cục bộ; không đóng gói audit
@@ -158,7 +158,7 @@ Canonical GROUP_ID: `20261108T154303Z_474b38f9`. **5/5 folds, 15 Test subjects d
 Độ lệch chuẩn giữa folds dùng `ddof=1`. Pooled OOF tính trực tiếp trên tất cả dự đoán, không phải trung bình năm scores. [Bảng từng fold và phân tích E1](experiments/e1_cnn/README.md) · [Summary](results/experiment_e1/20261108T154303Z_474b38f9/summary.json).
 <!-- ACTUAL_RESULTS_END -->
 
-E2 đã có một lượt thử hoàn chỉnh; xem [so sánh CNN và GRU theo người](results/experiment_e2/20261117T075316Z_14889891/cnn_gru_comparison.md). Chưa có E3 và chưa đánh giá nhiều seeds để kết luận RQ1. Registry E1 giữ group được chỉ định trước, không lựa chọn group có Test score cao nhất. Báo cáo mới dùng Macro-F1 trung bình đều theo người làm metric chính; trung bình theo folds và pooled OOF là các số bổ sung.
+Với dữ liệu cổ tay, xem [so sánh CNN và GRU theo người](results/experiment_e2/20261117T075316Z_14889891/cnn_gru_comparison.md). Với 14 kênh, xem [so sánh CNN, GRU và CNN-GRU trên cùng 2.134 cửa sổ](results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T133456Z_2f89e94f/comparison.md). Các kết quả dùng một seed. Registry E1 giữ group được chỉ định trước. Chỉ số chính là Macro-F1 tính riêng cho từng người rồi lấy trung bình đều.
 
 ## 10. Kiểm chứng và tái lập
 
@@ -182,4 +182,4 @@ Mười lăm người trong bối cảnh thu thập WESAD và một training see
 
 ## 12. Hướng phát triển
 
-E2 GRU đã chạy một cấu hình với seed 42. Tiếp theo cần thống nhất ngân sách tuning và kế hoạch seeds trước khi mở rộng so sánh, rồi triển khai E3 CNN-GRU. Giữ cùng preprocessing, split và quy tắc selection. Với ablation EDA/BVP của CNN-GRU, đặt riêng kênh cần vô hiệu hóa bằng 0 sau chuẩn hóa và huấn luyện lại, giữ kích thước đầu vào. Các YAML ablation hiện mới là bản dự kiến, cần điều chỉnh trước khi chạy. Mỗi thiết kế/lượt chạy lưu riêng; không dùng Test để quyết định thay đổi thông số.
+E2 GRU đã chạy một cấu hình với seed 42. E3 CNN-GRU dùng cùng 2.134 cửa sổ với hai đối chứng Window Z-score 14 kênh. Kế hoạch nhiều seed và ablation EDA/BVP cần thống nhất riêng. Với ablation, đặt kênh cần vô hiệu hóa bằng 0 sau chuẩn hóa và huấn luyện lại, giữ kích thước đầu vào. Các YAML ablation hiện là bản dự kiến.

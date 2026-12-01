@@ -37,7 +37,7 @@ def load_config(path=None):
             'experiments/common_rate64_gru_grouped5fold_v1/config.yaml. '
             'Refusing to fall back to historical wrist preprocessing.')
     if config['experiment']['status'] == 'planned':
-        raise NotImplementedError('This experiment is planned; only CNN-1D and GRU are implemented.')
+        raise NotImplementedError('This experiment configuration is still planned.')
     if config['data']['max_windows_per_subject'] is not None:
         raise ValueError('Research runs must use every valid window.')
     if config['split']['protocol'] != 'grouped_subject_wise_5fold' or config['split']['split_seed'] != 42:
@@ -45,10 +45,11 @@ def load_config(path=None):
     data, selection = config['data'], config['selection']
     source = data.get('source', 'legacy_wrist')
     allowed_selection = {'val_macro_f1', 'val_subject_macro_f1'} if source in ('common_rate', 'native_rate') else {'val_macro_f1'}
-    if (config['experiment']['model'] not in ('cnn1d', 'gru') or selection.get('metric') not in allowed_selection
+    models = ('cnn1d', 'gru', 'cnn_gru') if source == 'common_rate' else ('cnn1d', 'gru')
+    if (config['experiment']['model'] not in models or selection.get('metric') not in allowed_selection
             or selection != {'metric': selection.get('metric'), 'mode': 'max', 'tie_breaker': 'val_loss'}):
         raise ValueError('Unsupported model/selection protocol.')
-    if config['experiment']['model'] == 'gru':
+    if config['experiment']['model'] in ('gru', 'cnn_gru'):
         options = config.get('model', {})
         if set(options) - {'hidden_size', 'dropout'}:
             raise ValueError('Unsupported GRU model options.')
@@ -74,6 +75,13 @@ def load_config(path=None):
         from src.data.common_rate import CHANNELS
         experiment_folder(config)
         channels = data['channels']
+        if config['experiment']['model'] == 'cnn_gru' and (
+                tuple(channels) != CHANNELS or config.get('preprocessing') != {'mode': 'window_zscore'}
+                or selection['metric'] != 'val_subject_macro_f1' or not config.get('reference_run')
+                or len(config.get('comparison', {}).get('scaler_sources', [])) != 2
+                or not config.get('comparison', {}).get('frozen_test')
+                or config['training']['seeds'] != [42] or config['runtime']['device'] != 'cpu'):
+            raise ValueError('E3 requires its 14-channel CPU seed42 Window Z-score comparison protocol.')
         if (data['sampling_rate'], data['window_seconds'], data['stride_seconds'], data.get('quality_policy')) != (64, 30, 15, 'all_samples_valid'):
             raise ValueError('The common-rate protocol requires 64 Hz, 30/15 s windows and all samples valid.')
         if not channels or channels != [c for c in CHANNELS if c in channels] or not data.get('processed_dir'):
@@ -110,8 +118,10 @@ def load_config(path=None):
         from src.data.normalization import window_centering_channels
 
         preprocessing = config['preprocessing']
-        if not isinstance(preprocessing, dict) or set(preprocessing) - {'window_centering'}:
+        if not isinstance(preprocessing, dict) or set(preprocessing) - {'window_centering', 'mode'}:
             raise ValueError('Invalid preprocessing options.')
+        if 'mode' in preprocessing and (preprocessing != {'mode': 'window_zscore'} or source != 'common_rate'):
+            raise ValueError('Window Z-score requires common-rate inputs and a single preprocessing mode.')
         window_centering_channels(preprocessing.get('window_centering'), data.get('channels', ()) if source == 'common_rate' else ())
     from src.utils.tensorboard_tracker import tracking_options
     tracking_options(config)

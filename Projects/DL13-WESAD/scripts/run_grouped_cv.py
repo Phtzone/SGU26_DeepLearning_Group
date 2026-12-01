@@ -82,9 +82,12 @@ def run(config, group_id=None, resume=False, folds=None, dry_run=False, experime
     reference_inputs = None
     if config.get('reference_run'):
         if not source or plan['missing_subjects'] or plan.get('missing_files'):
-            raise ValueError('Reference-gated experiments require complete common-rate inputs.')
+            raise ValueError(f"Reference-gated experiments require complete common-rate inputs at {source}. "
+                             f"Missing subjects: {plan['missing_subjects']}; metadata: {plan.get('missing_files', [])}")
         audit, rows = build_index(source, config['data'], split['original_subject_order'])
         plan['reference_check'] = require_matching_reference(ROOT, config, split, audit, rows)
+        if config.get('comparison') and not plan['reference_check']['fingerprint_matches']:
+            raise ValueError('Common-rate input fingerprint differs from the frozen comparison.')
         reference_inputs = audit, rows
     if dry_run:
         import json
@@ -185,6 +188,8 @@ def run(config, group_id=None, resume=False, folds=None, dry_run=False, experime
                 raise ValueError('Common-rate notebook files changed since the original experiment.')
             prepare_index(cache, audit, rows)
             caches = audit['subjects']
+            if config.get('preprocessing', {}).get('mode') == 'window_zscore':
+                manifest['normalization'] = 'window_zscore_then_train_zscore'
             manifest.update(dataset_fingerprint=audit['dataset_fingerprint'], window_count=audit['windows'],
                             window_manifest='window_index/windows.csv', data_audit='window_index/common_rate_index.json')
             logger.event('window_index_ready', root=source, index=str(cache), windows=audit['windows'],
@@ -200,6 +205,11 @@ def run(config, group_id=None, resume=False, folds=None, dry_run=False, experime
         manifest.pop('error', None)
         write_group_manifest(group, manifest)
         completed = []
+        e3 = config['experiment']['model'] == 'cnn_gru'
+        if e3 and not (group / 'smoke.json').exists():
+            from scripts.e3_validation import smoke
+
+            smoke(group, config, split['folds'][0])
         for seed in config['training']['seeds']:
             for fold in split['folds']:
                 if fold['fold_id'] not in selected:
@@ -210,6 +220,10 @@ def run(config, group_id=None, resume=False, folds=None, dry_run=False, experime
         # New reproduction groups get their own outputs. Historical README result
         # blocks are deliberately not rewritten by manual reproduction runs.
         result = aggregate_group(group, update_docs=False)
+        if e3 and result['status'] == 'completed':
+            from scripts.e3_validation import finalize
+
+            finalize(group, result_directory, config, split)
         manifest['status'] = result['status']
         write_group_manifest(group, manifest)
         generate_visualizations(group_id, root=ROOT)

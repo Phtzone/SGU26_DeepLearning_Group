@@ -79,10 +79,18 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
             for dataset in datasets.values():
                 dataset.set_scaler(scaler)
         else:
-            window_centering = config.get('preprocessing', {}).get('window_centering')
-            datasets = {role: WindowDataset(cache, fold[role], window_centering=window_centering)
-                        for role in ('train', 'validation', 'test')}
+            preprocessing = config.get('preprocessing', {})
+            if preprocessing.get('mode') == 'window_zscore':
+                from src.data.window_preprocessing import PreprocessedWindowDataset, verify_reference_scalers
+
+                datasets = {role: PreprocessedWindowDataset(cache, fold[role], config['data']['channels'], 'window_zscore')
+                            for role in ('train', 'validation', 'test')}
+            else:
+                datasets = {role: WindowDataset(cache, fold[role], window_centering=preprocessing.get('window_centering'))
+                            for role in ('train', 'validation', 'test')}
             scaler = ChannelScaler().fit(datasets['train'])
+            if preprocessing.get('mode') == 'window_zscore' and config.get('comparison'):
+                verify_reference_scalers(config, fold, scaler)
             for dataset in datasets.values():
                 dataset.scaler = scaler
         scaler.save(folder / 'normalization.json')
