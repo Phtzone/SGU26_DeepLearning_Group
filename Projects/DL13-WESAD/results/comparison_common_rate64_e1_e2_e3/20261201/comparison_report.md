@@ -1,6 +1,6 @@
 # Common-rate E1/E2/E3 saved-run comparison
 
-As-of 2026-12-01. Descriptive comparison only; no training was performed.
+As-of 2026-12-01. Descriptive comparison only; no training was performed. This original snapshot uses E3 seed 42. For the six-seed E3 paired analysis, see the [multi-seed addendum](multiseed_addendum/comparison_report.md).
 
 ## Comparability audit
 

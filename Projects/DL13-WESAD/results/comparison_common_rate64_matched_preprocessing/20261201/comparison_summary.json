@@ -1,0 +1,236 @@
+{
+  "status": "passed",
+  "analysis": "matched_preprocessing_seed_paired_architecture_comparison",
+  "models": [
+    "CNN",
+    "GRU",
+    "CNN-GRU"
+  ],
+  "groups": {
+    "CNN": [
+      "20261201T125826Z_45215396"
+    ],
+    "GRU": [
+      "20261201T125824Z_bc4f6900"
+    ],
+    "CNN-GRU": [
+      "20261130T175245Z_f7d2d48c",
+      "20261201T045021Z_seed43_47"
+    ]
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "subjects": 15,
+  "windows_per_seed": 2134,
+  "dataset_fingerprint": "9f2f09b7aee2ec94134a4734d7b9a1382e03936a49ecb9e8c5952e3b92760772",
+  "split_checksum": "239949dfebabd802091d14a4494d2216aee9809b0e2993dacdbdfbcdc7133f2c",
+  "preprocessing_matched": true,
+  "matched_window_subject_fold_label_intervals": true,
+  "comparability_note": "All models use the same window z-score policy and Train-only channel scaler; this is descriptive on an already inspected cohort.",
+  "paired_subject_mean_summary": [
+    {
+      "challenger_model": "CNN",
+      "baseline_model": "GRU",
+      "mean_delta": 0.018977676451890964,
+      "sd_across_subjects": 0.10128875308290192,
+      "wins": 8,
+      "ties": 0,
+      "losses": 7,
+      "n_subjects": 15,
+      "metric": "macro_f1"
+    },
+    {
+      "challenger_model": "CNN-GRU",
+      "baseline_model": "CNN",
+      "mean_delta": 0.01211640861678787,
+      "sd_across_subjects": 0.048664202758464566,
+      "wins": 11,
+      "ties": 0,
+      "losses": 4,
+      "n_subjects": 15,
+      "metric": "macro_f1"
+    },
+    {
+      "challenger_model": "CNN-GRU",
+      "baseline_model": "GRU",
+      "mean_delta": 0.031094085068678837,
+      "sd_across_subjects": 0.09828824702821899,
+      "wins": 7,
+      "ties": 0,
+      "losses": 8,
+      "n_subjects": 15,
+      "metric": "macro_f1"
+    },
+    {
+      "challenger_model": "CNN",
+      "baseline_model": "GRU",
+      "mean_delta": 0.025434242449001575,
+      "sd_across_subjects": 0.09617589171026682,
+      "wins": 10,
+      "ties": 0,
+      "losses": 5,
+      "n_subjects": 15,
+      "metric": "balanced_accuracy"
+    },
+    {
+      "challenger_model": "CNN-GRU",
+      "baseline_model": "CNN",
+      "mean_delta": -0.00037704347854303764,
+      "sd_across_subjects": 0.05285937185022533,
+      "wins": 8,
+      "ties": 0,
+      "losses": 7,
+      "n_subjects": 15,
+      "metric": "balanced_accuracy"
+    },
+    {
+      "challenger_model": "CNN-GRU",
+      "baseline_model": "GRU",
+      "mean_delta": 0.02505719897045854,
+      "sd_across_subjects": 0.0968257347813312,
+      "wins": 8,
+      "ties": 2,
+      "losses": 5,
+      "n_subjects": 15,
+      "metric": "balanced_accuracy"
+    },
+    {
+      "challenger_model": "CNN",
+      "baseline_model": "GRU",
+      "mean_delta": -0.01166721942189644,
+      "sd_across_subjects": 0.07494819648014046,
+      "wins": 7,
+      "ties": 0,
+      "losses": 8,
+      "n_subjects": 15,
+      "metric": "accuracy"
+    },
+    {
+      "challenger_model": "CNN-GRU",
+      "baseline_model": "CNN",
+      "mean_delta": 0.017593999145799736,
+      "sd_across_subjects": 0.04679523283587084,
+      "wins": 9,
+      "ties": 1,
+      "losses": 5,
+      "n_subjects": 15,
+      "metric": "accuracy"
+    },
+    {
+      "challenger_model": "CNN-GRU",
+      "baseline_model": "GRU",
+      "mean_delta": 0.005926779723903297,
+      "sd_across_subjects": 0.07334678621334004,
+      "wins": 7,
+      "ties": 2,
+      "losses": 6,
+      "n_subjects": 15,
+      "metric": "accuracy"
+    },
+    {
+      "challenger_model": "CNN",
+      "baseline_model": "GRU",
+      "mean_delta": -0.0725198891514681,
+      "sd_across_subjects": 0.2045244915129806,
+      "wins": 7,
+      "ties": 0,
+      "losses": 8,
+      "n_subjects": 15,
+      "metric": "recall_baseline"
+    },
+    {
+      "challenger_model": "CNN-GRU",
+      "baseline_model": "CNN",
+      "mean_delta": 0.04965036759773603,
+      "sd_across_subjects": 0.08565287600970926,
+      "wins": 10,
+      "ties": 0,
+      "losses": 5,
+      "n_subjects": 15,
+      "metric": "recall_baseline"
+    },
+    {
+      "challenger_model": "CNN-GRU",
+      "baseline_model": "GRU",
+      "mean_delta": -0.022869521553732074,
+      "sd_across_subjects": 0.16865655625502074,
+      "wins": 7,
+      "ties": 2,
+      "losses": 6,
+      "n_subjects": 15,
+      "metric": "recall_baseline"
+    },
+    {
+      "challenger_model": "CNN",
+      "baseline_model": "GRU",
+      "mean_delta": 0.014523099590260253,
+      "sd_across_subjects": 0.3116945685961467,
+      "wins": 4,
+      "ties": 5,
+      "losses": 6,
+      "n_subjects": 15,
+      "metric": "recall_stress"
+    },
+    {
+      "challenger_model": "CNN-GRU",
+      "baseline_model": "CNN",
+      "mean_delta": -0.002955411076843367,
+      "sd_across_subjects": 0.0657249019479362,
+      "wins": 5,
+      "ties": 3,
+      "losses": 7,
+      "n_subjects": 15,
+      "metric": "recall_stress"
+    },
+    {
+      "challenger_model": "CNN-GRU",
+      "baseline_model": "GRU",
+      "mean_delta": 0.011567688513416892,
+      "sd_across_subjects": 0.28701754899480303,
+      "wins": 4,
+      "ties": 2,
+      "losses": 9,
+      "n_subjects": 15,
+      "metric": "recall_stress"
+    },
+    {
+      "challenger_model": "CNN",
+      "baseline_model": "GRU",
+      "mean_delta": 0.13429951690821254,
+      "sd_across_subjects": 0.2611981291049059,
+      "wins": 8,
+      "ties": 5,
+      "losses": 2,
+      "n_subjects": 15,
+      "metric": "recall_amusement"
+    },
+    {
+      "challenger_model": "CNN-GRU",
+      "baseline_model": "CNN",
+      "mean_delta": -0.04782608695652175,
+      "sd_across_subjects": 0.13088833039448688,
+      "wins": 3,
+      "ties": 4,
+      "losses": 8,
+      "n_subjects": 15,
+      "metric": "recall_amusement"
+    },
+    {
+      "challenger_model": "CNN-GRU",
+      "baseline_model": "GRU",
+      "mean_delta": 0.0864734299516908,
+      "sd_across_subjects": 0.21884377897012025,
+      "wins": 6,
+      "ties": 5,
+      "losses": 4,
+      "n_subjects": 15,
+      "metric": "recall_amusement"
+    }
+  ]
+}

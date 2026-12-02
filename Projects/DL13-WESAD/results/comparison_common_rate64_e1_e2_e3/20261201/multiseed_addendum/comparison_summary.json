@@ -1,0 +1,164 @@
+{
+  "status": "passed",
+  "analysis": "paired_per_subject_e3_seeds_vs_single_seed_cnn_gru",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "subjects": 15,
+  "folds_per_seed": 5,
+  "windows_per_seed": 2134,
+  "same_window_subject_fold_label_intervals": true,
+  "dataset_fingerprint": "9f2f09b7aee2ec94134a4734d7b9a1382e03936a49ecb9e8c5952e3b92760772",
+  "split_checksum": "239949dfebabd802091d14a4494d2216aee9809b0e2993dacdbdfbcdc7133f2c",
+  "baseline_training_seeds": {
+    "CNN": [
+      42
+    ],
+    "GRU": [
+      42
+    ]
+  },
+  "e3_training_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "comparability_note": "E3 adds window z-score on ten oscillatory channels; CNN/GRU baselines do not. CNN and GRU each have one training seed; these are descriptive paired comparisons, not inferential tests.",
+  "e3_across_seed_subject_macro_f1": {
+    "mean_across_seeds": 0.41432471530526094,
+    "sample_sd_across_seeds": 0.02023593465547167,
+    "min": 0.37400302173611183,
+    "max": 0.4281119291618263,
+    "n_seeds": 6
+  },
+  "mean_seed_paired_summary": [
+    {
+      "baseline_model": "CNN",
+      "metric": "macro_f1",
+      "mean_of_subject_paired_deltas": 0.11813779001391174,
+      "sd_across_subject_deltas": 0.1357424353330296,
+      "wins": 14,
+      "ties": 0,
+      "losses": 1,
+      "n_subjects": 15
+    },
+    {
+      "baseline_model": "CNN",
+      "metric": "balanced_accuracy",
+      "mean_of_subject_paired_deltas": 0.10200942174400274,
+      "sd_across_subject_deltas": 0.1422591574303763,
+      "wins": 11,
+      "ties": 2,
+      "losses": 2,
+      "n_subjects": 15
+    },
+    {
+      "baseline_model": "CNN",
+      "metric": "accuracy",
+      "mean_of_subject_paired_deltas": 0.1247353009482377,
+      "sd_across_subject_deltas": 0.12034761194826332,
+      "wins": 12,
+      "ties": 2,
+      "losses": 1,
+      "n_subjects": 15
+    },
+    {
+      "baseline_model": "CNN",
+      "metric": "recall_baseline",
+      "mean_of_subject_paired_deltas": 0.16844822107980004,
+      "sd_across_subject_deltas": 0.2937467686455087,
+      "wins": 10,
+      "ties": 2,
+      "losses": 3,
+      "n_subjects": 15
+    },
+    {
+      "baseline_model": "CNN",
+      "metric": "recall_stress",
+      "mean_of_subject_paired_deltas": 0.08878777362080725,
+      "sd_across_subject_deltas": 0.3983864736776744,
+      "wins": 6,
+      "ties": 2,
+      "losses": 7,
+      "n_subjects": 15
+    },
+    {
+      "baseline_model": "CNN",
+      "metric": "recall_amusement",
+      "mean_of_subject_paired_deltas": 0.048792270531400964,
+      "sd_across_subject_deltas": 0.40129365426507946,
+      "wins": 6,
+      "ties": 4,
+      "losses": 5,
+      "n_subjects": 15
+    },
+    {
+      "baseline_model": "GRU",
+      "metric": "macro_f1",
+      "mean_of_subject_paired_deltas": 0.1278792953008477,
+      "sd_across_subject_deltas": 0.22475458200319667,
+      "wins": 10,
+      "ties": 0,
+      "losses": 5,
+      "n_subjects": 15
+    },
+    {
+      "baseline_model": "GRU",
+      "metric": "balanced_accuracy",
+      "mean_of_subject_paired_deltas": 0.12684654507939136,
+      "sd_across_subject_deltas": 0.2125718458661986,
+      "wins": 10,
+      "ties": 1,
+      "losses": 4,
+      "n_subjects": 15
+    },
+    {
+      "baseline_model": "GRU",
+      "metric": "accuracy",
+      "mean_of_subject_paired_deltas": 0.15410382041808401,
+      "sd_across_subject_deltas": 0.19600067170412885,
+      "wins": 10,
+      "ties": 1,
+      "losses": 4,
+      "n_subjects": 15
+    },
+    {
+      "baseline_model": "GRU",
+      "metric": "recall_baseline",
+      "mean_of_subject_paired_deltas": 0.2035802772644878,
+      "sd_across_subject_deltas": 0.2707506150405514,
+      "wins": 10,
+      "ties": 2,
+      "losses": 3,
+      "n_subjects": 15
+    },
+    {
+      "baseline_model": "GRU",
+      "metric": "recall_stress",
+      "mean_of_subject_paired_deltas": 0.1194714352683723,
+      "sd_across_subject_deltas": 0.3588683198105215,
+      "wins": 7,
+      "ties": 2,
+      "losses": 6,
+      "n_subjects": 15
+    },
+    {
+      "baseline_model": "GRU",
+      "metric": "recall_amusement",
+      "mean_of_subject_paired_deltas": 0.057487922705314005,
+      "sd_across_subject_deltas": 0.3505272388496839,
+      "wins": 6,
+      "ties": 3,
+      "losses": 6,
+      "n_subjects": 15
+    }
+  ]
+}
