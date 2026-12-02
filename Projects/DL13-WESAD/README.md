@@ -1,189 +1,218 @@
 # DL13-WESAD — Nhận diện trạng thái stress từ tín hiệu sinh lý
 
-**Phạm vi chính hiện tại: 14 kênh ngực và cổ tay, 3 lớp.** Common-rate 64 Hz, [cửa sổ 30 giây, stride 15 giây](docs/Common_rate_windowing.md) và runner đã được tích hợp. [CNN 14 kênh](experiments/common_rate64_cnn1d_grouped5fold_v1/README.md) và [GRU 14 kênh](experiments/common_rate64_gru_grouped5fold_v1/README.md) đều đã chạy đủ 5 folds. E3 hiện được định nghĩa cho cùng giao thức Common-rate với window z-score; xem [E3 CNN-GRU](experiments/e3_cnn_gru/README.md). Các kết quả và mô tả 5 kênh bên dưới là lịch sử, không đại diện cho thí nghiệm 14 kênh.
+Dự án xây dựng quy trình học sâu bằng **PyTorch** để phân loại ba trạng thái cảm xúc/sinh lý (**Baseline, Stress, Amusement**) từ tín hiệu cảm biến đa phương thức ngực và cổ tay trên bộ dữ liệu **WESAD** (15 subjects: `S2–S11`, `S13–S17`). Mục tiêu trọng tâm là đánh giá khả năng **tổng quát hóa sang người mới (subject-wise generalization)** với quy trình thực nghiệm minh bạch, chống rò rỉ dữ liệu và có thể tái lập hoàn toàn từ cấu hình, split, log, checkpoint đến dự đoán.
 
-Research Journal của thí nghiệm hiện tại và các thí nghiệm mới dùng sáu tệp CSV trong thư mục `research_journal/` của từng experiment. Ghi ngày thực tế, GROUP_ID và đường dẫn minh chứng. [Quy ước Research Journal CSV](experiments/journal/README.md#research-journal-cho-thí-nghiệm-mới) · [Sổ XLSX lịch sử](experiments/journal/research_journal.xlsx).
+> **Phạm vi chính hiện tại**: **14 kênh ngực & cổ tay, 3 lớp**, đánh giá bằng **Grouped Subject-wise 5-fold CV** (9 Train / 3 Validation / 3 Test, split seed `42`).  
+> Các thí nghiệm 5 kênh cổ tay ban đầu (`E1/E2` cũ) được tách riêng ở **Mục 9 (Lịch sử thử nghiệm)** và không trộn lẫn với benchmark 14 kênh.
 
-Dự án sử dụng PyTorch để phân loại ba trạng thái **baseline, stress và amusement** từ tín hiệu WESAD ngực và cổ tay. Mục tiêu là đánh giá khả năng tổng quát hóa sang người chưa xuất hiện trong huấn luyện, đồng thời xây dựng quy trình thực nghiệm có thể truy xuất từ cấu hình, split, logs đến dự đoán. TensorBoard trình bày diễn biến huấn luyện; dữ liệu gốc của kết quả vẫn là các CSV/JSON và checkpoints cục bộ.
+---
 
-## 1. Mục tiêu nghiên cứu và tiến độ
+## 1. Câu hỏi nghiên cứu (Research Questions) & Bảng kết quả tổng hợp
 
-Các câu hỏi nghiên cứu gồm: CNN-1D, GRU và CNN-GRU phân loại ba trạng thái baseline, stress và amusement trên người mới tốt đến mức nào; CNN-GRU có cải thiện so với hai mô hình riêng lẻ không; kết quả CNN-GRU thay đổi thế nào khi lần lượt vô hiệu hóa EDA hoặc BVP rồi huấn luyện lại?
+### Các câu hỏi nghiên cứu
+- **RQ1 (So sánh kiến trúc)**: `CNN-1D`, `GRU` và `CNN-GRU` phân loại 3 trạng thái *Baseline / Stress / Amusement* trên người mới tốt đến mức nào? `CNN-GRU` có cải thiện so với `CNN-1D` và `GRU` riêng lẻ không?
+- **RQ2 (Ablation tiền xử lý & biểu diễn tần số)**: Việc giảm dịch chuyển phân phối giữa người (*subject distribution shift*) bằng *Chest-Temp Median Centering*, *Window Z-score* (trên 10 kênh dao động), và giữ nguyên tần số gốc đa nhánh (*Native-rate*) cải thiện khả năng tổng quát hóa đến mức nào?
+- **RQ3 (Độ ổn định theo khởi tạo)**: Kết quả của `CNN-GRU` có ổn định qua nhiều training seeds (`42–47`) không?
+- **RQ4 (Ablation cảm biến — kế hoạch tiếp theo)**: Hiệu năng thay đổi ra sao khi lần lượt vô hiệu hóa các nhóm cảm biến (`EDA`, `BVP`, `ACC`) và huấn luyện lại?
 
-| Thành phần | Trạng thái thực tế |
-|---|---|
-| Common-rate CNN (E1 hiện hành) | 14 kênh, hoàn tất 5 folds; group `20261123T072126Z_2c81daac` |
-| Common-rate GRU (E2 hiện hành) | 14 kênh, hoàn tất 5 folds; group `20261124T100241Z_204cb671` |
-| Common-rate CNN-GRU (E3) | Hoàn tất 5 folds, group `20261130T175245Z_f7d2d48c`; subject-level Macro-F1 `0.4178 ± 0.1726`; [kết quả và evidence](experiments/e3_cnn_gru/README.md) |
-| E3 CNN-GRU (2 Conv1D blocks) | Hoàn tất 5 fold trên 14 kênh, 64 Hz và Window Z-score. Test Macro-F1 trung bình theo người đạt **0,4224 ± 0,1995**. [So sánh với CNN và GRU](results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T133456Z_2f89e94f/comparison.md) |
-| E1/E2 cổ tay 5 kênh | Kết quả lịch sử; không trộn với benchmark Common-rate 14 kênh |
-| Loại bỏ từng cảm biến | Đã có cấu hình dự kiến; chưa có kết quả để báo cáo |
+### Tổng hợp kết quả Benchmark 14 kênh (2.134 cửa sổ hợp lệ, 15 subjects)
 
-Benchmark Common-rate cố định dữ liệu, split và quy tắc chọn checkpoint; Test không được dùng để chọn model hay điều chỉnh cấu hình. E3 dùng cùng 14 kênh, cùng training/selection settings và tham chiếu run CNN để kiểm tra provenance. Các trang E1/E2 5 kênh giữ nguyên làm hồ sơ lịch sử.
+Chỉ số chính là **Test subject-mean Macro-F1** (tính Macro-F1 riêng từng người rồi trung bình đều trên 15 người; độ lệch chuẩn mẫu `ddof=1`). Mọi lượt chạy dưới đây đều đã qua hậu kiểm tái tạo dự đoán từ `best.pt`.
 
-## 2. Dữ liệu và tiền xử lý lịch sử — nhánh cổ tay 5 kênh
+| Thí nghiệm / Mô hình | Tiền xử lý & Đầu vào | Seed(s) | Test Subject-Mean Macro-F1 | Trạng thái & Minh chứng |
+|---|---|---:|---:|---|
+| **CNN-1D (Baseline)** | 64 Hz, Train Z-score | 42 | `0.2962 ± 0.1467` | Hoàn tất 5/5 fold · [README](experiments/common_rate64_cnn1d_grouped5fold_v1/README.md) · [Audit](docs/audits/common_rate64_cnn1d_grouped5fold_v1/AUDIT_REPORT.md) |
+| **GRU (Baseline)** | 64 Hz, Train Z-score | 42 | `0.2864` | Hoàn tất 5/5 fold · [README](experiments/common_rate64_gru_grouped5fold_v1/README.md) |
+| **CNN-1D + Chest-Temp Centering** | 64 Hz, trừ median `chest_Temp` + Train Z-score | 42 | `0.3918 ± 0.1783` | Hoàn tất 5/5 fold · [Summary](results/common_rate64_cnn1d_chest_temp_median_centering_grouped5fold_v1/20261126T062337Z_7760c683/summary.md) |
+| **GRU + Window Z-score** | 64 Hz, Window Z-score (10 kênh dao động) + Train Z-score | 42 | `0.3567 ± 0.1638` | Hoàn tất 5/5 fold · [Report](results/window_zscore_test/20261125_cnn_gru_seed42/report.md) |
+| **CNN-1D + Window Z-score** | 64 Hz, Window Z-score (10 kênh dao động) + Train Z-score | 42 | `0.3964 ± 0.2293` | Hoàn tất 5/5 fold · [Report](results/window_zscore_test/20261125_cnn_gru_seed42/report.md) |
+| **E3 CNN-GRU (3-block)** | 64 Hz, Window Z-score + Train Z-score | 42 | `0.4178 ± 0.1726` | Hoàn tất 5/5 fold · [README](experiments/e3_cnn_gru/README.md) |
+| **E3 CNN-GRU (Seed Sensitivity)** | 64 Hz, Window Z-score + Train Z-score | 42–47 (6 seeds) | `0.4143 ± 0.0202` *(SD giữa 6 seeds)* | Hoàn tất 30 folds (25 folds mới) · [README](experiments/e3_cnn_gru_seed_sensitivity/README.md) |
+| **E3 CNN-GRU (2-block)** | 64 Hz, Window Z-score + Train Z-score | 42 | `0.4224 ± 0.1995` | Hoàn tất 5/5 fold · [So sánh](results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T133456Z_2f89e94f/comparison.md) |
+| **Native-rate CNN-1D (4 nhánh)** | Tần số gốc (700/32/64/4 Hz), Window Z-score + Train Z-score | 42 | **`0.4972 ± 0.2098`** | Hoàn tất 5/5 fold · [README](experiments/native_rate_cnn1d_window_zscore_grouped5fold_v1/README.md) |
+| **Ablation cảm biến** (`no_eda`, `no_bvp`, `no_acc`) | Đặt kênh mục tiêu = 0 sau chuẩn hóa | — | *Chưa chạy* | Cấu hình dự kiến tại [`experiments/ablation/`](experiments/ablation/) |
 
-Phần này cùng các kết quả E1/E2 ở dưới ghi lại benchmark cổ tay 5 kênh cũ. Benchmark hiện hành là Common-rate 14 kênh; xem cấu hình và báo cáo trong `experiments/common_rate64_*`.
+**Nhận định chính từ kiểm toán & đối chứng**:
+- Kiểm toán hậu thực nghiệm ([AUDIT_REPORT.md](docs/audits/common_rate64_cnn1d_grouped5fold_v1/AUDIT_REPORT.md)) xác nhận pipeline chuẩn hóa và đánh giá đúng tuyệt đối, đồng thời chỉ ra nguyên nhân hiệu năng thấp ở baseline 14 kênh là **overfitting** và **subject distribution shift** mạnh (ví dụ `chest_Temp` ở Validation Fold 4 lệch `-3.35` độ lệch chuẩn Train).
+- Áp dụng **Window Z-score** trên 10 kênh dao động giúp tăng đồng loạt cả `GRU` (`+0.0703`) và `CNN-1D` (`+0.0562` so với control hiện hành); kết hợp **CNN-GRU** tăng tiếp lên `0.4178–0.4224` và ổn định qua 6 seeds (`0.4143 ± 0.0202`).
+- Giữ nguyên tần số lấy mẫu gốc bằng **Native-rate CNN-1D** đạt kết quả cao nhất hiện tại (**`0.4972 ± 0.2098`**).
 
-Nguồn dữ liệu là [WESAD tại UCI](https://archive.ics.uci.edu/dataset/465/wesad+wearable+stress+and+affect+detection). Dự án sử dụng đủ **15 subjects: S2–S11 và S13–S17**. Các nhóm subjects được cố định trong [split manifest](splits/grouped_5fold_seed42.json).
+---
 
-| Đầu vào đang dùng | Tần số gốc được ghi trong metadata | Xử lý thực tế |
-|---|---|---|
-| ACC cổ tay, 3 trục | 32 Hz | Giữ nguyên tần số |
-| BVP cổ tay, 1 kênh | 64 Hz | Giảm xuống 32 Hz bằng lọc đa pha chống aliasing |
-| EDA cổ tay, 1 kênh | 4 Hz | Nội suy tuyến tính lên 32 Hz; giữ giá trị cuối ở đoạn biên |
-| Nhãn trạng thái | 700 Hz | Chỉ giữ khoảng mẫu đích nằm hoàn toàn trong một vùng nhãn hợp lệ |
+## 2. Dữ liệu, Tiền xử lý & Giao thức khoa học
 
-Pipeline hiện tại dùng **5 kênh**, thứ tự ACC-x/y/z → BVP → EDA. Không dùng TEMP hay các kênh ngực trong E1. Mỗi cửa sổ dài **30 giây = 960 mẫu**, stride **15 giây = 480 mẫu**, chồng lấp 50%. Cửa sổ được neo lại trong từng vùng nhãn liên tục; bỏ vùng nhãn không hợp lệ và không cho cửa sổ vượt qua chuyển trạng thái. Số cửa sổ giữ lại không được cộng với số loại bỏ của phép kiểm tra lưới toàn cục vì hai phép đếm dùng vị trí neo khác nhau.
+- **Nguồn dữ liệu**: [WESAD — Wearable Stress and Affect Detection (UCI)](https://archive.ics.uci.edu/dataset/465/wesad+wearable+stress+and+affect+detection), gồm **15 subjects (`S2–S11`, `S13–S17`)**.
+- **Nhãn**: Giữ nhãn gốc `1, 2, 3` ánh xạ sang `0 = baseline`, `1 = stress`, `2 = amusement`; loại bỏ nhãn chuyển tiếp/không hợp lệ.
+- **14 kênh đầu vào** ([common_rate.py](src/data/common_rate.py)):
+  - **Ngực (RespiBAN, gốc 700 Hz — 8 kênh)**: `chest_ACC_X/Y/Z`, `chest_ECG`, `chest_EMG`, `chest_EDA`, `chest_Temp`, `chest_Resp`.
+  - **Cổ tay (Empatica E4 — 6 kênh)**: `wrist_ACC_X/Y/Z` (32 Hz), `wrist_BVP` (64 Hz), `wrist_EDA` (4 Hz), `wrist_TEMP` (4 Hz).
+- **Hai chiến lược biểu diễn**:
+  1. **Common-rate 64 Hz** ([02_preprocessing_common_rate.ipynb](notebooks/02_preprocessing_common_rate.ipynb), [Common_rate_windowing.md](docs/Common_rate_windowing.md)): đồng bộ 14 kênh về 64 Hz (`scipy.signal.resample_poly`), cửa sổ **30s (`1.920` mẫu)**, stride **15s (`960` mẫu)**, lọc theo `quality_mask` (loại 2 cửa sổ lỗi của S3) → **2.134 cửa sổ**, tensor `[B, 14, 1920]`.
+  2. **Native-rate 4 nhánh** ([multirate.py](src/data/multirate.py)): trích đúng cùng 2.134 khoảng thời gian 30s ở tần số gốc từng cảm biến (`chest` 700 Hz, `wrist_acc` 32 Hz, `wrist_bvp` 64 Hz, `wrist_slow` 4 Hz), không nội suy.
+- **Tiền xử lý chống lệch phân phối** ([window_preprocessing.py](src/data/window_preprocessing.py)):
+  - `window_zscore`: chuẩn hóa Z-score theo từng cửa sổ cho **10 kênh dao động** (ACC ngực/cổ tay, ECG, EMG, Resp, BVP) và giữ nguyên thang đo tuyệt đối cho 4 kênh chậm (`chest_EDA`, `chest_Temp`, `wrist_EDA`, `wrist_TEMP`).
+  - Sau đó fit `ChannelScaler` / `MultiRateScaler` **chỉ trên các cửa sổ Train** của từng fold (`ddof=0`), rồi transform Validation và Test.
+- **Giao thức chia tập & chọn mô hình**:
+  - Manifest cố định tại [splits/grouped_5fold_seed42.json](splits/grouped_5fold_seed42.json) (SHA-256: `239949dfebabd802091d14a4494d2216aee9809b0e2993dacdbdfbcdc7133f2c`).
+  - Mỗi fold: **9 Train / 3 Validation / 3 Test** (không trùng người giữa các tập). Trọng số lớp `weighted_cross_entropy` chỉ tính từ Train.
+  - Chọn `best.pt` theo **Validation subject-mean Macro-F1** lớn nhất (hòa trong tolerance thì chọn `val_loss` thấp hơn). Test chỉ được chấm sau khi nạp `best.pt`.
 
-Nhãn gốc `1, 2, 3` ánh xạ thành `0=baseline`, `1=stress`, `2=amusement`. Các nhãn gốc khác bị loại. Cache có tensor `[số cửa sổ, 5, 960]`, còn tensor đưa vào model có dạng `[batch, 5, 960]`. Lần E1 chính thức có **2.136 cửa sổ hợp lệ** trên toàn bộ subjects. Xem [resampling](src/data/resampling.py), [windowing](src/data/windowing.py) và [preprocessing](src/data/preprocessing.py).
+---
 
-## 3. Giao thức khoa học
-
-Đánh giá dùng **grouped subject-wise 5-fold cross-validation**, split seed **42**. Mười lăm subjects được xáo trộn có seed thành năm nhóm, mỗi nhóm ba người. Với fold thứ `i`, nhóm thứ `i` là Test, nhóm kế tiếp theo vòng là Validation, ba nhóm còn lại là Train: **9 Train / 3 Validation / 3 Test**.
-
-Các cửa sổ của cùng một người luôn thuộc cùng một tập trong mỗi fold. Random window split có thể đưa các cửa sổ chồng lấp hoặc đặc trưng cá nhân vào cả Train và Test, làm đánh giá quá lạc quan. Giao thức hiện tại không phải Leave-One-Subject-Out vì mỗi Test fold chứa ba người, không phải một người.
-
-Mean/std của từng kênh chỉ được fit từ toàn bộ timesteps trong các cửa sổ **Train** của fold, kể cả phần chồng lấp; phương sai dùng `ddof=0`. Validation/Test chỉ được transform bằng scaler đó. Trọng số lớp của loss cũng chỉ tính từ nhãn Train. Mỗi fold khởi tạo CNN mới từ đầu với training seed 42.
-
-Checkpoint được chọn theo **Validation Macro-F1 lớn nhất**, hòa điểm trong tolerance thì lấy Validation loss thấp hơn. Test chỉ được đánh giá sau khi chọn và nạp best checkpoint, không tham gia early stopping hay lựa chọn mô hình. OOF ghép dự đoán Test của năm folds; mỗi người và mỗi window xuất hiện đúng một lần trong OOF.
-
-Checksum SHA256 của JSON canonical cho split: `239949dfebabd802091d14a4494d2216aee9809b0e2993dacdbdfbcdc7133f2c`. File [checksum](splits/grouped_5fold_seed42.sha256) được kiểm tra khi đọc manifest. Split seed xác định chia người; training seed xác định khởi tạo, dropout và thứ tự mini-batches.
-
-## 4. Cấu trúc repository
+## 3. Cấu trúc Repository
 
 ```text
 DL13-WESAD/
 ├── src/
-│   ├── data/             # Kiểm tra, resampling, windows, cache, chuẩn hóa và splits
-│   ├── models/           # CNN-1D, GRU, CNN-GRU
-│   ├── training/         # Trainer, optimizer, selection và checkpoints
-│   ├── evaluation/       # Metrics, OOF, lịch sử và trực quan hóa
-│   └── utils/            # Cấu hình, console, CSV/JSON và TensorBoard
-├── scripts/              # Các lệnh điều phối, tổng hợp và hậu kiểm
-├── configs/              # Cấu hình nền
-├── experiments/          # Common-rate E1/E2/E3, lịch sử 5 kênh và ablations
-├── splits/               # Manifest subject-wise dùng chung
-├── tests/                # Unit và regression tests với dữ liệu tổng hợp
-├── data/                 # Raw/interim/processed cục bộ; không đóng gói audit
-├── runs/                 # Source snapshot, effective config, logs, events, checkpoints
-├── results/              # Kết quả tổng hợp, OOF, figures và bằng chứng hậu kiểm
-└── notebooks/            # Thư mục hiện chỉ có file giữ chỗ
+│   ├── data/             # Kiểm tra dữ liệu, resampling, common-rate, multirate, windowing, chuẩn hóa, splits
+│   ├── models/           # CNN1D, GRUClassifier, CNNGRUClassifier (2-block & 3-block), NativeCNN1D
+│   ├── training/         # Trainer, optimizer, early stopping, checkpoint nguyên tử (last.pt/best.pt)
+│   ├── evaluation/       # Metrics, evaluator, OOF aggregation, inference độc lập, trực quan hóa
+│   └── utils/            # Config, logging CSV/JSON, reproducibility, TensorBoard tracker
+├── scripts/              # Runner huấn luyện (run_grouped_cv, run_native_rate), predict.py, hậu kiểm, báo cáo
+├── configs/              # Cấu hình nền (default.yaml)
+├── experiments/          # Cấu hình & Research Journal CSV của từng thí nghiệm + kế hoạch ablation
+├── splits/               # Manifest subject-wise 5-fold (JSON + SHA-256)
+├── tests/                # Unit & regression tests (pytest)
+├── notebooks/            # EDA, tiền xử lý Common-rate 64 Hz và windowing
+├── docs/                 # Tài liệu thiết kế, Chương 3 dữ liệu, hồ sơ kiểm toán (docs/audits/)
+├── data/                 # Raw/interim/processed cục bộ (bị .gitignore chặn không đẩy lên GitHub)
+├── runs/                 # Effective config, source snapshot, logs, TensorBoard events, checkpoints
+└── results/              # Kết quả tổng hợp, OOF predictions, biểu đồ và bằng chứng hậu kiểm
 ```
 
-[Cấu hình nền](configs/default.yaml) được hợp nhất với [cấu hình E1](experiments/e1_cnn/config.yaml). [Runner](scripts/run_grouped_cv.py) điều phối năm folds; [TensorBoardTracker](src/utils/tensorboard_tracker.py) ghi events. [Enhanced visualization](src/evaluation/enhanced_visualization.py) chỉ dùng artifacts đã lưu để tạo hình.
+> **Research Journal**: Các thí nghiệm mới dùng 6 tệp CSV chuẩn hóa trong `research_journal/` của từng experiment ([Quy ước Research Journal CSV](experiments/journal/README.md#research-journal-cho-thí-nghiệm-mới) · [Sổ XLSX lịch sử](experiments/journal/research_journal.xlsx)).
 
-## 5. Môi trường và cài đặt trên Windows PowerShell
+---
 
-Môi trường huấn luyện được ghi tại [system.json](runs/experiment_e1/20261108T154303Z_474b38f9/system.json): **Python 3.14.6, PyTorch 2.14.0 CPU, TensorBoard 2.21.0**, NumPy 2.5.3, SciPy 1.18.1, scikit-learn 1.9.1 và Matplotlib 3.11.2. Interpreter là `D:\Deep_learning_group\.venv_new\Scripts\python.exe`; không dùng môi trường kiểm thử Python 3.13 cũ làm mô tả môi trường của lần chạy E1 này.
+## 4. Cài đặt môi trường
 
-```powershell
-cd D:\Deep_learning_group\Projects\DL13-WESAD
-D:\Deep_learning_group\.venv_new\Scripts\Activate.ps1
-python -c "import sys, torch, tensorboard; from torch.utils.tensorboard import SummaryWriter; print(sys.version); print('PyTorch:', torch.__version__, 'CUDA:', torch.cuda.is_available()); print('TensorBoard:', tensorboard.__version__)"
-python -m pip check
-```
-
-Môi trường trên đã tồn tại và vượt qua `pip check`. Khi tạo môi trường mới, cài [requirements.txt](requirements.txt) và [requirements-tracking.txt](requirements-tracking.txt); để đối chiếu phiên bản lần E1, dùng [requirements-runtime.txt](runs/experiment_e1/20261108T154303Z_474b38f9/requirements-runtime.txt) và metadata. Việc cài lại thư viện khác nền tảng không bảo đảm kết quả giống bitwise.
+Yêu cầu **Python >= 3.11** (môi trường thực nghiệm chính sử dụng Python 3.14, PyTorch CPU, TensorBoard 2.21; **không cần TensorFlow**).
 
 ```powershell
+# Di chuyển vào thư mục dự án
+cd Projects/DL13-WESAD
+
+# Tạo và kích hoạt môi trường ảo (Windows PowerShell)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# Cài đặt thư viện huấn luyện, kiểm thử và TensorBoard
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt -r requirements-tracking.txt
+
+# Kiểm tra nhanh môi trường
+python -c "import sys, torch, tensorboard; print(sys.version); print('PyTorch:', torch.__version__, 'CUDA:', torch.cuda.is_available())"
 ```
 
-**Không cần TensorFlow** để huấn luyện bằng PyTorch hoặc ghi/xem TensorBoard. Backend hiện tại là TensorBoard cục bộ, không cần đăng nhập W&B hay API key. Các module W&B/importer còn trong source chỉ phục vụ truy xuất lịch sử, không thuộc active pipeline.
+---
 
-## 6. Chạy mới, chạy một fold và resume
+## 5. Hướng dẫn chạy lại: Huấn luyện, Suy luận (Inference), Kiểm chứng & TensorBoard
 
-Các lệnh dưới đây là hướng dẫn để người dùng tự thực hiện; quá trình finalization không chạy lại training.
+### 5.1. Chuẩn bị dữ liệu
+1. Tải bộ dữ liệu **WESAD** từ UCI (hoặc link Google Drive của nhóm ở Mục 6) và đặt vào `data/raw/`.
+2. Chạy notebook [notebooks/02_preprocessing_common_rate.ipynb](notebooks/02_preprocessing_common_rate.ipynb) để sinh bộ 33 tệp đã đồng bộ 64 Hz tại `data/processed/common_rate_64hz/`.
+
+### 5.2. Huấn luyện & Resume
+```powershell
+# Kiểm tra kế hoạch & toàn vẹn dữ liệu ở chế độ chỉ đọc (không huấn luyện)
+python -m scripts.run_grouped_cv --experiment experiments/e3_cnn_gru/config.yaml --dry-run
+
+# Chạy huấn luyện đủ 5 folds (tự sinh GROUP_ID mới, không ghi đè group cũ)
+python -m scripts.run_grouped_cv --experiment experiments/e3_cnn_gru/config.yaml
+
+# Chạy thí nghiệm Native-rate CNN-1D
+python -m scripts.run_native_rate
+
+# Tiếp tục (resume) đúng group bị gián đoạn từ epoch đã commit trong last.pt
+python -m scripts.run_grouped_cv --experiment experiments/e3_cnn_gru/config.yaml --resume --group-id <GROUP_ID>
+```
+
+### 5.3. Suy luận độc lập (Inference)
+Module [src/evaluation/inference.py](src/evaluation/inference.py) và CLI [scripts/predict.py](scripts/predict.py) tự động nạp kiến trúc từ `best.pt`, đọc `normalization.json` cùng fold, áp dụng đúng tiền xử lý (`window_zscore` / `window_centering` / Train Z-score) và xuất nhãn + xác suất 3 lớp:
 
 ```powershell
-# Chạy mới, tuần tự đủ Fold 1 đến Fold 5
-python -m scripts.run_grouped_cv --experiment experiments/e1_cnn/config.yaml
+# Suy luận trực tiếp trên chuỗi 64 Hz liên tục (T, 14) của một subject và lưu kết quả JSON
+python -m scripts.predict `
+  --checkpoint runs/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T175245Z_f7d2d48c/seed_42/fold_01/checkpoints/best.pt `
+  --input data/processed/common_rate_64hz/S10_X.npy `
+  --quality-mask data/processed/common_rate_64hz/S10_quality_mask.npy `
+  --timeline --max-windows 10 --output results/sample_inference_s10.json
 
-# Chạy mới chỉ Fold 1; kết quả chỉ là partial
-python -m scripts.run_grouped_cv --experiment experiments/e1_cnn/config.yaml --folds 1
-
-# Kiểm tra kế hoạch mà không chuẩn bị cache hoặc huấn luyện
-python -m scripts.run_grouped_cv --experiment experiments/e1_cnn/config.yaml --dry-run
-
-# Resume group của chính lượt chạy bị gián đoạn: thay GROUP_ID_CAN_RESUME
-python -m scripts.run_grouped_cv --experiment experiments/e1_cnn/config.yaml --resume --group-id GROUP_ID_CAN_RESUME
+# Suy luận trên tệp cửa sổ .npy có sẵn dạng (C, T) hoặc (N, C, T) và xuất CSV
+python -m scripts.predict `
+  --checkpoint runs/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T175245Z_f7d2d48c/seed_42/fold_01/checkpoints/best.pt `
+  --input sample_windows.npy --output predictions.csv
 ```
 
-Một lệnh điều phối cả pipeline; không cần mở từng file Python. Chạy mới tự tạo GROUP_ID từ thời gian UTC và hậu tố ngẫu nhiên; không tự resume và không ghi đè group có sẵn. `python -m scripts.run_experiment` là alias của cùng runner. Resume kiểm tra cấu hình khoa học, split, cache và completion hashes; fold hoàn tất được bỏ qua, fold dở dang khôi phục từ epoch đã commit trong `last.pt`. Với group partial, resume mặc định giữ lựa chọn folds cũ; thêm `--folds 1 2 3 4 5` nếu muốn mở rộng đủ năm folds.
-
-Khi cần dừng training, nhấn Ctrl+C một lần và chờ runner đóng writers, ghi trạng thái, nhả lock. Không thay scientific config hoặc split khi resume. Muốn làm thí nghiệm khác phải tạo group mới. Không dùng canonical group làm nơi thử sửa cấu hình.
-
-## 7. Local logging và TensorBoard
-
-CSV/JSON logger ghi theo batch/epoch và flush từng batch. Train online loss được đo trong quá trình cập nhật weights; Train eval loss/Accuracy/Macro-F1/Balanced Accuracy được tính sau epoch ở chế độ đánh giá. Validation metrics dùng để giám sát tổng quát hóa và selection. Test metrics là kết quả cuối sau selection. Accuracy đo tỷ lệ dự đoán đúng; Macro-F1 lấy trung bình F1 ba lớp; Balanced Accuracy là trung bình recall các lớp có hỗ trợ theo implementation.
-
-TensorBoard đọc event files, không trực tiếp huấn luyện model. Có thể mở trong terminal thứ hai khi training đang chạy hoặc mở lại sau khi training kết thúc:
-
+### 5.4. Kiểm thử & TensorBoard
 ```powershell
-cd D:\Deep_learning_group\Projects\DL13-WESAD
-D:\Deep_learning_group\.venv_new\Scripts\Activate.ps1
+# Chạy bộ kiểm thử tự động (pytest)
+python -m pytest -q
 
-# Xem các groups của riêng E1
-python -m tensorboard.main --logdir "D:\Deep_learning_group\Projects\DL13-WESAD\runs\experiment_e1" --port 6006
-
-# Hoặc xem chung các experiments khi chúng có events
-python -m tensorboard.main --logdir "D:\Deep_learning_group\Projects\DL13-WESAD\runs" --port 6006
+# Mở TensorBoard xem quá trình huấn luyện của tất cả experiments
+python -m tensorboard.main --logdir runs --port 6006
+# Sau đó mở trình duyệt tại http://localhost:6006
 ```
 
-Mở **http://localhost:6006**. Hai lệnh là hai lựa chọn trên cùng cổng; dừng server đang chạy bằng Ctrl+C trước khi đổi lệnh. Đổi `--logdir` chỉ thay phạm vi dữ liệu hiển thị, không ghi đè kết quả. Để chỉ xem canonical E1, thêm `\20261108T154303Z_474b38f9` vào cuối logdir E1. Mỗi fold có ba streams `tensorboard/epochs`, `tensorboard/batches`, `tensorboard/evaluation`.
+---
 
-## 8. Experiment ID, GROUP_ID và artifacts
+## 6. Tài nguyên dung lượng lớn (Dataset, Checkpoints, Video Demo)
 
-Experiment ID mô tả thiết kế, ví dụ `E1_CNN`; GROUP_ID xác định một lượt thực nghiệm gồm các seeds/folds. Fold xác định phép chia người. Mỗi fold có run ID riêng, khởi tạo model riêng để không truyền thông tin huấn luyện giữa các Test folds. `runs/` giữ bằng chứng thực thi; `results/` giữ kết quả tổng hợp và hình từ các bằng chứng đó.
+Do giới hạn dung lượng GitHub, dataset gốc (`WESAD.zip`) và các tệp dữ liệu đã xử lý (`.npy`) được chặn trong [`.gitignore`](.gitignore). Nhóm cung cấp liên kết lưu trữ ngoài (đã bật quyền xem cho giảng viên):
 
-| Nội dung canonical E1 | Vị trí |
-|---|---|
-| Runs, config, source snapshot | [Group runs](runs/experiment_e1/20261108T154303Z_474b38f9/) |
-| Logs và checkpoints từng fold | Trong `seed_42/fold_01` đến `fold_05`, các thư mục `logs/`, `checkpoints/` |
-| Fold/subject metrics, OOF và summary | [Group results](results/experiment_e1/20261108T154303Z_474b38f9/) |
-| Bộ 131 hình chính thức sau sửa nhãn | [Scientific-v2](results/experiment_e1/20261108T154303Z_474b38f9/enhanced_visualizations/scientific-v2_44c886afdd32da86/) |
-| Kiểm chứng artifacts | [Baseline verification](results/experiment_e1/20261108T154303Z_474b38f9/baseline_verification.json) |
-| Kiểm thử sau finalization | [Pytest XML](results/experiment_e1/20261108T154303Z_474b38f9/finalization_pytest.xml) |
-| Trạng thái baseline và hash | [Baseline registry](experiments/e1_cnn/baseline_registry.json) |
+- **Dataset WESAD gốc (UCI)**: https://archive.ics.uci.edu/dataset/465/wesad+wearable+stress+and+affect+detection
+- **Google Drive / Hugging Face (Dataset đã tiền xử lý 64 Hz + gói Checkpoints + Video Demo)**: *(Nhóm trưởng cập nhật link tại đây trước khi nộp)*
 
-Metadata runs/results đã thống nhất trạng thái kết thúc. Bộ hình v1 được giữ để đối chiếu; v2 sửa bốn learning overviews và ba biểu đồ metadata huấn luyện, không đổi số liệu đầu vào.
+---
 
-## 9. Kết quả E1 đã kiểm chứng
+## 7. Tài liệu tham khảo & Minh bạch công cụ AI
+
+### Tài liệu tham khảo chính
+1. Schmidt, P., Reiss, A., Duerichen, R., Marberger, C., & Van Laerhoven, K. (2018). *Introducing WESAD, a Multimodal Dataset for Wearable Stress and Affect Detection*. ICMI 2018, pp. 400–408.
+2. Paszke, A., et al. (2019). *PyTorch: An Imperative Style, High-Performance Deep Learning Library*. NeurIPS 2019.
+
+### Minh bạch nguồn mã & công cụ AI
+- Toàn bộ kiến trúc mô hình (`CNN1D`, `GRUClassifier`, `CNNGRUClassifier`, `NativeCNN1D`), pipeline tiền xử lý và giao thức đánh giá được triển khai bằng PyTorch bởi nhóm; **không** sử dụng trọng số pretrained ngoài dự án.
+- Trong quá trình phát triển, nhóm có sử dụng công cụ trợ lý lập trình AI hỗ trợ rà soát mã nguồn, viết unit tests, chuẩn hóa kịch bản hậu kiểm (`verification`/`audit`) và biên tập tài liệu. Mọi quyết định khoa học, thực thi huấn luyện và xác minh số liệu từ artifacts đều do nhóm trực tiếp kiểm tra và chịu trách nhiệm.
+
+---
+
+## 8. Bảng thông tin thành viên & Tỷ lệ đóng góp
+
+> *(Nhóm trưởng điền đầy đủ thông tin trước khi nộp; tổng tỷ lệ đóng góp phải bằng **100%**)*
+
+| STT | Họ và tên | MSSV | GitHub | Vai trò / Nhiệm vụ | Công việc đã thực hiện | Tỷ lệ đóng góp (%) |
+|---:|---|---|---|---|---|---:|
+| 1 | *(Điền họ tên — Nhóm trưởng)* | *(MSSV)* | `@phtzone` | Nhóm trưởng | *(Cập nhật)* | *(%) * |
+| 2 | *(Điền họ tên)* | *(MSSV)* | `@ntthach-hub` | Thành viên | *(Cập nhật)* | *(%) * |
+| 3 | *(Điền họ tên)* | *(MSSV)* | `@bhk` | Thành viên | *(Cập nhật)* | *(%) * |
+| 4 | *(Điền họ tên)* | *(MSSV)* | `@jackal-2307` | Thành viên | *(Cập nhật)* | *(%) * |
+| | **Tổng cộng** | | | | | **100%** |
+
+---
+
+## 9. Lịch sử thử nghiệm — Nhánh 5 kênh cổ tay (E1/E2 cũ)
+
+Phần này lưu lại hồ sơ benchmark 5 kênh cổ tay (`ACC x/y/z`, `BVP`, `EDA` tại 32 Hz, cửa sổ 30s = 960 mẫu, stride 15s = 480 mẫu, **2.136 cửa sổ hợp lệ**) để đối chiếu lịch sử; không trộn lẫn với benchmark 14 kênh ở Mục 1.
 
 <!-- ACTUAL_RESULTS_START -->
-Canonical GROUP_ID: `20261108T154303Z_474b38f9`. **5/5 folds, 15 Test subjects duy nhất, 137 epochs, 5.554 mini-batches, 2.136 OOF windows.**
+Canonical E1 5-channel GROUP_ID: `20261108T154303Z_474b38f9`. **5/5 folds, 15 Test subjects duy nhất, 137 epochs, 5.554 mini-batches, 2.136 OOF windows.**
 
 | Cách tổng hợp | Accuracy | Macro-F1 | Balanced Accuracy |
 |---|---|---|---|
 | Trung bình ± độ lệch chuẩn mẫu giữa 5 folds | 0.5072 ± 0.1117 | 0.4493 ± 0.0933 | 0.4567 ± 0.0886 |
 | Pooled OOF trên 2.136 windows | 0.5066 | 0.4500 | 0.4547 |
 
-Độ lệch chuẩn giữa folds dùng `ddof=1`. Pooled OOF tính trực tiếp trên tất cả dự đoán, không phải trung bình năm scores. [Bảng từng fold và phân tích E1](experiments/e1_cnn/README.md) · [Summary](results/experiment_e1/20261108T154303Z_474b38f9/summary.json).
+Độ lệch chuẩn giữa folds dùng `ddof=1`. [Chi tiết E1 5 kênh](experiments/e1_cnn/README.md) · [Registry E1](experiments/e1_cnn/baseline_registry.json) · [Chi tiết E2 5 kênh](experiments/e2_gru/README.md) · [So sánh CNN–GRU 5 kênh](results/experiment_e2/20261117T075316Z_14889891/cnn_gru_comparison.md).
 <!-- ACTUAL_RESULTS_END -->
 
-Đây là kết quả E1/E2 lịch sử của nhánh 5 kênh. Benchmark 14 kênh hiện hành: [CNN E1](experiments/common_rate64_cnn1d_grouped5fold_v1/README.md), [GRU E2](experiments/common_rate64_gru_grouped5fold_v1/README.md), và [thiết kế E3 CNN-GRU + window z-score](experiments/e3_cnn_gru/README.md). Các kết quả window-z-score trước đó là thăm dò trên cùng cohort; không dùng Test đã xem để chọn hay điều chỉnh E3.
+---
 
-## 10. Kiểm chứng và tái lập
+## 10. Giới hạn hiện tại & Kế hoạch giai đoạn cuối kỳ
 
-Hậu kiểm đọc checkpoints bằng `weights_only=True` với danh sách NumPy RNG types cố định; không deserialize pickle không giới hạn. Đã đối chiếu strict state dictionary của CNN-1D, run identities, logs, split, OOF, scaler/class weights Train-only và 15 TensorBoard event files. Scalar TensorBoard dùng float32 nên so với CSV bằng `rtol=atol=1e-6`; metrics OOF được đối chiếu với sai số tuyệt đối `1e-12`.
-
-```powershell
-# Hậu kiểm chỉ đọc dữ liệu đã lưu, không training và không sửa run artifacts
-python -m scripts.verify_e1_baseline --group-id 20261108T154303Z_474b38f9 --output results/experiment_e1/20261108T154303Z_474b38f9/baseline_verification.json
-
-# Trong môi trường có pytest cùng các dependencies của dự án
-python -m pytest -q
-```
-
-Kết quả kiểm thử sau thay đổi: **50 passed, 2 skipped, 0 failed**. Hai tests bỏ qua phụ thuộc source snapshot/artifacts E1 lịch sử đã được xóa, không phải group canonical hiện tại. Môi trường `.venv_new` của training chưa cài pytest; finalization dùng cùng interpreter/dependencies này và một bộ pytest 9.1.1 thuần Python cục bộ trong thư mục tạm, tắt tự nạp plugins ngoài dự án. Không thay dependencies huấn luyện. [Bằng chứng tests](results/experiment_e1/20261108T154303Z_474b38f9/finalization_pytest.xml) là kết quả sau thay đổi; các XML cũ khác có timestamp riêng.
-
-Để tái lập cần dataset đúng nội dung, cache/preprocessing đúng phiên bản, split manifest/checksum, effective config, source snapshot và dependency versions của group. Source hiện tại có sửa lifecycle metadata/nhãn hình sau training; source snapshot trong group mới là bản đã dùng để tạo weights. Git commit trong system metadata kèm `git_dirty=true`, vì vậy riêng commit không đủ xác định source; dùng hashes của snapshot và registry.
-
-## 11. Giới hạn
-
-Mười lăm người trong bối cảnh thu thập WESAD và một training seed chưa đại diện cho mọi người hay bối cảnh sử dụng. Điểm số biến thiên rõ theo fold và subject; chưa có đánh giá độ ổn định qua nhiều training seeds hay systematic hyperparameter tuning. Chênh lệch Train/Validation gợi ý overfitting ở một số folds, nhưng chưa xác định nguyên nhân nhân quả. Baseline không được điều chỉnh vì riêng Fold 2 thấp.
-
-## 12. Hướng phát triển
-
-E3 CNN-GRU đã hoàn tất một lượt grouped 5-fold trên Common-rate 14 kênh với window z-score trên 10 kênh dao động và scaler Train-only trên toàn bộ kênh. Kết quả và evidence được ghi tại [tài liệu E3](experiments/e3_cnn_gru/README.md). Đây là kết quả trên cùng cohort, không dùng để điều chỉnh thông số; các lượt chạy thêm cần group và seed riêng. Ablations EDA/BVP là các thí nghiệm riêng, cần cấu hình và group riêng.
+- **Giới hạn**: Bộ dữ liệu chỉ gồm 15 subjects trong điều kiện phòng thí nghiệm WESAD; điểm số biến thiên đáng kể giữa các subjects (SD ~`0.17–0.23`); mới có đánh giá đa seed (`42–47`) cho `E3 CNN-GRU` 3-block, các mô hình khác mới chạy 1 seed (`42`).
+- **Kế hoạch cuối kỳ**:
+  1. Hoàn tất **Ablation cảm biến** (`no_eda`, `no_bvp`, `no_acc`) để trả lời RQ4.
+  2. Mở rộng kiểm tra độ ổn định đa seed cho `NativeCNN1D`.
+  3. Hoàn thiện ứng dụng demo tương tác (Streamlit/Gradio) sử dụng trực tiếp [src/evaluation/inference.py](src/evaluation/inference.py).
