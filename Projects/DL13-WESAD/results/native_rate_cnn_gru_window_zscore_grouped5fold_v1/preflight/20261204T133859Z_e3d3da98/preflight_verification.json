@@ -1,0 +1,1813 @@
+{
+  "status": "passed",
+  "group_id": "20261204T133859Z_e3d3da98",
+  "verified_at": "2026-12-04T13:40:31.283074+00:00",
+  "effective_config": {
+    "experiment": {
+      "id": "native_rate_cnn_gru_window_zscore_grouped5fold_v1",
+      "model": "cnn_gru",
+      "status": "implemented"
+    },
+    "split": {
+      "protocol": "grouped_subject_wise_5fold",
+      "manifest": "splits/grouped_5fold_seed42.json",
+      "split_seed": 42
+    },
+    "data": {
+      "sampling_rate": null,
+      "window_seconds": 30,
+      "stride_seconds": 15,
+      "sensors": [
+        "chest_ACC",
+        "chest_ECG",
+        "chest_EMG",
+        "chest_EDA",
+        "chest_Temp",
+        "chest_Resp",
+        "wrist_ACC",
+        "wrist_BVP",
+        "wrist_EDA",
+        "wrist_TEMP"
+      ],
+      "labels": [
+        1,
+        2,
+        3
+      ],
+      "max_windows_per_subject": null,
+      "source": "native_rate",
+      "sampling_rates": {
+        "chest": 700,
+        "wrist_acc": 32,
+        "wrist_bvp": 64,
+        "wrist_slow": 4
+      },
+      "channels": [
+        "chest_ACC_X",
+        "chest_ACC_Y",
+        "chest_ACC_Z",
+        "chest_ECG",
+        "chest_EMG",
+        "chest_EDA",
+        "chest_Temp",
+        "chest_Resp",
+        "wrist_ACC_X",
+        "wrist_ACC_Y",
+        "wrist_ACC_Z",
+        "wrist_BVP",
+        "wrist_EDA",
+        "wrist_TEMP"
+      ],
+      "window_zscore_channels": [
+        "chest_ACC_X",
+        "chest_ACC_Y",
+        "chest_ACC_Z",
+        "chest_ECG",
+        "chest_EMG",
+        "chest_Resp",
+        "wrist_ACC_X",
+        "wrist_ACC_Y",
+        "wrist_ACC_Z",
+        "wrist_BVP"
+      ],
+      "quality_policy": "reuse_frozen_common_rate_all_samples_valid",
+      "processed_dir": "data/processed/multirate_native_windows_30s_15s",
+      "input_audit": "results/multirate_input_check/20261129_native_v1",
+      "common_rate_train": "runs/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T175245Z_f7d2d48c",
+      "common_rate_test": "results/window_zscore_test/20261125_cnn_gru_seed42",
+      "common_rate_comparator_results": "results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T175245Z_f7d2d48c"
+    },
+    "training": {
+      "seeds": [
+        42
+      ],
+      "max_epochs": 100,
+      "batch_size": 32,
+      "optimizer": "adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "loss": "weighted_cross_entropy",
+      "early_stopping_patience": 15,
+      "early_stopping_min_delta": 0.001,
+      "gradient_clip_norm": 1.0
+    },
+    "selection": {
+      "metric": "val_subject_macro_f1",
+      "mode": "max",
+      "tie_breaker": "val_loss"
+    },
+    "runtime": {
+      "device": "auto",
+      "num_workers": 0,
+      "deterministic": true,
+      "parallel_folds": 1,
+      "torch_threads": 2
+    },
+    "logging": {
+      "log_every_iteration": true,
+      "log_every_epoch": true,
+      "flush_each_iteration": true,
+      "console": {
+        "enabled": true,
+        "progress": "never"
+      }
+    },
+    "tracking": {
+      "backend": "tensorboard",
+      "strict": true,
+      "local": {
+        "enabled": true
+      },
+      "tensorboard": {
+        "enabled": true,
+        "log_every_epoch": true,
+        "log_every_batch": true,
+        "batch_log_frequency": 1,
+        "flush_secs": 10,
+        "max_queue": 10,
+        "log_figures": true
+      }
+    },
+    "model": {
+      "hidden_size": 64,
+      "dropout": 0.3
+    }
+  },
+  "split_sha256": "239949dfebabd802091d14a4494d2216aee9809b0e2993dacdbdfbcdc7133f2c",
+  "cache_fingerprint": "f30e5d5b0f2fc7e84a8bce43356dd884e25ccc0a5767eefea75c0b93993dbc13",
+  "windows": 2134,
+  "frozen_index_metadata_sha256": "178be4148af5aa167ac914824d50bd7cb4319b07a7505fef9d65a9975c2705b7",
+  "frozen_windows_sha256": "8df9d2b44c0c4c03081aa6808d8ef1b522e4236e3958d19189ccffc14a8be5bb",
+  "relative_verification": "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/preflight/20261204T133859Z_e3d3da98/preflight_verification.json",
+  "runtime_source_sha256": {
+    "src/__init__.py": "c60f391ba5fe587c9d49e7962371c07e0d0cdb940f349782ee257663fd76f0c6",
+    "src/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data/common_rate.py": "44c4460364e2edfcf0cd5ecff3dedf76e19f34d99593f57d49776496828a1c92",
+    "src/data/common_rate_windowing.py": "8b170d91a9fcaa0112f82cb1f5d007d16428957fd8d869422b24950070096724",
+    "src/data/dataset.py": "379cee5243f0113315c295d48c18a53b923c96ca6a35817b2941d266df580237",
+    "src/data/inspection.py": "617327bf122d6f51f20fc222cc89e8781893fee12e2c65187546d72a06b9ee45",
+    "src/data/multirate.py": "e7018a35909d2a723055df362d9fb1353bfb9b06d47cd52578eb9f2a39ee83b6",
+    "src/data/multirate_cache.py": "4b671402f4db1d1210fd8d50f1a8404aab06cf20f7c6536dc4ce7db70b08b02b",
+    "src/data/multirate_dataset.py": "86c7d22f497bbe45613f702e67bbc5e798689df3e43bdc53a033f08b8034fb67",
+    "src/data/normalization.py": "21d846219ecf24099217b5aaf9d9aa24349dd59e656a9ce57f617f0a7722a892",
+    "src/data/preprocessing.py": "13c6465b7400680b988853ffb8ac0b49883bb2080b2a8c3a4952b00b0df326a9",
+    "src/data/reference_check.py": "34d360a941aa56834de062ca3d9ba08169df33b568e96576f1fd41b79a5ec9f1",
+    "src/data/resampling.py": "6d273978744c003feb6d3c8852175707af336a39f5dc304fb45520645cd6f673",
+    "src/data/splits.py": "4bb5a4650ff886fffdb73ebc57941025fe73a46074bfb6501a34f7b6ea199022",
+    "src/data/window_preprocessing.py": "5ae2941fcce3749931e0ddc9d9b63f1a43097a6d7dbf7b6826b49962a9e9fa64",
+    "src/data/windowing.py": "89e18e87990a000386eab36467983f3d85bf73aa9a3906c42865f29f6de561be",
+    "src/evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/evaluation/aggregation.py": "0ab49a0b1f1d5212e98267da2776b28bd4e2b96304eec4521d214b23e03a53ef",
+    "src/evaluation/enhanced_visualization.py": "e56e7853cf2cb3a449f08e34a31840c6331e598bde517c4b00fa7796198a7c16",
+    "src/evaluation/evaluator.py": "dbc0cee5335572be85789b67fe9ad9fe4447933830976113093f5a29cb0d0396",
+    "src/evaluation/history.py": "e52bf49a8e8cb4f9b1cbf05a094e1bb2636b4d028e43b8e08c5df0fee6267d6b",
+    "src/evaluation/inference.py": "c184f4c13ad6ef5f2d5149a1dc2d79dc296e60add3c5d14ac9b745f193521684",
+    "src/evaluation/metrics.py": "329c5a7828a13006fee73d5e75610da9cedafc55b51549f98f60df87924694a4",
+    "src/evaluation/visualization.py": "fc68e9f313f3e1dc9874684ef166024c0fb01e7d321a7f1d9478e92bc1cb88f8",
+    "src/models/__init__.py": "3d1454c27a3b091a5174b75dbb4388312d116631553df1e210cfe4c788c2ccd8",
+    "src/models/cnn.py": "5593fbe9f8bb546675e9284d7ca01686bf7097603a8239f05a34384c8abe1970",
+    "src/models/cnn_gru.py": "0659290fd2a7e0851983ba90dbc824b21e3c58bb5d70e311cf538ca6ee80d9d9",
+    "src/models/cnn_gru_two_block.py": "84ce01635f8718f3cabd2590c18fe8628c8e5a42e60c8e17f051d5f7889c6eae",
+    "src/models/gru.py": "fe7b9e727bc02bf2c925daa1844878f576b4c283530c3af788385aa9d96e82f5",
+    "src/models/native_cnn.py": "f21566c38d0f170a327304048a7585f080b91cb287d9df4bed959b4c7db1440f",
+    "src/models/native_cnn_gru.py": "00b4d510c454c7817596d17296fd49de35bbddd22d09cb3b770da3957a4e30b1",
+    "src/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/training/callbacks.py": "ec8d90710a68f49822692deb4df00b206d9d2d8e1d142c8daa4400c3e09b4764",
+    "src/training/checkpoint.py": "195f8f009d6e200ef795ded766117b843ee61cfbd193115616dcf08401b76cf9",
+    "src/training/optimizer.py": "69844b0bf07dc18532a6fdf4e1bbe5834f91d8713a376046a8d176c1257656d2",
+    "src/training/trainer.py": "ffad7909087ef22dd061007ac8883bac8576baf7b28cbc11a3b0a42a486e730b",
+    "src/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/utils/config.py": "5098a9dfd412be903ed7bf53aa98813069dd63be4efebc88c9c5ebac1f8f30f9",
+    "src/utils/console.py": "8ee9db1bed843d314bf2fab6113980d212e7a452fd67ae8e607e2f19214aa954",
+    "src/utils/experiment_tracking.py": "98c6de841f8cb0d0f92169ce2c5bbbaf34a859b1e5968451fc8cc8eaa01bf6f2",
+    "src/utils/history_import.py": "512d7f365a99429a9037ce07b9f1a8cbbd75ec4103f72e0b558baeb7aadbf8c1",
+    "src/utils/logging.py": "9557d703e36fe2534007fdcd2b3fa921be9b0fba29b7c350b20fac3bf757cd52",
+    "src/utils/reproducibility.py": "6efc4faf52e7b5e2d6ae29d46a4a37fc64a9f90870fcc99a9c220d79bdc64e2a",
+    "src/utils/system_info.py": "e35e19ef28b89b1b1fb825fbd9f7d85edb2aeeda4b1bcbe1d43ead58161ec737",
+    "src/utils/tensorboard_tracker.py": "a574f0a2d57e9e17a02f14f9bd226594bfaf1ee616e5afc14e941c7f653bf78e",
+    "src/utils/tracking.py": "6154aff80b7801f5988745fa62385e94948401336dec51b3d453e647d88d13a4",
+    "src/utils/wandb_tracker.py": "9bc60ed36b9ab8c1ebc04686749fad43d4684c02c2812f11ebcdbcda2bde972c",
+    "scripts/run_grouped_cv.py": "9074f110756aa09dc0e66654836816d76d5bbcfa79c08bb6231331153dbe807b"
+  },
+  "protected_inputs_sha256": {
+    "DL13-WESAD\\experiments\\common_rate64_cnn1d_chest_temp_median_centering_grouped5fold_v1\\Research_journal.md": "408a4010ed62b0ac5858a524d1924c5f2904f60e8723ae97163d27c5815d24c1",
+    "DL13-WESAD\\experiments\\preprocessing_window_zscore_full\\config.yaml": "654cf67a311c49b7951bdc31b0481a1fb9aba27165c2b4297704d515ab1d794f",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\config.json": "3a9174db35389354e44d4168bfbdbc3a75f0e728a6427cbf5848ea862d1d9bb2",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\execution.log": "55468e05ea27038316243e0b2b2061d2d161b3e2e2c534960bb7616cafddc698",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\figures\\01_sampling_rates.png": "bdb7b0283bf5c3dd9ffbda385b43e854ed239381c06130bfba11d546b4108e7e",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\figures\\01_sampling_rates.svg": "7ed47fbbda1a24adeb38724d732f2b728f605499f1a9aeb596ed9a9daafee2c4",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\figures\\02_aligned_window.png": "8bd501246d4dc511e37ca4292a36d1ebf5fbbef06736ac9e6b2c9fb21e0d2fca",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\figures\\02_aligned_window.svg": "e7bf03a6eaee3f661fd3a178a647c224c7c6224695a76f6f8f8fd0b16fa5079e",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\figures\\03_window_counts.png": "d17b40177fa8756a074375f33d1e41714bb917f436cc81426513e1333a2f5c47",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\figures\\03_window_counts.svg": "7959e6c24155e6122b9cf211b4cd8065d12a91b4346247ba6c3d51d2f4f1a97b",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\figures\\04_input_sizes.png": "cb4a3d44d649b88843214ab8add86ba7a9db7f093bf37ee43247e5a30b219697",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\figures\\04_input_sizes.svg": "118f559ad03d6c4899ed85658f148cb4afa48dae8ba80d2065e93d8bf26acfdb",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\generation_manifest.json": "f094cd310406ca176e2d97c7c5e6e4d8ef08a3fbbbe0cf4dc877ff73e03d1f89",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\live.json": "a3df123fa4cd7aa3e4fcd0f463b06851383d0e043ad7acfa3e136aef6aed6cf8",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\progress.json": "d2be3eff79c8670aeadcb15e53d3d3f4b6a13acc3d8e869addf88c5fe8e51cdc",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\raw_source_checks.json": "980f53d31a38589ec9106b7250269028ce9cb5709b6fc52b08ce678a5131af8e",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\report.md": "46e77387c09cf06a5f3b6ffccc7dc6583ac38b842dd44fb1ecc5e68eec7879a4",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\source_checksums.json": "bf6a80c16d916b8434ec02e6f11e923e25cd2c1a45042be1135631be9ef09b97",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\summary.json": "062c97f8500477c7b4be2834ab336c41b7fd5fcdc7b46903b393366fc6b53440",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\verification.json": "19ff378c6b660343fe42f91c129b39929dec8ed6cb0dd67f36fc47fd880451e4",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\windows.csv": "9efaaf5e3d977c44aa9edc5ffe8495c510dd34a39eaaff078bfde2d97edf7033",
+    "DL13-WESAD\\results\\multirate_input_check\\20261129_native_v1\\windows_by_subject.csv": "a02ea9d99f7fbcff7824fba8ad14bd42e5be96bee03e268ae340d6a8a176b77b",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_01\\classification_report.json": "e775a0cb19113e4c5708f268415d205e71973c5c70fa1e72e1e1aa92b618ebf1",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_01\\confusion_matrix.csv": "71c480767623a3a774e3a7b448e204d5058e980c71a90648f4cafcc10802329e",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_01\\confusion_matrix.png": "f9c221ab468ee130a99bb570a86f3f84bec0f1ad55f3a1599f857cc4901b4f0f",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_01\\predictions.csv": "7aa6709304314cdba366b5a8fda95edd5a1de1e40c141d4eeb67098961c7b12a",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_01\\subject_metrics.csv": "4e28c547412fb520a3794c96f3fb20eccd19efc3d4c43617c82479c139454e0e",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_01\\test.json": "1115b9e4ec9f25060090cbc316f5a3430d60d5c88fe059889577b5df701d148e",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_02\\classification_report.json": "c5d06f2b763b6e6103a04c8360fb580c4d5e7919e0bfd69be00d085f1831c70c",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_02\\confusion_matrix.csv": "170b046ede029721aa3e7102e63f9514b35b262b7e0b4516dc1804975ceb5ccd",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_02\\confusion_matrix.png": "8806a54a87695b7d4fb8b7546ae0220e0f0fe8bad283813f8d31bd4c0c619f0f",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_02\\predictions.csv": "da04591f476ad996b549f87268ccef409f20b985004ead9b74580ef8d68f4185",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_02\\subject_metrics.csv": "e76ea2f0f3b954666987d273f0ff12f1386178fbb5fda9547df8e7c160dd78db",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_02\\test.json": "4dfb8dea5ac95caea4db6f614d7b835b1cca1f582d238ad30580207775bb18a3",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_03\\classification_report.json": "1e9e67e7597321117f95b1312e40e7702e981d8fb8032ee71eb9fbba303e31c9",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_03\\confusion_matrix.csv": "0ffe9304bc4ee02f5a392bde172765f6e11d4fbd2484ce233cc1b0ac96905d96",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_03\\confusion_matrix.png": "4e411ed0d45db38d7013e6e16fcebdf845b90e90e6af7e6b085a1c65f54e8eca",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_03\\predictions.csv": "f2cbe1ebde0be6290e4d7c2e5a38891a1de4f7f5b83392ce74aba77557a26e45",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_03\\subject_metrics.csv": "2aa37bf7abd2dfa8692896f1e732058a355052dcaa708329bacb03f44c252adf",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_03\\test.json": "b133f48c10071967b695fe784d2701a233524ae8919843b0afa8cab5752b60fd",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_04\\classification_report.json": "fce006b51fc7b7a14410fa073057734cf93919598b5620a8fbb9124b1aa123a0",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_04\\confusion_matrix.csv": "5494c72d02f516df68c81354c8b9dd2307ff2c9e0774b62b78e94db76c30600b",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_04\\confusion_matrix.png": "062f86d5c45b202aca5902d0243ddee4091be02cb2b75b1931e84abac14fb4b7",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_04\\predictions.csv": "5ddcdd807f07c8bedb9364d8b157aea170cb28b9e08061347f953eea7da17d36",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_04\\subject_metrics.csv": "86ccbefee94d2b06abeba6f703898441ccf1d641b7901c9a307a99729ec8494b",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_04\\test.json": "1a151afdf628af813539d1bd307a2e56ac6d596ed66af5dea9a8bcaa1a05ded4",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_05\\classification_report.json": "9033c48c32dd5474121efef7b5186b13442464067f162ac9c0e6ea181e851ef2",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_05\\confusion_matrix.csv": "c722367ae2a8cba01351bcbb0f5c27b95f2fcd2b21446511b9af36394f458021",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_05\\confusion_matrix.png": "93bc3a32a9053a1f5ee279c85e99590ef4b0f15304f4bdd0283e4beac2f2e07d",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_05\\predictions.csv": "c2c0c85cfb82aca9e8a69588d74ea1c1543ea025b8f91438672d6958b1c8bb16",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_05\\subject_metrics.csv": "4276c85bdeb5321024fadaf10e654d7e6ef87f9c674a199d7237c37e65c600f2",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\fold_05\\test.json": "437a7cc717d6cd7c6ab4cec7492bb10c2bc39601ca3196ee08ad89791fef84fb",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\oof_predictions.csv": "62f2ddc270f15cf83c98813d9d5e95dafe9b8001a72bc27890714aac87e59394",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\control\\subject_metrics.csv": "83d1cc0da56b8d2632d117c776a469d6b00a59b7f86c9954642dd9cd6befc884",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_01\\classification_report.json": "e3c5e9aff5ceb5b4ad95daa440f11f8430c6a74f8158c3311179d37ebb46862a",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_01\\confusion_matrix.csv": "1911d0181967c6a16e709f191cd951de96c77d43f12c6ea2b9ef87e464a2684c",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_01\\confusion_matrix.png": "2ddf364e07e561b1dc56db43ebdab4a97c42c14394d6c3af88e38efdb427ae79",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_01\\predictions.csv": "ffcfb7d9dafd36e27a8a50331bbefee73cc4e2a949bfd564dd47955a6f751de3",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_01\\subject_metrics.csv": "8a8363ec4619317d006aaf99d79ab1a3b89aaf82ed4ad7a38607bad2f15de6c2",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_01\\test.json": "5d0ab4ec8fda4b9c7c31503bb3b93e245df0805077edec0fd7bb17ea269a6fec",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_02\\classification_report.json": "f557c4cdc9533b41a27b966b01da4b5642f11e015f45a0c9949c0b9be240b657",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_02\\confusion_matrix.csv": "2e32958cd270993d23e641f3a788395bca5c1569959932d2ba08de029d972fec",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_02\\confusion_matrix.png": "eb55bfe7cb2706eef703e0c5fc6b926d094949c2b1e92ad0886c31eedbc4cbdc",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_02\\predictions.csv": "298bd55da704415004a270f13d6b0147886929e16fc4ed246507f7840b81f331",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_02\\subject_metrics.csv": "f2ef9204c080fd9761d59e114d6bc9f496c2a2f492a57bea1f0cf018e83b17b3",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_02\\test.json": "ae1462fc4908f409cfb4ab65711834c62d453d6f1326f6ac5df4eff90b7c4922",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_03\\classification_report.json": "2594de03878ef5ac6cc90661cff64e3370bf5b9963c259249df7774dad690ebe",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_03\\confusion_matrix.csv": "7cc4ae03023ecf1fcbe09b9414df1efb936afe0f46beba879f2350f6c75fa96b",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_03\\confusion_matrix.png": "cc1ee996906f1f537b2c3cbe106174b55e303d828f4e50f4128c5bd53b6a8841",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_03\\predictions.csv": "7fecf5fd7b724005cfbe157f21364625ee264f37c2daf0588a518f853bfb2d98",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_03\\subject_metrics.csv": "c6c99090506fe39038f7f18b9816d22545ecd042a38a752ecc655bb77535745e",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_03\\test.json": "8f597a17b3aac813bb137dfd43c07d2516ad06354942f355d97ce827f66cd912",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_04\\classification_report.json": "1d46459324f58b8e27d087714679cb95b57b08c03df9af4b789b79e2c3151b06",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_04\\confusion_matrix.csv": "15dd9d6596e1c7490c9a42a7167917f5327b98566ee3f3ecee80ee383aa8a6a6",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_04\\confusion_matrix.png": "14e89c5c513f74758fea4f78f0466210af122e482c2e54ed57c7620b4009e1a9",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_04\\predictions.csv": "f80744390409ffd5b86e30cc56d972bdabcc889ff1ea7167722aa4370c15fe86",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_04\\subject_metrics.csv": "7b99cd01891a0ed20e7fb810354622813f13fabfa25b82bcb202c5f938d47b6d",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_04\\test.json": "9e8e53b40af1a60b10c89e197f8721182aaf5ad34b09cbfb6c46c9c4ae80d289",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_05\\classification_report.json": "fdb8d59297ab40e0c88cfce79606e6af297feb89852dc51bf248fb0ce53d45cd",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_05\\confusion_matrix.csv": "cd1fcee2d5fe4071891f0fd6b023448dab6ca4da3435824b241ca4ec9cd91f63",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_05\\confusion_matrix.png": "41186998f698fc1a20e861011ceef30310aaadc637f500e573156eeb6a844dfe",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_05\\predictions.csv": "0f2eaeb8c6f0b95273cd2f4870e705b68cfdac1b4b488802a96b2f43d708febd",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_05\\subject_metrics.csv": "ced2f73d98443ec7bb054e5e7f6673fb6a07ed0187a1b8c14401ae6063cfdae1",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\fold_05\\test.json": "5daa39f1d3ecafd7d061ff273501f069e195054e910f2e8891ea639079f300ee",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\oof_predictions.csv": "f69d8ed4f5017607423c75274689375bb1021abdedaf6492bb80d2adddb37748",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\CNN\\window_zscore\\subject_metrics.csv": "747c265a568cd625e9b16080ea39ff49c7faa2c70580a343f091f6234804f042",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\figures\\CNN_test_confusion.png": "aea2b3f7734280a64b49394a1164f913cc25a1e7bee035f74b32945bbcd7b0ce",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\figures\\CNN_training_curves.png": "f41a1e75800934619978718a914ef0dfa24636055bf18bc8109426a3e482b558",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\figures\\GRU_test_confusion.png": "506f23b0ab032cb8a8a65b1a1ea11440307fe3fc1f5eb6c1b94de86de0140a58",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\figures\\GRU_training_curves.png": "3d6b7e7f0769ce37cbb3cc35159fb6f84a30ae7a4d02afb80a64fb7654c64b71",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\figures\\test_by_subject.png": "583c27896afd30ab88c20b6b6502eabb91016f32295bd5a872cb32ff87c14f00",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\frozen_inputs.json": "508e644649f3e9666dd03bc74385f90120cf31abc4cf29eb20e6f889b8b88449",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_01\\classification_report.json": "70f58af81c22ea88fbe3836b0b62740d153b3521d6006a25d6f8cb2be0f240fb",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_01\\confusion_matrix.csv": "ddab235f97b1b9c04cd87a5db599976523a4a22f257fa36c871cff26c34fdc83",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_01\\confusion_matrix.png": "6fb6483db4417812463e83ef51c9f1a54c78afb6aa2a9de7e26b3ec4e84045f1",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_01\\predictions.csv": "c28a25d73787875e3fed084f08ea1baf05be72779bd1b46771af420eb345a46e",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_01\\subject_metrics.csv": "c00cf1a1e396d8b4167a2359b021a1757db21ad5e637fa7ad2d36896ec4517e9",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_01\\test.json": "fee766816256a229b66e4e49cdc06d563b9551a666622cfe817c7cde62af4ee2",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_02\\classification_report.json": "dc6f7b04c7a61e4c7ac7d8740ea65f1b46f88b58bbe49d3301a6df04d324adc0",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_02\\confusion_matrix.csv": "e2d8722ccf5fb9eedcab481ffeb742ddb6c1cd7937cbf4b1e6b3863d69418f63",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_02\\confusion_matrix.png": "fd5591f7b675f7aede6e661bdc54417209f6d64362bbcbfbd0ecb06b4cae3ab3",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_02\\predictions.csv": "1dba7b2478cd73e25a0b12b38b2121802f415734e8810d0b24bb49132a016dab",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_02\\subject_metrics.csv": "03ed55c56c7b9d257ee2c9c422f90fa0f984a4572f2cee4dc9f3e784a6b2ba6e",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_02\\test.json": "71a0a3a088bbec2f869ca852e68f47d2f99198744e3cf09b79ea821d829ea94f",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_03\\classification_report.json": "7024aa4357925f35686440727153b930bc9b5dd00803bf0fae759b55dacd7a27",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_03\\confusion_matrix.csv": "d03111a36da683ec599a9b09308261ac237ad79f73739367d261f7ba57c377ef",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_03\\confusion_matrix.png": "1a80fefb810eca443b8c96b908a007cba5b439d26ac8ebf0817cb5959c71f889",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_03\\predictions.csv": "0b7c660c5f2ed1c1e79fc294ddefa3410dc11b60e12298457ca32a1c2171e3de",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_03\\subject_metrics.csv": "382875d32f543ea11cde2e9473e696655c74451dfbd967880e003b986a692d8a",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_03\\test.json": "ef7bad0644941e657aceb1dc854a7c82f5e603d3223368982640cb0f1b92d45b",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_04\\classification_report.json": "da1f86cbdc87f99231c74d3767fe8f64debcafccc5f51c062c55d58b55c06e60",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_04\\confusion_matrix.csv": "85e95017bcaa2917022ce2626be41f66d3f0622d56a196481dc26008f5caf224",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_04\\confusion_matrix.png": "7f9868b94a5a88b3a17b61f85bac4236ca0ec8f7535c124d54c2040f14c74946",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_04\\predictions.csv": "d74498b266291513b051827446a7bd52e37b9bb07339d5cd78990dd11a42d0c4",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_04\\subject_metrics.csv": "118a0af2cfad790bb3c6c81fc9dcf3f89ab9817cfd0949d2517da1186d07d922",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_04\\test.json": "3f315d2aaedd33be87e273fa855d849ffb5f46d115e31771f5eafce11166b1e6",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_05\\classification_report.json": "d77d465e612ca4f111a87b2b1c2081dcc5bb67548bffa515213bdedaf6f16f39",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_05\\confusion_matrix.csv": "d2d8260436dc54660a1cc70321a6bb7c80283ee8bfd8b699bd9c6840e587a12d",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_05\\confusion_matrix.png": "1993f562a22139d8f35a1d027cd04a70f1d9cb081b34f19a614a6608ed4887cc",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_05\\predictions.csv": "e50ebe64a7c4dd868f2c61d522c8c440caf9366ec441357ab8efb8a70e14e76a",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_05\\subject_metrics.csv": "d4ea271d8e3365548f6ed943c2082cb4188059182738a9b99af9f7b7e15b31d0",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\fold_05\\test.json": "b0584ce09cfea895e6bb1492a2ec1ae8e0af77172551a9aba419e1656427e5f0",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\oof_predictions.csv": "ef9bf6acd96773466bb96f38dbfeddf9077972f84b8187f538047d3100ce8734",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\control\\subject_metrics.csv": "7084f1e99a6a3cfbd7985d442f800b21f84d049275562d7a8a4f550ae5874b02",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_01\\classification_report.json": "4cc11fca394bd7e1bbb81729e233da9e39391e49fa7e72d46f1f70133e6d3e31",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_01\\confusion_matrix.csv": "22a0c3eed0a516defab72184a6d6878f4cde59381c5d95e7f3e17e956c610cd9",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_01\\confusion_matrix.png": "dcb6028c091369c05aae5f3b6a7f891c0cb147b09f2ee9db22390ec457c06192",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_01\\predictions.csv": "fcf80808ca0463d6ccaedd4869e8dbc187e4c64f8b0d424841ca8427191c68c5",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_01\\subject_metrics.csv": "80e1543498112ab8ad7ee1617ea0b85d2fb624ea4838c8e4789dbe9414af4c06",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_01\\test.json": "419a3b84a925ec2ddaab11c6f552a6004d38212d4c59a24e2336324cfa111ba7",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_02\\classification_report.json": "280d50e1c8ff5866187c6bedb8e701b26346b6c61ad72e6fb014109d5a2b684a",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_02\\confusion_matrix.csv": "b607497bbb95607084ffc5e1fd64eb49d6a8392dab9e4d957d1dfdfa4c6ac547",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_02\\confusion_matrix.png": "02c94205ba5c0dec4cd2c5c399d89a85117578162877fa044b7f3348c70be8e3",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_02\\predictions.csv": "290bf1d9f3ba56e0551eacccdc777d8c90b79db4494d03a0fa5d76c9943feccf",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_02\\subject_metrics.csv": "f7ef1bd6334f59de0c740eaf74e6e83abd65a0fc1ea8b6819fe64d6c299374ed",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_02\\test.json": "b331e0b784aa3f132ebba8b2fcd77105bba3f8c1db28db413977c8515cfc4ede",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_03\\classification_report.json": "7aef53cd1a416bb5fce5672764a31c9d26373efbcd540b60787f5dc359ffc33c",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_03\\confusion_matrix.csv": "832c20268375519bbd1cd438807c61bc481018c53c27245d10a57e79809e95cc",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_03\\confusion_matrix.png": "bb25f06a2b7e5b39b2998570bae6e46246e8ccd51aecbbcc1a211592669cf4a2",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_03\\predictions.csv": "f89de1810d704864dcdfa8988d819768aef7879e096fe39d247f6b6dbeadf333",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_03\\subject_metrics.csv": "41166bd644d7dedf9c6c66ed7c3217152fe49160fef081d42fb8fbccfb3bab0b",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_03\\test.json": "31cf6c8f38cf556c10877ecebacd928d88280e0729e251fe0151a4cd4cc211e4",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_04\\classification_report.json": "592a1a18287bc92e485edc097e0b290a89805d5d05c72a2aa2f18b6b19d17b0d",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_04\\confusion_matrix.csv": "430f50f1b0f5b95aef8f0a6d9eb1e4941b1091c9ad11b78613e7dc86da5fcbe6",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_04\\confusion_matrix.png": "66bdfdc50ccd17cc9208fa206d0c5b3e078b2c0df88754fc1bc26963cc2f126a",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_04\\predictions.csv": "353f1fd31e53d7f3cfa672096bafaa001042239fe115834cbee9e553a5b448b8",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_04\\subject_metrics.csv": "51f790431c99972c1e6b6107958cfa90255edd7a4083f905fad3f2c962b49515",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_04\\test.json": "0fd10d0cbcbec2c31e3b757116fe370cf0d0ff14cb9696f422288d48ab331d46",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_05\\classification_report.json": "d0a3db22b357b804508cb5897cacbd80b291785badd1fb0c2e96f076d1d5e17e",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_05\\confusion_matrix.csv": "2d63e360b9f8d5e036fa0302957628863728e41f90ed26f0b9fe8a8e34e29a36",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_05\\confusion_matrix.png": "4d8f0e5735c28aa966ca486404eb7cf1318a0754f92191c0e06e9ff99522c3b9",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_05\\predictions.csv": "0ac4e7365c788b55aa33ec2935ce22bcf835cbf7f8a909cd44ebee65c1f6d468",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_05\\subject_metrics.csv": "0dfe7988675407f2e7ec86ecf32f3a0a4bf1e6c1203e5656a994b70648193423",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\fold_05\\test.json": "599d193bed72b29e580b718f3c388e848bd0cd670637e4d656d9ad3df04fe925",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\oof_predictions.csv": "04a32da7263e9106e20f07e59eacaba559c87ad194895fc8f62f27b1c3520210",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\GRU\\window_zscore\\subject_metrics.csv": "453f78862737e5463d0880c6c1d6852e4cae5a28fc93c1aa1fecd2949213d7e2",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\independent_metrics_check.json": "6ca25663e6c777556cbede29c9b25e0e0a8478224b0ddc626c266d149ab9afe5",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\live.json": "15aa94192083574994cfe58734a4859d5799530a90934276ac9f33062aeff1c9",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\README.md": "4855608cde98b614e729af0d9cada016a26a87590cf25debd062ec47d4eb7574",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report.md": "ac54e375582c56930ec7e6ce32eda7b67c0ecdd6995de8fbc8113085f86c8f4b",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\execution.log": "0dcb4a1aff08ba236c569187556cb393bd3c0ed47708a9ab3f4e3fc91183440c",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\figure_catalog.csv": "d5ffcd30ef4ef5dd2a6b4368538a7a06d1c37e731185ba6a1e6966a0c9d2786a",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\FIGURE_GUIDE.md": "a682c0bc42d07ff1670b107de91c1cb79d11a96c40ca18fb99d8e423b2eda1d1",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\generation_manifest.json": "ca9ae1c2835bb60012e8154cbf0cf3a6c1b0a64fecd84ae63271294e623019f0",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\01_pipeline.png": "ee06b5102331e507a7790d04a42fb77ce1046da22dded908f581b4462528970a",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\01_pipeline.svg": "dd8007805d0690acc040b6342991741cadee664b7b05c6c12495ccb728b2fdf3",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\02_window_counts.png": "78e1aedb6745dd188e2fd658c01488be9b480b1a478aeb193082461eac853717",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\02_window_counts.svg": "65643b47989f1f683eb345a51ed11f73d21db1b9d6c5ed21af5a93120a7eeb33",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\03_waveforms_train.png": "7114df167597ce2efbd565e57ef66773deaed43aad82ac54bcecb73ba74f46b8",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\03_waveforms_train.svg": "c07614f4f94d856e4d029b08bd171c65b509d5f8b1baae27e67cbe8ee5db5c93",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\03_waveforms_validation.png": "c088eee5d060b27a7b5cbb1140f11899d232cfba47c0648f4bdf6cab2b242050",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\03_waveforms_validation.svg": "da70091e06e644fc01a284c5cf56f5341c80b5a99623ac2ba4f59ac5de60d799",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\04_subject_offsets.png": "644b1c11f9790b2c49a89cda1f8f807ec1fbb6a64f4333d305ccb5230de63ac3",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\04_subject_offsets.svg": "6da986fb518a5ae97515d292c52b44202197fd3325481880f73e3a5ab5df6d41",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\05_window_scales.png": "a094e1945ef56b9bb64e093b15ef67e5e50b25debd715b734b60f126e01717b9",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\05_window_scales.svg": "d49f68b388b055c717ae8ec09c6dda721d1edd742f97da28599c69e97cc74e62",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\06_quality_mask.png": "2aef04db60c1eb1d2cfe2051f44dd4ad364b850cec7b1cb257dfeeaad43ea955",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\preprocessing\\06_quality_mask.svg": "dfebe6269de75586c3feb910f40244c4a2eb0a8e60204a18993b566cb6232cea",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\tables\\per_class_test.csv": "25b48501a4f1b3f13dcd0a79e4dec0a08b2cd52b9fad940c4bf22ccf086e060c",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\tables\\preprocessing_statistics.csv": "0b369cde36d7b9b03649793bd276aec7873f09e1c726c10e2e39e2130d6841c0",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\tables\\test_summary.csv": "cbf79c6f465130659dafd27a85a60b42ad51b2a38b4cffab4f947fcfc56af1cc",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\tables\\training_summary.csv": "b8a3b361ca6c729ab5bcf7ef60508c73502eada86ded2e42ea9b3cfbe12ef599",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\tables\\window_counts.csv": "d11b0c6d25d8fcf266813604698c5dd73a486f7870e4ca08a31ff751800fd3e6",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\01_primary_comparison.png": "c147febf8d11cd44e62d7a8a8c3fd48805e1589c87a647a4bb0b7f38b3732448",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\01_primary_comparison.svg": "2ef20f6af3c066321f6a5284db04317a8bf9ade685e2f9f4375ca4c74baa2fb7",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\02_subject_differences.png": "3bf88dd351bccb441b1a81a5be683a39546fcd63ae7de846ffcf53d5862156cc",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\02_subject_differences.svg": "dad8ed9a434ac6b6469b1392e14c5e73cd82548ca441fddcde8fa0f83b9bc8e5",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\02_subject_scores.png": "d6dfcf4920cc0435f464da3d2a56829ef9d19c2a0a468d4ed91e06c73959636d",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\02_subject_scores.svg": "d96480ffa2b3c7fcbff23cc0c5bd4d5ebdd65f698f24289731164aca735decd4",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\CNN_classes.png": "dd6ca6aaf5506f00a1c40b3808b38c3a7c23048e37fa9ccf04bd6b2e57d66a9a",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\CNN_classes.svg": "aebcd514d6cdd5fe5b4609354a0508c2ebda497fc914d0b208e69dc3677035b5",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\CNN_confusion.png": "e0c96a03549a66b543c1bf16b9491b95072e7b5682e5bdce27d96a4b3170da83",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\CNN_confusion.svg": "3674bd013eb12083985bb1f39d1bdf47773cd58dbc0d10364c7d07aa5720b596",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\GRU_classes.png": "639b90867bd495754c30f99984401ee02967ffcfcb6febfed074adbd86ab7f46",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\GRU_classes.svg": "d4f9e590b09b9ac676e1135a7a4c3fd3765d19c1bce5acb0be73cac372240784",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\GRU_confusion.png": "844f6972857c11cc062a1b72ab2725bea58804439dd6d25f8dc766ed0364e313",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\test\\GRU_confusion.svg": "52acd6d57854880669ac0abc77c8c92c8055ba68f04d9e3eb23c8f514e793071",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\training\\CNN_f1.png": "257bf3c4ec6656e5cc9727b19b54c84966a33bb0c4af8ce01fe8d8cefc666f68",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\training\\CNN_f1.svg": "45b44d89d9485e415fc5c7f86a51683ad7fe1229e19b694787cda6ea7293ce5e",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\training\\CNN_loss.png": "54bdac930a52ed070ea6e1b42944b91041d1e7c79018c8c19b733846ccaa1578",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\training\\CNN_loss.svg": "5e2ef812f1621513ea2ce2cfe22d0ed21096da7eb545964bf4e967835346c5da",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\training\\CNN_selection.png": "5d161be95f5156f37eaf4d8469b25974dedd8a4a0fcf8907f2300ac5148a4b14",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\training\\CNN_selection.svg": "933e14ed80acc9aafc7ee0c992bb8e5d8c4c73c9149e848ea3d48f6c368a31b3",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\training\\GRU_f1.png": "d5cf4771010a933dd491f1b58048eec55d4998f8e8b52a2771559f912efca40b",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\training\\GRU_f1.svg": "938a46d566f5f38222468c7207098bee7a168c06ff633f4a99bfbd0c12430bc1",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\training\\GRU_loss.png": "b3455321018a057bd2b28bddd17a2525974e4ab3a6f5e3ebdfda26d9c4d442c2",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\training\\GRU_loss.svg": "4f30b7d29301d51e45eed2eddf5be0d04fa3c9517d998ce72a9e440eefd70603",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\training\\GRU_selection.png": "6b5763c7eae336f48b32c09562ebac5ac32a43cda555259f4ed84d48455b1c16",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\training\\GRU_selection.svg": "3ff5f21dc4c1864a7fdca730967925e50c5e035ce47eb4d5885494ccba4b83f8",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\report_assets_v1\\verification.json": "9afba4bad71e9f6c7522b38f30bfaeb64d8faab688a6b5241761c411d632eccf",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\run.log": "6caa60d32853eb38440001524827ec01f3bbfd7509167f4fbe4de2ddd1c38217",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\source_checksums.json": "944acd13766eb02ffc37beb893ded1356e423d97e2dc303a110e751ff4d519d5",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\summary.json": "96caa273317e52c6106ea2334ef81b6ce13a5bd4ba5f40e3904501faf071da49",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\test_comparison.png": "8b55247e3c247437706c106b8cf8da2fb9407d9e123254cead5c362f6edb56d9",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\verification.json": "2f73be514fc9e13b68eda86c1e4f8dc24c391fb15edbc728987bb7caf295da4b",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\common_rate_index.json": "178be4148af5aa167ac914824d50bd7cb4319b07a7505fef9d65a9975c2705b7",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S10\\metadata.json": "41070ed8909eb6e2c5b8bbfab69dc302430225d191e2a8003b7cf27f43f164b5",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S10\\windows.csv": "bd2850baf60f7346042e9d1b920a82d0df0e90575859e35944594b36ffdc6322",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S11\\metadata.json": "ef08f923ca84583571034ea43bdded7c79c59e22faeff64929219955999656b4",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S11\\windows.csv": "8068e64c533b8c90e5e6e08ca36dd110c7bacb81e271f4468e32dbe539e0bdb0",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S13\\metadata.json": "c81ebc463568137d666be8424ae5c38d01f24436fec767f288b7d426445aa757",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S13\\windows.csv": "3dc8fa1f9051b51fe759d08db0fa3195fb5568daf2444d29ae5c423a92f95aea",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S14\\metadata.json": "d5c34f077b1ae9e05d386270005b71511b6b13ab40f480fcfde7e91cb591494c",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S14\\windows.csv": "dec8d8a21b40ab6c318445836d664b3cb6bd1114694038a19f593782b8e54481",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S15\\metadata.json": "788fd94114942ff7c539080922fa28b176b6d84401e291cb00dd396598b10161",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S15\\windows.csv": "8b3c980325f94f1b9e69c41d125cc2d04e71e78ec0a4ef8bb751f25720940e75",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S16\\metadata.json": "0d3d561504240d4338c5fc9899389ad49564045bf86ddc35f375337853db05f5",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S16\\windows.csv": "a2492f023ca88fa2611c89c1f884938501a178c4b8b7f8221128079adf6a142d",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S17\\metadata.json": "9c68344e1015158e4ec60a125d0a2d56ed7855c84e252dd64978599a66455b8a",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S17\\windows.csv": "4354a2adefa20f9e2438e2669b0a93be980cae2c97964877d2b6c6eab96be7ce",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S2\\metadata.json": "8ea32a2e3b216b83d3ca50aeb08072312257d3a4e8b3047a6bfd6df6fb35759d",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S2\\windows.csv": "46fcd05d62deefa504ea94a19db424c7968142d4dbba09c71f11b3d90699ad8a",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S3\\metadata.json": "8477aef05edbef639e7535cad220c73a08739629b988d57adc35a085b412abb8",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S3\\windows.csv": "709cf810c246e606da24d46719b1b8d89e6e297ad8ba575087611a3415d3c462",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S4\\metadata.json": "8e6a7cc3cf9cf3eff545e97491157fa340eb40d478bcb21d7d91c6e1f1c348d0",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S4\\windows.csv": "f897ac4c965418f117ee38394ebddcae61a22156ca799cd83636a49b796f9c0c",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S5\\metadata.json": "31de297b6406d2fdd382fefecdecd7c7caa751bdd882d01ab3b091b341763bce",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S5\\windows.csv": "417f7e6df72fa0fb1317438bc475fe7b00206a9e9bcd1dd3eb52333b30a77ca3",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S6\\metadata.json": "37ca4c7ea526461a627c4ba27e2cc6bfc343f5f5f85c909055c2fdb16a17b2c4",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S6\\windows.csv": "ffa56284c36cacd2563da481cf1f9a123e8ecc25e0a410240fb474853fe31e58",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S7\\metadata.json": "0ce8f339859a4da6732df9d883709b590d2c7b05de61ee7a7e90567ffba0f19b",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S7\\windows.csv": "6f55dc274c84a79b3df1e55a53cfb2fd4226f6b1480bdc6e01b1a468809d91aa",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S8\\metadata.json": "e8cd5a02a39501b120af23fb5c62e63130e67be8a20a1dc12f31f0d9eee84104",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S8\\windows.csv": "8d24223747716f277ad31744ece52461a233762bcc6dfb6b2ea05d07b96eff6a",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S9\\metadata.json": "804ad16903f968723d345f527ee4e0ae1fb01247bf9f4e09fc958ab27e079ea8",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\S9\\windows.csv": "33c615ed93310559fa73934ecec4e6fdd5d9d165b2cbc975263d1caea706b691",
+    "DL13-WESAD\\results\\window_zscore_test\\20261125_cnn_gru_seed42\\window_index\\windows.csv": "8df9d2b44c0c4c03081aa6808d8ef1b522e4236e3958d19189ccffc14a8be5bb",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\config.yaml": "b15b367c7d366f958f0fbbd91cc0bcb48ed48675c62282b75da1f92126f3846f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\experiment_manifest.json": "01d8a6e284f6f1df2e5a7e486245cff498ffacebe903c0589b38c1ba5632c577",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\logs\\errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\logs\\events.jsonl": "8835161fd3ae2bcb84538c0508bb2b485609d46687ae7c626502dd5b0decc57b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\logs\\training.log": "f8da8b6edb777fc52b7614041fb2698af03c65f5d7acd22d4dcfa63f6511dea0",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\requirements-runtime.txt": "94ab0564e1bbc3e2e75ab1ab3f2edadd47781d160742b4734c2faf44d2c3b533",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\checkpoints\\best.pt": "45d6a85a8f0967ea2aa76e7b2ab002bfff9f3b435d41518c4d59a21606341150",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\checkpoints\\last.pt": "bbb2c450d37ad8aa479b04fcec616b8a73875727398d959843d587ffec00457c",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\completion.json": "de473f2f6f87ad45861bcec38cfef1b001137cf236b35b84498f6ef9131b77ba",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\config.yaml": "b15b367c7d366f958f0fbbd91cc0bcb48ed48675c62282b75da1f92126f3846f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\logs\\epochs.csv": "c6966ddf960adf4309b4a476de49bf1ee5f4c132f0c6653c5b10cc57a964f285",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\logs\\errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\logs\\events.jsonl": "b1f7e1e528dcb904b8b9b9be5f265bde46306ef6024278f04c7c3a59596cf7db",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\logs\\iterations.csv": "1c77b126b1bd29cf07f34314924de022c36c81199332d30bd61e88c7956c274a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\logs\\training.log": "ec677f135dc814ba53d69a40b90910409419fc027445810b031acdcb5ebfa0c7",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\logs\\validation.csv": "0834c31f75f0de9e40912cd4f6af48cf57c1a41bec23c7d927a9df11b606ac15",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\metadata.json": "856b1aebfed3fe4d3b01c64758621315ac04af5256050a598ee9b1ba34bf05b8",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\metrics\\best_validation.json": "7c47660c7ca54e6cec4d32a2ea8af54473ebf3708890383f13ade295336317bb",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\metrics\\classification_report.json": "d97f46855ed19ebdcbf10209748771ecca3ec519b6c4c887b5abf6cd722c5eb6",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\metrics\\confusion_matrix.csv": "2b302e680782a18701e6de7d42399148792125eed4cd3fcac2c0c1c8447b3ae7",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\metrics\\predictions.csv": "1bb32b507e48fd892a7ae2634808ca30747056f91cead03705e20cafad8b01ac",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\metrics\\subject_metrics.csv": "e2497d48b82b91a656d54f83e8ed15f56ad4770cca0de5c9c615fe61602ecb4b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\metrics\\test.json": "b0ccbd170ce53f6268633713da73a25a5781571bf283f3462ff7d42741402dfd",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\normalization.json": "c605603b9247de7b246e9aa4a6980701716628f0b53723c3987bec3efc1d9088",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\plots\\confusion_matrix.png": "1f4bf6897e66760daeb09a5a7df89c8efb0dd18b493ae848104d1554bfc098df",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\plots\\loss_curve.png": "bc2b7ec129f69c10fd8c2638b07503a3e7fbf5dc783aec68c3e207f00901f821",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\plots\\macro_f1_curve.png": "658fcd56ae2598e22ca1aa262ade97546e73e7869daa2b1b07227a627bf495a6",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\tensorboard\\batches\\events.out.tfevents.1796061170.Psdesk.23724.1.e4f5c20a640e": "e8fd30a7faa50dfd75c71496110b954bec273361d32e044b4e9910bfcee6f936",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\tensorboard\\epochs\\events.out.tfevents.1796061170.Psdesk.23724.0.0ecaf06c1739": "90042e2bb2880fb6a425f92e21cf655d5b0d69a9a318948c06dbcc732c226983",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\tensorboard\\evaluation\\events.out.tfevents.1796061170.Psdesk.23724.2.abd43c7ea860": "a48727fe722857744a80dca3fd1636453fffe1bdd5c4abf81fbcbc8aaca2862c",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_01\\tracking_identity.json": "302367fa266bdc0d928aa4be22b5a9c182daab5744f0ada50684a63898b3020d",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\checkpoints\\best.pt": "6c19472718a56f95591b94b8691c1eafd54299ae69698768ae14b7df4c63e0ca",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\checkpoints\\last.pt": "e8a50749132276d46a83744ac83b1ad777cfc4e5ef35f0804ae853396f859da7",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\completion.json": "82f226191ec4a96f894099d221fd741962fe8e8d44eb55327b9624bdec2d32c7",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\config.yaml": "b15b367c7d366f958f0fbbd91cc0bcb48ed48675c62282b75da1f92126f3846f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\logs\\epochs.csv": "36dfb3111dac2824c1dca36416b551c981c7321035be2d7a2408e19fa8c1811f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\logs\\errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\logs\\events.jsonl": "a3d9027df5db757c5b7a1af6399ba08d5fd81186cbb305750c8928a65f613e94",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\logs\\iterations.csv": "6002d5f8b50af48cca4ffc42189b38c62e4a3a2a7f573ea216be09bfd40df129",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\logs\\training.log": "990485817cf47ce3d82fe5d157130d7b137ef7f05e658b8ecca26335c4a4854e",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\logs\\validation.csv": "c3ed64f0a716bb825fbfbf9a168089fb412a8d5030202a417e7ee5c6b0b5024a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\metadata.json": "21b952528a09d52708177c1a5c237879ba7c25db02271dfbf38efed8ecfd9795",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\metrics\\best_validation.json": "05c72ebd9f10b26b5aca68193fa39742f17d76c334f890350ed6dd14c0199b80",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\metrics\\classification_report.json": "9a50da8d897a58a894a06c2b2b61cd6d2830b1c348aacd7cf131bc819174ad24",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\metrics\\confusion_matrix.csv": "e886ee8495a21d00463061db558b09a2da0b35a98f04e96665bd760e4c0247d0",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\metrics\\predictions.csv": "46e8adcc16483ee7beccfc2baba83690cd6ce08dcdb69bdee75ace894b9d2236",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\metrics\\subject_metrics.csv": "baddcfea35210765f93b0b971cf255b9805f123fa4b83ce4df52fa21f0cc37df",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\metrics\\test.json": "1c5188384940bae47212329db5cfec33bde8a470af576889338d8afcc24fd554",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\normalization.json": "596b37d2457120bcc096a399c2ec8de8ad17969883ef10c93b26fa7b69df339a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\plots\\confusion_matrix.png": "e1e8ecaf9287c90a375f84be214e42ea289141a2ca7906df5843fe62ee64938e",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\plots\\loss_curve.png": "4b5f5d124015194f073f00ebc2579055aadaecb69b748958c7a5e6342c51394a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\plots\\macro_f1_curve.png": "3d7dde8899c33cb1a32e493c07cbc36b45c486f9715f620eb954a31c915d3db0",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\tensorboard\\batches\\events.out.tfevents.1796061680.Psdesk.23724.4.3cb236ed9370": "d6011910cb0df9160ba23b0d560d8fe6b8f7e43f931e7cfef910a57f1f458f42",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\tensorboard\\epochs\\events.out.tfevents.1796061680.Psdesk.23724.3.e4efdc0e5570": "2edfbcd84d781be584d29720a410bf51df042eef58a3f569259888ec3c21e6cc",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\tensorboard\\evaluation\\events.out.tfevents.1796061680.Psdesk.23724.5.de3a1bcaa467": "3e760401337a5e1ea371c70c713c26170be8fa7c2a0f653a088f846f6e916a84",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_02\\tracking_identity.json": "c75dd4546ba70093adac0a4c42dbcd74f68b70fc8de996ac7a7990d2f02bb4fd",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\checkpoints\\best.pt": "54200bf460fb7f481cd9f7977574ea01d7bad98ec74ee341ab77c4292af4f58c",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\checkpoints\\last.pt": "79f1b239fecd796c9b069fd41c03f3becaee3cdcb458492d243c3e5bfc123784",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\completion.json": "bd632a6452605c52f73fe4e0621417bb6eb9d7b9caf2d7bae38e9bf016b77edc",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\config.yaml": "b15b367c7d366f958f0fbbd91cc0bcb48ed48675c62282b75da1f92126f3846f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\logs\\epochs.csv": "061c24a819f23078c99479a1f3783230dd9f0ed83f296ef691f2e1ba210416c4",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\logs\\errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\logs\\events.jsonl": "e1c7b3d16cfeb627d9adb0ca30f6c2d4d5596d099165ab9afddc039529804dac",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\logs\\iterations.csv": "8fb1d1a288cf1f17171326c80a198e63876fb46bfd8491f3e19875853123ff94",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\logs\\training.log": "defb0ae7725971a03658cfbd78f8e23db228a314c1dbd27349f15db28dd96c3c",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\logs\\validation.csv": "afd7aef428903c391090560008e40733e9a6876e4a3621818933d6c5e74308d6",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\metadata.json": "4e46afd3e8609ea55f1f5a9d27f5e4f00382517ecf64a69fd9c7998e2f5f49de",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\metrics\\best_validation.json": "c80b757c91e0935257d1a895134d99e7e2812a9f7a7aad9f53f9cfbec1f6265a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\metrics\\classification_report.json": "b9a671cec10dd2cb2a2b9895db762bf3a8ce225a67f6347f09c1f457c028faa5",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\metrics\\confusion_matrix.csv": "7422af2f57fab0294587b0af02f488b71fd7ab2247797a188135f967124507b7",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\metrics\\predictions.csv": "c2e8f205e19ab74629ae18424702e3ccb495acc40d25c81acba8185da10dd151",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\metrics\\subject_metrics.csv": "ac26bd0ad574ac2d0f273fe367d91e094a0112559d635f5e460b0d7ed58acc2a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\metrics\\test.json": "5e9d0b7e9a66db9abf679ae98246e8a97051ce360f50f71a5365b65fc0a17700",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\normalization.json": "94752f50e8ebfc82c04a33f5a79d5e32bf2cf0ed4567c62f520e496bcb3a92c5",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\plots\\confusion_matrix.png": "623e01903503809e49802539f62c2036df54eb3e18da47008c6783cbe5336570",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\plots\\loss_curve.png": "913d93aa357b201a19a9864fcba74220d3f0a55b33e5519fb822d485067c68ca",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\plots\\macro_f1_curve.png": "481664531d075733ed46af98a1eb2440d8b7f1185a635a0c55b118a61dbb4017",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\tensorboard\\batches\\events.out.tfevents.1796062089.Psdesk.23724.7.49f359b3b74e": "77bb8d45e8cd191fde75dff6be96524678e4c0edf79442b0d0a4966b05dc1179",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\tensorboard\\epochs\\events.out.tfevents.1796062089.Psdesk.23724.6.c61ff91c6f62": "6eb532855de993429b05bb29315c99bfb6c685ce8e4df27ad851ed0870d9d58b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\tensorboard\\evaluation\\events.out.tfevents.1796062089.Psdesk.23724.8.eaf83cf5a214": "08a00acbd1cc357ec053f8348c58473ba842cfed1678e4620d8db5c51963e612",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_03\\tracking_identity.json": "947e5091e35c23c1a8550588ef51f5d8372d9970bd2f9198ced73bf926de2828",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\checkpoints\\best.pt": "db1fe220ef71b7a2c0ea2248b5297ccffa183a0baa8dafb77eddd983e8039cd2",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\checkpoints\\last.pt": "518485959dbf9f489f375b55eed2764173135f76e198faf2a67425f5153c6f4c",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\completion.json": "2b3e8624163c266d5e45c2efb2112a7c6806649ea5e412434ec461410682b941",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\config.yaml": "b15b367c7d366f958f0fbbd91cc0bcb48ed48675c62282b75da1f92126f3846f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\logs\\epochs.csv": "782d3d4b9677bc3f2f5a7f008edc73ba09ba88d43412e695c8d99d7df0872248",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\logs\\errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\logs\\events.jsonl": "44c4051a6893cf7a2688b0729b21c8002ef131a39e6662631751df4d47134de4",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\logs\\iterations.csv": "bf59a2e9db9c45e04a3ca066b83ba5a40e1804cffb41c017513e73b87f56246b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\logs\\training.log": "2ea771e1004370c677f0acfdf5cc1af69e96e53cd77f57d2e14ecce5e54a598d",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\logs\\validation.csv": "025f41ba844394372d33cc081b525af1c0dad9a7cbd708a53aa732b7e192d683",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\metadata.json": "cd99c9dd6cfb373059b3a1d59ae1d003787862431c914acf0a25a24587b63fa4",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\metrics\\best_validation.json": "0697181c62b238c40b112bbdb63dc7eaef5e0a932316022f0ad81f4cf0f60332",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\metrics\\classification_report.json": "87405ba28115916516b7ff94fcaf1de93014b94257b4dbc8b65f10527b887426",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\metrics\\confusion_matrix.csv": "3290a260c76348eff623bddd1dad51ffc48dc62e60c8d0973e481a1c9359b2e0",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\metrics\\predictions.csv": "dea52052d33ef458608afb81941f77a0d115663d532dcab5e94d0d124f4a2d07",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\metrics\\subject_metrics.csv": "972b152ef4267bf4e511953d23bdb3ec920b44922859c76c5ea556dda92c0d1c",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\metrics\\test.json": "1f23c1674081fdba2efe052b206faf5c994b02d5602009df597db6d50648e378",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\normalization.json": "a8f593b113387ba48930e4712e2f85542fa6f0b88f24f6698a8c6d8dac46200a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\plots\\confusion_matrix.png": "8557bfeda2dd1d405ff30ba8b263e5c211c15c60677f15c8ee64050f1343bb9f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\plots\\loss_curve.png": "373df8c43fe9af361e61f31253464f789e128826ed22adfde5b91a82c7efea1e",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\plots\\macro_f1_curve.png": "e1f07223e976336dc6ea7346d325e694cdd84e1f84ff95a3b5d7974cd43b2b58",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\tensorboard\\batches\\events.out.tfevents.1796062665.Psdesk.23724.10.7d0b9ff3aff1": "6546bfa1162ff6f32d699a367c9e2599ea70e7b96c8a13a5c99130410ce3bc16",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\tensorboard\\epochs\\events.out.tfevents.1796062665.Psdesk.23724.9.92f5dc1edb6f": "3d99b24b7459afd7ec6a82b506335c43e7288b48ed087268eb36ba267ce71ac7",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\tensorboard\\evaluation\\events.out.tfevents.1796062665.Psdesk.23724.11.39238263cd5b": "de751660d9aba9b2fe960dccd416437467e6afcd0302d1521f9c9b808860398b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_04\\tracking_identity.json": "3efca84edda29c0d619c105c1c874d3cb8f5f945e4aa62514133b755549c7239",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\checkpoints\\best.pt": "25fa91d3fb04d7862aee05b39cf98cf72e7a415871c84db5a1352898c062f9c7",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\checkpoints\\last.pt": "3f3d61ab7525bce2632addffe71197b0645fc17bd5b7a103c75ef6d255b66458",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\completion.json": "8ef36f1bf56ed9b2f1bf01b4f206cad426e93181f787fc1953700ab9b448c9e2",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\config.yaml": "b15b367c7d366f958f0fbbd91cc0bcb48ed48675c62282b75da1f92126f3846f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\logs\\epochs.csv": "587891cb38610d40046604487d31eddab922b2f15b7c47c72e01cae7dc60e294",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\logs\\errors.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\logs\\events.jsonl": "d22bc6acf5739b8e6b06a0179dc4e0228501e9ca731a719936826d6ccd7dfbd0",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\logs\\iterations.csv": "b17d95d37272cd7bfb367fc30ad3b7bc4d92d7bd7287131886787d951b36350e",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\logs\\training.log": "49dc15d0f9b0a762c6c7cfde36480e01ca27d9193e353a1e6c66f13ef75878a3",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\logs\\validation.csv": "4dd1f8a142d7c2331f0c3e14205be9c122e2228f29feeac66914e3a07aee4e2f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\metadata.json": "fcc2fcb618cc6df4e2fcb576dfa8a8fbcb79d83fc956cf45d9b06cbe021dd93c",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\metrics\\best_validation.json": "50e7dfeb769787873295c88096d3f8b38abb41b75417c28f5eb6b34eb2081693",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\metrics\\classification_report.json": "09e70fcf307bd961d3605ad57ecf872a98b7f5356bfa38130044339af8f5f048",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\metrics\\confusion_matrix.csv": "9fa1faea9ec018a0ae708340790fc201bf55b8a13cc01afa83ca6955dc2f6355",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\metrics\\predictions.csv": "4870eef0c9a22c79174dbf8b08dfc5784769019a7710ea91f91e35bc86224d9a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\metrics\\subject_metrics.csv": "4e9bac7bc3a4314ddb3f09b05f6808a722aa8646262599ddb60512b31c200e50",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\metrics\\test.json": "d27ed3ac54d75cf8f0ba22fecb12f317c4a23a9183a4c7298fb99d3e7b3a8f9a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\normalization.json": "80d72000001011a7e8ab69330c46a75cd12649ae1323f620acc00567af952480",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\plots\\confusion_matrix.png": "f32e45f47669411eba98d40a390e3542b95b86e5e5cf9886c52d791f55060b1f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\plots\\loss_curve.png": "4ed7ea8be076d34fef7a10fb61d79d3133366594b63d588244bf909c4e7fcdf5",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\plots\\macro_f1_curve.png": "621d9fccfe05fb5502dbd5ba97e3f548938634347541120091fb52f3aa57a228",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\tensorboard\\batches\\events.out.tfevents.1796062938.Psdesk.23724.13.975f316ac0bc": "8e2b6c5b412833835d3a2ffae0731021eeab8cb15eac6755bdb2cb25b4b4f9c7",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\tensorboard\\epochs\\events.out.tfevents.1796062938.Psdesk.23724.12.4c14db4c02e0": "4ee2d22cacb3830b0b0855e6afb0bbada3cf6e59386279cbf052c1146d3c407e",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\tensorboard\\evaluation\\events.out.tfevents.1796062938.Psdesk.23724.14.575fb9f737f8": "72dfb04025eb6548e3808609960ebf13c534e8697c0c9a1960081fce319bda07",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\seed_42\\fold_05\\tracking_identity.json": "046509527393f590cf0f6db81d9887414bfe47be444a405dc903de3d15bc7301",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\configs\\common_rate_14ch.yaml": "ef73bec7eb8866222a5b7e318afd54bcc9171bc7d7501902a8117e9ad8124e4f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\configs\\default.yaml": "66c0580e0498f39a39824d040877e60483af3275444a402adb83a13ed5faa7ef",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\ablation\\no_acc.yaml": "b057d4316e5ab71439aa8885f01d9f88e2740d802f8bef55f5d244d0cb41c29e",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\ablation\\no_bvp.yaml": "626a74ab301c3bf5694d802a27e7831f50c1bca51246627fec875c5d731af097",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\ablation\\no_eda.yaml": "242691f3bafa4e2fbd683311a088ef7c63f4e603ef65f5cd6a466bc40aaf480a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\common_rate64_cnn1d_chest_temp_median_centering_grouped5fold_v1\\config.yaml": "20c7d6e15944b25422e1dcd4a321652043198772bdbabd37438c0f897f838866",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\common_rate64_cnn1d_grouped5fold_v1\\config.yaml": "08d70ec35cd3adde0eeff7fcee1560eb8d45204a3b5074a07141960577380775",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\common_rate64_gru_grouped5fold_v1\\config.yaml": "b42301a11a39bab237504a29acef1ed32a5e780bb0e631ebf2425bd1d27244b1",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\e1_cnn\\config.yaml": "df2f7dafd7e14717d883d609eeed6e6e1ea3ac9d46b1bbf6b08820ca45f4a24d",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\e1_cnn_wd_1e3\\config.yaml": "6a92489882528c0bc5ff0221072a53d9f0bbb09e7d8383f2cd52bf50214b8624",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\e2_gru\\config.yaml": "af3c6b7a212a3929d69ca3ed15e339fc0b4a7acfbaaa4c0325d3e6fcf8e62812",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\e3_cnn_gru\\config.yaml": "bfb8cc0adb098db59b0fbb6d7b3d897a1f0a01383ffd9534868d904b0c732c40",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\journal\\create_workbook.py": "d992b30ffbf4e23b00c89e5da8f878c1153f71e167beb822649442c2757a1c52",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\multirate_input_check\\config.yaml": "3e60ddc5e5ab126e068fc4aa6730c7c065a5370e31cc8eb17133d81fe7dee228",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\multirate_loader_check\\config.yaml": "0cdde02f2b5d4b99a0db15a69c9f882a3fe5d91fa24c5ae2ac4089b9256acbbc",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\native_rate_cnn1d_window_zscore_grouped5fold_v1\\config.yaml": "3fc144650339f0fccb8fb51fa936469762636c5f674cd2e5b21b3c37e864ef0c",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\preprocessing_window_zscore\\config.yaml": "c4cdd5f6dab56d556605b8c33e896fbd6473e4aa97a077670b71d30c1be56bc2",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\preprocessing_window_zscore_full\\config.yaml": "654cf67a311c49b7951bdc31b0481a1fb9aba27165c2b4297704d515ab1d794f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\experiments\\preprocessing_window_zscore_gru_full\\config.yaml": "437b5ee14065949c12c35df11ec55c2f062f821ba0fdb09dc40d1722a19db868",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\__init__.py": "4eb56f9ab47148bb98f1f1c9a75aacaf3af5bd273e034d90425aec2d4268e40b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\aggregate_results.py": "66a6707bda4527a92e748c9a4773b99faa56866a018a8d59b165806e868d399f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\audit_experiment.py": "119417a64469f074b7f65c0e55235f97393a83f933377c4134a97934a2fd9a91",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\audit_preprocessing.py": "e902fd0032a034120d72f9161bd7c4d6660863a3a10fa76320938d05034370e7",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\check_common_rate_config.py": "9927290a3ba1c076a70a06fa76ed543fac8bde44072359f70d8d9040081c7865",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\check_multirate_inputs.py": "8043de5b045166aacb73586fb94ece1668a4934e9eb66f9760f4591b6df100a9",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\check_multirate_loader.py": "7bdbbde851cf35659b7789caddef94ace7b9b5ae32d016d620f45d0df1be2183",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\chest_temp_centering_diagnostics.py": "7fbd3e0bc3ef447e4857be978e23ab1821dc5105a170e3c39b8f76b714a97a5e",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\evaluate_window_zscore_test.py": "c1a1a37fe9ec5c0b14a635428df329fd1b520d0b9a6ef2af3e92458997c6e3ce",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\finish_common_rate_gru.py": "72cc40f0e6a4f4f39aca1bd368b7e0b2961015950037ce34e81497f1ccb3dd59",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\generate_splits.py": "7294c4209ec99de737d1354f66e0a7b6fd31c7fb6c6823fae1a52f36fb59390a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\generate_visualizations.py": "a4598240e5c4d4196c7dbb90775b9d684dc2b611164f2f31450c0e219c11baae",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\import_history_to_wandb.py": "e9a7d86a0dcd67efcc8b79ba224a4e2ee6254854b85afaf86663f2a71637e2a3",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\inspect_dataset.py": "08b5368ea27e225081d71b6fc4bc4a833c20a392163df1851dad41ce43cee395",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\native_rate_extremes.py": "cf1764a0c9ffb69e3b94e74e9eb5c966d661be12f14a7bee604ef93d29c8e385",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\native_rate_normalization.py": "ab0e10e4e8622bc38a87302f3d90d1817d447ba2f8ef9f2569ad2f5da115ddda",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\native_rate_reference.py": "ca850ad34affc2123ee9eaea2f6a42c369ad85c1216971bdf384855069ea2489",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\plot_window_zscore_test.py": "5986adc4dee28e7e0c56b0a78e4af51110108ceef06cbd47586f6b93f286353b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\preflight_common_rate_gru.py": "151350ba9a496ae15701dbb3308a8f53ba1432db951aea0ae3c529254d82013f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\preflight_native_rate.py": "578fa394b3879d5ac65b5ea7bb340bdf99842a7e6d62afbcf437ce30e21a316f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\prepare_common_rate_windows.py": "a88a7fa77eb205f866796329934bb0ccd14b9d50083d2fa643abafc7af5947c8",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\prepare_data.py": "179930aa34f1a5b6a58bad1404823ca61532a9e3a71a90b4d0c3e6d635cdb4f3",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\probe_window_preprocessing.py": "38fdfb74366e54e3894ccf705021f22f03eb9c011b49c08d704365262fea0b36",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\report_chest_temp_centering.py": "33b428ecdfef437363b46362916a87c66551d7395eadcd3756bef5ee16c7f2d2",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\report_chest_temp_centering_training.py": "fcbf4048fc5a3ebcd5c0e2b1c24b203d2720ead048af1068098307a8a9d6cdc6",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\report_common_rate.py": "41c077fc865d7a891d5e2281d7b2c424359bdfdc35e68696ecd7c5ddcc58f2f6",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\report_native_rate.py": "3e0fcf2326d5382716432b5e077c9c49a3399a7ee2f2192f6312bbc56d730448",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\report_window_zscore_figures.py": "0056708eb63e4337e7065941dc46b4c26ca425347323c15be64addd2b77f4ea8",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\research_journal.py": "552043167e9f270bec9803d7d6233319d858423adbb72073caf4e4a956068c33",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\run_experiment.py": "e90ede6b46808c286fb64a839c3d28d483e53fe3e6b8cd1ab3fa3865fdadab75",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\run_grouped_cv.py": "6ba390d43e5fd25649d9457a2e20fc1cb29e07604350a1d41306c447e0753037",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\run_native_rate.py": "f8a5f3b3011a52373b13f5ec6548cce5b545c84e288d3723846fb88623248fd3",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\smoke_tensorboard.py": "d3f823c6753b24bfd25f20e1622ca24419a4e872b5508d37c1e9fd531097fd81",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\sync_common_rate_reference.py": "6508251cda23a02a5d89cc1d79395882ec5d770caa74365fa4c1a2a875e7d2f9",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\verify_chest_temp_centering.py": "6fc15075951b261898cb1273cccec3ab73b27bd569da5f2b70688238edaa7eaf",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\verify_common_rate.py": "3b8531b7c62f7b2972e224e761fb3c79a1549a77410629e12ca13efd92f7936b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\verify_e1_baseline.py": "585725dc089999692ef4c2a1be4053709724d8d1674d349c35618467d1028741",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\verify_history.py": "b0e43fb94bd0954e70b7ac6e87cecde84d5e7e263df812363ce7904f41f21a4f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\scripts\\verify_native_rate.py": "d5768676bfcf0bbcddd919ada9f43c0fdac3d41fe3ac45fa85e9837db813b713",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\__init__.py": "c60f391ba5fe587c9d49e7962371c07e0d0cdb940f349782ee257663fd76f0c6",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\common_rate.py": "44c4460364e2edfcf0cd5ecff3dedf76e19f34d99593f57d49776496828a1c92",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\common_rate_windowing.py": "8b170d91a9fcaa0112f82cb1f5d007d16428957fd8d869422b24950070096724",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\dataset.py": "da6a75553b82164f6c5c14bd769efe55ad956a4e71b55992e89f78cf1d5cbc47",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\inspection.py": "617327bf122d6f51f20fc222cc89e8781893fee12e2c65187546d72a06b9ee45",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\multirate.py": "e7018a35909d2a723055df362d9fb1353bfb9b06d47cd52578eb9f2a39ee83b6",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\multirate_cache.py": "4b671402f4db1d1210fd8d50f1a8404aab06cf20f7c6536dc4ce7db70b08b02b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\multirate_dataset.py": "86c7d22f497bbe45613f702e67bbc5e798689df3e43bdc53a033f08b8034fb67",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\normalization.py": "21d846219ecf24099217b5aaf9d9aa24349dd59e656a9ce57f617f0a7722a892",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\preprocessing.py": "13c6465b7400680b988853ffb8ac0b49883bb2080b2a8c3a4952b00b0df326a9",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\reference_check.py": "585679a75577b2ee44a058dea41981714b96275478ebc1dc5240dc7e9a8e2be5",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\resampling.py": "6d273978744c003feb6d3c8852175707af336a39f5dc304fb45520645cd6f673",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\splits.py": "4bb5a4650ff886fffdb73ebc57941025fe73a46074bfb6501a34f7b6ea199022",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\window_preprocessing.py": "5fd07e2f26ab4470cbb06a5c91f64ea3676fb8cd5f0ba88c18e70c5d124e3487",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\data\\windowing.py": "89e18e87990a000386eab36467983f3d85bf73aa9a3906c42865f29f6de561be",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\evaluation\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\evaluation\\aggregation.py": "f2a786228f695597f1a4755753defbcc6c3e0021cd1326a7f3d5c836164db687",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\evaluation\\enhanced_visualization.py": "e56e7853cf2cb3a449f08e34a31840c6331e598bde517c4b00fa7796198a7c16",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\evaluation\\evaluator.py": "dbc0cee5335572be85789b67fe9ad9fe4447933830976113093f5a29cb0d0396",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\evaluation\\history.py": "e52bf49a8e8cb4f9b1cbf05a094e1bb2636b4d028e43b8e08c5df0fee6267d6b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\evaluation\\metrics.py": "329c5a7828a13006fee73d5e75610da9cedafc55b51549f98f60df87924694a4",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\evaluation\\visualization.py": "fc68e9f313f3e1dc9874684ef166024c0fb01e7d321a7f1d9478e92bc1cb88f8",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\models\\__init__.py": "d3d22717f48ff46ae8e77b6f615361ed6b021de6fadf4a8fa4a3ffd6f48b687f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\models\\cnn.py": "5593fbe9f8bb546675e9284d7ca01686bf7097603a8239f05a34384c8abe1970",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\models\\cnn_gru.py": "0659290fd2a7e0851983ba90dbc824b21e3c58bb5d70e311cf538ca6ee80d9d9",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\models\\gru.py": "fe7b9e727bc02bf2c925daa1844878f576b4c283530c3af788385aa9d96e82f5",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\models\\native_cnn.py": "f21566c38d0f170a327304048a7585f080b91cb287d9df4bed959b4c7db1440f",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\training\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\training\\callbacks.py": "ec8d90710a68f49822692deb4df00b206d9d2d8e1d142c8daa4400c3e09b4764",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\training\\checkpoint.py": "195f8f009d6e200ef795ded766117b843ee61cfbd193115616dcf08401b76cf9",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\training\\optimizer.py": "69844b0bf07dc18532a6fdf4e1bbe5834f91d8713a376046a8d176c1257656d2",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\training\\trainer.py": "354b66b5dedcb3e5ec14f398329f178b20f87dcc80296db02941ff1d5354bb72",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\utils\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\utils\\config.py": "94bf45bdc58dde1e8ec62328dfcc004be5632efd72cbc512fc17d6bd9960628c",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\utils\\console.py": "8ee9db1bed843d314bf2fab6113980d212e7a452fd67ae8e607e2f19214aa954",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\utils\\experiment_tracking.py": "98c6de841f8cb0d0f92169ce2c5bbbaf34a859b1e5968451fc8cc8eaa01bf6f2",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\utils\\history_import.py": "512d7f365a99429a9037ce07b9f1a8cbbd75ec4103f72e0b558baeb7aadbf8c1",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\utils\\logging.py": "9557d703e36fe2534007fdcd2b3fa921be9b0fba29b7c350b20fac3bf757cd52",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\utils\\reproducibility.py": "9db86c642855fe6387b8e0a393ebc1ebacd3b916df0df1933b7e9516cb5cad41",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\utils\\system_info.py": "e35e19ef28b89b1b1fb825fbd9f7d85edb2aeeda4b1bcbe1d43ead58161ec737",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\utils\\tensorboard_tracker.py": "a574f0a2d57e9e17a02f14f9bd226594bfaf1ee616e5afc14e941c7f653bf78e",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\utils\\tracking.py": "6154aff80b7801f5988745fa62385e94948401336dec51b3d453e647d88d13a4",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source\\src\\utils\\wandb_tracker.py": "9bc60ed36b9ab8c1ebc04686749fad43d4684c02c2812f11ebcdbcda2bde972c",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\source_checksums.json": "3856a4926e465e6b64fb2d4f7e426a0b29304cebf15096fd71bdbd191dc1dd2b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\split_manifest.json": "6f03a3e981effd44649c59f32e9f5cf7974fc52cc48cf641d7665f9cb1125826",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\split_manifest.sha256": "72f0536367a9a288b4dedb7754fab348ab44d55db19743a8dd0d2962bbf5c4e8",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\system.json": "e8598c98451714f24fa2b6505b031d4e5e15a8f680a793c8fd9e8230067f7609",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\common_rate_index.json": "a5e15cfef3ae8cc91724e16bb8b158195de52d3f985181ace57a4d1183eb3a5b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S10\\metadata.json": "41070ed8909eb6e2c5b8bbfab69dc302430225d191e2a8003b7cf27f43f164b5",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S10\\windows.csv": "bd2850baf60f7346042e9d1b920a82d0df0e90575859e35944594b36ffdc6322",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S11\\metadata.json": "ef08f923ca84583571034ea43bdded7c79c59e22faeff64929219955999656b4",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S11\\windows.csv": "8068e64c533b8c90e5e6e08ca36dd110c7bacb81e271f4468e32dbe539e0bdb0",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S13\\metadata.json": "c81ebc463568137d666be8424ae5c38d01f24436fec767f288b7d426445aa757",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S13\\windows.csv": "3dc8fa1f9051b51fe759d08db0fa3195fb5568daf2444d29ae5c423a92f95aea",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S14\\metadata.json": "d5c34f077b1ae9e05d386270005b71511b6b13ab40f480fcfde7e91cb591494c",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S14\\windows.csv": "dec8d8a21b40ab6c318445836d664b3cb6bd1114694038a19f593782b8e54481",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S15\\metadata.json": "788fd94114942ff7c539080922fa28b176b6d84401e291cb00dd396598b10161",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S15\\windows.csv": "8b3c980325f94f1b9e69c41d125cc2d04e71e78ec0a4ef8bb751f25720940e75",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S16\\metadata.json": "0d3d561504240d4338c5fc9899389ad49564045bf86ddc35f375337853db05f5",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S16\\windows.csv": "a2492f023ca88fa2611c89c1f884938501a178c4b8b7f8221128079adf6a142d",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S17\\metadata.json": "9c68344e1015158e4ec60a125d0a2d56ed7855c84e252dd64978599a66455b8a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S17\\windows.csv": "4354a2adefa20f9e2438e2669b0a93be980cae2c97964877d2b6c6eab96be7ce",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S2\\metadata.json": "8ea32a2e3b216b83d3ca50aeb08072312257d3a4e8b3047a6bfd6df6fb35759d",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S2\\windows.csv": "46fcd05d62deefa504ea94a19db424c7968142d4dbba09c71f11b3d90699ad8a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S3\\metadata.json": "8477aef05edbef639e7535cad220c73a08739629b988d57adc35a085b412abb8",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S3\\windows.csv": "709cf810c246e606da24d46719b1b8d89e6e297ad8ba575087611a3415d3c462",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S4\\metadata.json": "8e6a7cc3cf9cf3eff545e97491157fa340eb40d478bcb21d7d91c6e1f1c348d0",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S4\\windows.csv": "f897ac4c965418f117ee38394ebddcae61a22156ca799cd83636a49b796f9c0c",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S5\\metadata.json": "31de297b6406d2fdd382fefecdecd7c7caa751bdd882d01ab3b091b341763bce",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S5\\windows.csv": "417f7e6df72fa0fb1317438bc475fe7b00206a9e9bcd1dd3eb52333b30a77ca3",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S6\\metadata.json": "37ca4c7ea526461a627c4ba27e2cc6bfc343f5f5f85c909055c2fdb16a17b2c4",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S6\\windows.csv": "ffa56284c36cacd2563da481cf1f9a123e8ecc25e0a410240fb474853fe31e58",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S7\\metadata.json": "0ce8f339859a4da6732df9d883709b590d2c7b05de61ee7a7e90567ffba0f19b",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S7\\windows.csv": "6f55dc274c84a79b3df1e55a53cfb2fd4226f6b1480bdc6e01b1a468809d91aa",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S8\\metadata.json": "e8cd5a02a39501b120af23fb5c62e63130e67be8a20a1dc12f31f0d9eee84104",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S8\\windows.csv": "8d24223747716f277ad31744ece52461a233762bcc6dfb6b2ea05d07b96eff6a",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S9\\metadata.json": "804ad16903f968723d345f527ee4e0ae1fb01247bf9f4e09fc958ab27e079ea8",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\S9\\windows.csv": "33c615ed93310559fa73934ecec4e6fdd5d9d165b2cbc975263d1caea706b691",
+    "DL13-WESAD\\runs\\common_rate64_cnn_gru_window_zscore_grouped5fold_v1\\20261130T175245Z_f7d2d48c\\window_index\\windows.csv": "8df9d2b44c0c4c03081aa6808d8ef1b522e4236e3958d19189ccffc14a8be5bb",
+    "DL13-WESAD\\splits\\grouped_5fold_seed42.json": "239949dfebabd802091d14a4494d2216aee9809b0e2993dacdbdfbcdc7133f2c",
+    "Research_journal.xlsx": "f3be6109947ee303e73ad7501c4ea42620dde6f8c40fd92062847e73825f10c0"
+  },
+  "preflight_artifacts_sha256": {
+    "ARCHITECTURE.md": "f0dc26e1a3256dfe39105ac5d87825b43d040edda57951c2684187f240fc9944",
+    "batch_verification.json": "4a8e32ca26ab687ded877a05969bba075ce67a378067ce655f3d56d5e934c1e5",
+    "cache_preparation.json": "c21ee9bf26c9b8b2852a8baeef58c92cc16ffd5799dafb5250b61a0202eba650",
+    "common_rate_reference.json": "b12be6d7641261d213105aa547c01b74a53d4d1c7b8a5a42943ce58146634763",
+    "PREFLIGHT_REPORT.md": "09e4a47affbdce8f9007d94c8b308fa86a271fa7e452b4a7d92e9f5744051673",
+    "figures/architecture.png": "7962c3834be5beddc194a15a6766dee54fcd8ea1e185f258ce7a087199a5902d",
+    "figures/architecture.svg": "26350845434760ff60d0c0fc2b70ba0f19f28141362d5cf87e82c9ac8173e6fb",
+    "normalization/audit.json": "c9228a98715ec00d502e58f45528e41352d69312c1acd92f5992e5693cd46329",
+    "normalization/extreme_windows.csv": "f0c1d5dd82a86f09f0cd6dec4d6ea1c2201dc96ef9b56d509df6f7ed40a3a95c",
+    "normalization/fold_channel_statistics.csv": "b4feef8ec60ed29629df79060337101c1234bd79b82724b827afbe3e16999620",
+    "normalization/subject_channel_statistics.csv": "bf47858c68120d576e8e1c39bde4dc615492853e9b67e19b75d58bc6eaafbe41",
+    "normalization/window_statistics.csv": "fc532894ee68879ce1047b86bcd7ebde7abb2f483e20d5abbefc0f11733aeac8",
+    "normalization/fold_01/normalization.json": "6ade5b206811507033349848a16ba57d3801dfa025e04bbc70fea0882825ce98",
+    "normalization/fold_02/normalization.json": "87831389713d8fc7e351d583921902980691c1568ab0e632a63f1b7651def286",
+    "normalization/fold_03/normalization.json": "b6ecd7123dace8c76aedf37663c7b880c76b82c7c1375e4e3c91215dc6099f05",
+    "normalization/fold_04/normalization.json": "a2942fbc7dcfcae0042d27aceb8e216bae5a29741ef8d9d362b3f182074bfbd0",
+    "normalization/fold_05/normalization.json": "c1294cb9757e13ff098249cf408f776fb44834d8783ffdcffdc6875f695fd55d"
+  },
+  "environment": {
+    "python": "3.11.16 | packaged by Anaconda, Inc. | (main, Aug 27 2026, 14:36:16) [MSC v.1942 64 bit (AMD64)]",
+    "executable": "C:\\Users\\thach\\anaconda3\\envs\\torch_env\\python.exe",
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_count": 12,
+    "ram_total": 14877257728,
+    "ram_available": 1837387776,
+    "cuda_version": "12.4",
+    "gpu": "NVIDIA GeForce GTX 1650",
+    "packages": {
+      "torch": "2.6.0+cu124",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.1",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "pytest": "9.2.0",
+      "tensorboard": "2.21.0"
+    },
+    "git_commit": "b434372064822e74249ebd4d0ec098dd06f1ec1c",
+    "git_dirty": true
+  },
+  "disk_available_bytes": 84849451008,
+  "normalization": {
+    "local": {
+      "channel_windows": 29876,
+      "zero_variance": 27,
+      "near_zero_variance": 0,
+      "nan": 0,
+      "inf": 0,
+      "windows": 2134
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "fit_subjects": [
+          "S7",
+          "S4",
+          "S11",
+          "S5",
+          "S6",
+          "S14",
+          "S2",
+          "S3",
+          "S13"
+        ],
+        "coverage": {
+          "train": {
+            "subjects": [
+              "S7",
+              "S4",
+              "S11",
+              "S5",
+              "S6",
+              "S14",
+              "S2",
+              "S3",
+              "S13"
+            ],
+            "windows": 1270,
+            "class_counts": [
+              689,
+              373,
+              208
+            ]
+          },
+          "validation": {
+            "subjects": [
+              "S8",
+              "S17",
+              "S15"
+            ],
+            "windows": 433,
+            "class_counts": [
+              230,
+              134,
+              69
+            ]
+          },
+          "test": {
+            "subjects": [
+              "S10",
+              "S16",
+              "S9"
+            ],
+            "windows": 431,
+            "class_counts": [
+              231,
+              131,
+              69
+            ]
+          }
+        },
+        "scaler_sha256": "6ade5b206811507033349848a16ba57d3801dfa025e04bbc70fea0882825ce98",
+        "independent_train_moments_agree": true
+      },
+      {
+        "fold": 2,
+        "fit_subjects": [
+          "S10",
+          "S16",
+          "S9",
+          "S5",
+          "S6",
+          "S14",
+          "S2",
+          "S3",
+          "S13"
+        ],
+        "coverage": {
+          "train": {
+            "subjects": [
+              "S10",
+              "S16",
+              "S9",
+              "S5",
+              "S6",
+              "S14",
+              "S2",
+              "S3",
+              "S13"
+            ],
+            "windows": 1275,
+            "class_counts": [
+              689,
+              378,
+              208
+            ]
+          },
+          "validation": {
+            "subjects": [
+              "S7",
+              "S4",
+              "S11"
+            ],
+            "windows": 426,
+            "class_counts": [
+              231,
+              126,
+              69
+            ]
+          },
+          "test": {
+            "subjects": [
+              "S8",
+              "S17",
+              "S15"
+            ],
+            "windows": 433,
+            "class_counts": [
+              230,
+              134,
+              69
+            ]
+          }
+        },
+        "scaler_sha256": "87831389713d8fc7e351d583921902980691c1568ab0e632a63f1b7651def286",
+        "independent_train_moments_agree": true
+      },
+      {
+        "fold": 3,
+        "fit_subjects": [
+          "S10",
+          "S16",
+          "S9",
+          "S8",
+          "S17",
+          "S15",
+          "S2",
+          "S3",
+          "S13"
+        ],
+        "coverage": {
+          "train": {
+            "subjects": [
+              "S10",
+              "S16",
+              "S9",
+              "S8",
+              "S17",
+              "S15",
+              "S2",
+              "S3",
+              "S13"
+            ],
+            "windows": 1281,
+            "class_counts": [
+              687,
+              386,
+              208
+            ]
+          },
+          "validation": {
+            "subjects": [
+              "S5",
+              "S6",
+              "S14"
+            ],
+            "windows": 427,
+            "class_counts": [
+              232,
+              126,
+              69
+            ]
+          },
+          "test": {
+            "subjects": [
+              "S7",
+              "S4",
+              "S11"
+            ],
+            "windows": 426,
+            "class_counts": [
+              231,
+              126,
+              69
+            ]
+          }
+        },
+        "scaler_sha256": "b6ecd7123dace8c76aedf37663c7b880c76b82c7c1375e4e3c91215dc6099f05",
+        "independent_train_moments_agree": true
+      },
+      {
+        "fold": 4,
+        "fit_subjects": [
+          "S10",
+          "S16",
+          "S9",
+          "S8",
+          "S17",
+          "S15",
+          "S7",
+          "S4",
+          "S11"
+        ],
+        "coverage": {
+          "train": {
+            "subjects": [
+              "S10",
+              "S16",
+              "S9",
+              "S8",
+              "S17",
+              "S15",
+              "S7",
+              "S4",
+              "S11"
+            ],
+            "windows": 1290,
+            "class_counts": [
+              692,
+              391,
+              207
+            ]
+          },
+          "validation": {
+            "subjects": [
+              "S2",
+              "S3",
+              "S13"
+            ],
+            "windows": 417,
+            "class_counts": [
+              226,
+              121,
+              70
+            ]
+          },
+          "test": {
+            "subjects": [
+              "S5",
+              "S6",
+              "S14"
+            ],
+            "windows": 427,
+            "class_counts": [
+              232,
+              126,
+              69
+            ]
+          }
+        },
+        "scaler_sha256": "a2942fbc7dcfcae0042d27aceb8e216bae5a29741ef8d9d362b3f182074bfbd0",
+        "independent_train_moments_agree": true
+      },
+      {
+        "fold": 5,
+        "fit_subjects": [
+          "S8",
+          "S17",
+          "S15",
+          "S7",
+          "S4",
+          "S11",
+          "S5",
+          "S6",
+          "S14"
+        ],
+        "coverage": {
+          "train": {
+            "subjects": [
+              "S8",
+              "S17",
+              "S15",
+              "S7",
+              "S4",
+              "S11",
+              "S5",
+              "S6",
+              "S14"
+            ],
+            "windows": 1286,
+            "class_counts": [
+              693,
+              386,
+              207
+            ]
+          },
+          "validation": {
+            "subjects": [
+              "S10",
+              "S16",
+              "S9"
+            ],
+            "windows": 431,
+            "class_counts": [
+              231,
+              131,
+              69
+            ]
+          },
+          "test": {
+            "subjects": [
+              "S2",
+              "S3",
+              "S13"
+            ],
+            "windows": 417,
+            "class_counts": [
+              226,
+              121,
+              70
+            ]
+          }
+        },
+        "scaler_sha256": "c1294cb9757e13ff098249cf408f776fb44834d8783ffdcffdc6875f695fd55d",
+        "independent_train_moments_agree": true
+      }
+    ],
+    "abs_z_gt_10_window_channel_records": 5383,
+    "largest_abs_z": {
+      "fold": 1,
+      "role": "validation",
+      "subject_id": "S17",
+      "window_id": "S17_251663_253583",
+      "label": 1,
+      "channel": "chest_EMG",
+      "max_abs_z": 39.65325927734375
+    },
+    "fold_channel_records": 210,
+    "subject_channel_records": 1050
+  },
+  "smoke": {
+    "layers": {
+      "chest": [
+        {
+          "layer": "Conv1d(8, 28, kernel_size=(35,), stride=(25,), padding=(17,))",
+          "input_shape": [
+            8,
+            21000
+          ],
+          "output_shape": [
+            28,
+            840
+          ],
+          "parameters": 7868,
+          "receptive_field_samples": 35,
+          "receptive_field_seconds": 0.05
+        },
+        {
+          "layer": "BatchNorm1d(28, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "input_shape": [
+            28,
+            840
+          ],
+          "output_shape": [
+            28,
+            840
+          ],
+          "parameters": 56,
+          "receptive_field_samples": 35,
+          "receptive_field_seconds": 0.05
+        },
+        {
+          "layer": "ReLU()",
+          "input_shape": [
+            28,
+            840
+          ],
+          "output_shape": [
+            28,
+            840
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 35,
+          "receptive_field_seconds": 0.05
+        },
+        {
+          "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+          "input_shape": [
+            28,
+            840
+          ],
+          "output_shape": [
+            28,
+            420
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 60,
+          "receptive_field_seconds": 0.08571428571428572
+        },
+        {
+          "layer": "Conv1d(28, 56, kernel_size=(5,), stride=(1,), padding=(2,))",
+          "input_shape": [
+            28,
+            420
+          ],
+          "output_shape": [
+            56,
+            420
+          ],
+          "parameters": 7896,
+          "receptive_field_samples": 260,
+          "receptive_field_seconds": 0.37142857142857144
+        },
+        {
+          "layer": "BatchNorm1d(56, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "input_shape": [
+            56,
+            420
+          ],
+          "output_shape": [
+            56,
+            420
+          ],
+          "parameters": 112,
+          "receptive_field_samples": 260,
+          "receptive_field_seconds": 0.37142857142857144
+        },
+        {
+          "layer": "ReLU()",
+          "input_shape": [
+            56,
+            420
+          ],
+          "output_shape": [
+            56,
+            420
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 260,
+          "receptive_field_seconds": 0.37142857142857144
+        },
+        {
+          "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+          "input_shape": [
+            56,
+            420
+          ],
+          "output_shape": [
+            56,
+            210
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 310,
+          "receptive_field_seconds": 0.44285714285714284
+        },
+        {
+          "layer": "Conv1d(56, 80, kernel_size=(3,), stride=(1,), padding=(1,))",
+          "input_shape": [
+            56,
+            210
+          ],
+          "output_shape": [
+            80,
+            210
+          ],
+          "parameters": 13520,
+          "receptive_field_samples": 510,
+          "receptive_field_seconds": 0.7285714285714285
+        },
+        {
+          "layer": "BatchNorm1d(80, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "input_shape": [
+            80,
+            210
+          ],
+          "output_shape": [
+            80,
+            210
+          ],
+          "parameters": 160,
+          "receptive_field_samples": 510,
+          "receptive_field_seconds": 0.7285714285714285
+        },
+        {
+          "layer": "ReLU()",
+          "input_shape": [
+            80,
+            210
+          ],
+          "output_shape": [
+            80,
+            210
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 510,
+          "receptive_field_seconds": 0.7285714285714285
+        },
+        {
+          "layer": "AvgPool1d(kernel_size=(7,), stride=(7,), padding=(0,))",
+          "input_shape": [
+            80,
+            210
+          ],
+          "output_shape": [
+            80,
+            30
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 1110,
+          "receptive_field_seconds": 1.5857142857142856
+        }
+      ],
+      "wrist_acc": [
+        {
+          "layer": "Conv1d(3, 16, kernel_size=(3,), stride=(1,), padding=(1,))",
+          "input_shape": [
+            3,
+            960
+          ],
+          "output_shape": [
+            16,
+            960
+          ],
+          "parameters": 160,
+          "receptive_field_samples": 3,
+          "receptive_field_seconds": 0.09375
+        },
+        {
+          "layer": "BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "input_shape": [
+            16,
+            960
+          ],
+          "output_shape": [
+            16,
+            960
+          ],
+          "parameters": 32,
+          "receptive_field_samples": 3,
+          "receptive_field_seconds": 0.09375
+        },
+        {
+          "layer": "ReLU()",
+          "input_shape": [
+            16,
+            960
+          ],
+          "output_shape": [
+            16,
+            960
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 3,
+          "receptive_field_seconds": 0.09375
+        },
+        {
+          "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+          "input_shape": [
+            16,
+            960
+          ],
+          "output_shape": [
+            16,
+            480
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 4,
+          "receptive_field_seconds": 0.125
+        },
+        {
+          "layer": "Conv1d(16, 24, kernel_size=(3,), stride=(1,), padding=(1,))",
+          "input_shape": [
+            16,
+            480
+          ],
+          "output_shape": [
+            24,
+            480
+          ],
+          "parameters": 1176,
+          "receptive_field_samples": 8,
+          "receptive_field_seconds": 0.25
+        },
+        {
+          "layer": "BatchNorm1d(24, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "input_shape": [
+            24,
+            480
+          ],
+          "output_shape": [
+            24,
+            480
+          ],
+          "parameters": 48,
+          "receptive_field_samples": 8,
+          "receptive_field_seconds": 0.25
+        },
+        {
+          "layer": "ReLU()",
+          "input_shape": [
+            24,
+            480
+          ],
+          "output_shape": [
+            24,
+            480
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 8,
+          "receptive_field_seconds": 0.25
+        },
+        {
+          "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+          "input_shape": [
+            24,
+            480
+          ],
+          "output_shape": [
+            24,
+            240
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 10,
+          "receptive_field_seconds": 0.3125
+        },
+        {
+          "layer": "Conv1d(24, 16, kernel_size=(3,), stride=(1,), padding=(1,))",
+          "input_shape": [
+            24,
+            240
+          ],
+          "output_shape": [
+            16,
+            240
+          ],
+          "parameters": 1168,
+          "receptive_field_samples": 18,
+          "receptive_field_seconds": 0.5625
+        },
+        {
+          "layer": "BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "input_shape": [
+            16,
+            240
+          ],
+          "output_shape": [
+            16,
+            240
+          ],
+          "parameters": 32,
+          "receptive_field_samples": 18,
+          "receptive_field_seconds": 0.5625
+        },
+        {
+          "layer": "ReLU()",
+          "input_shape": [
+            16,
+            240
+          ],
+          "output_shape": [
+            16,
+            240
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 18,
+          "receptive_field_seconds": 0.5625
+        },
+        {
+          "layer": "AvgPool1d(kernel_size=(8,), stride=(8,), padding=(0,))",
+          "input_shape": [
+            16,
+            240
+          ],
+          "output_shape": [
+            16,
+            30
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 46,
+          "receptive_field_seconds": 1.4375
+        }
+      ],
+      "wrist_bvp": [
+        {
+          "layer": "Conv1d(1, 16, kernel_size=(7,), stride=(1,), padding=(3,))",
+          "input_shape": [
+            1,
+            1920
+          ],
+          "output_shape": [
+            16,
+            1920
+          ],
+          "parameters": 128,
+          "receptive_field_samples": 7,
+          "receptive_field_seconds": 0.109375
+        },
+        {
+          "layer": "BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "input_shape": [
+            16,
+            1920
+          ],
+          "output_shape": [
+            16,
+            1920
+          ],
+          "parameters": 32,
+          "receptive_field_samples": 7,
+          "receptive_field_seconds": 0.109375
+        },
+        {
+          "layer": "ReLU()",
+          "input_shape": [
+            16,
+            1920
+          ],
+          "output_shape": [
+            16,
+            1920
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 7,
+          "receptive_field_seconds": 0.109375
+        },
+        {
+          "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+          "input_shape": [
+            16,
+            1920
+          ],
+          "output_shape": [
+            16,
+            960
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 8,
+          "receptive_field_seconds": 0.125
+        },
+        {
+          "layer": "Conv1d(16, 24, kernel_size=(5,), stride=(1,), padding=(2,))",
+          "input_shape": [
+            16,
+            960
+          ],
+          "output_shape": [
+            24,
+            960
+          ],
+          "parameters": 1944,
+          "receptive_field_samples": 16,
+          "receptive_field_seconds": 0.25
+        },
+        {
+          "layer": "BatchNorm1d(24, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "input_shape": [
+            24,
+            960
+          ],
+          "output_shape": [
+            24,
+            960
+          ],
+          "parameters": 48,
+          "receptive_field_samples": 16,
+          "receptive_field_seconds": 0.25
+        },
+        {
+          "layer": "ReLU()",
+          "input_shape": [
+            24,
+            960
+          ],
+          "output_shape": [
+            24,
+            960
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 16,
+          "receptive_field_seconds": 0.25
+        },
+        {
+          "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+          "input_shape": [
+            24,
+            960
+          ],
+          "output_shape": [
+            24,
+            480
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 18,
+          "receptive_field_seconds": 0.28125
+        },
+        {
+          "layer": "Conv1d(24, 24, kernel_size=(3,), stride=(1,), padding=(1,))",
+          "input_shape": [
+            24,
+            480
+          ],
+          "output_shape": [
+            24,
+            480
+          ],
+          "parameters": 1752,
+          "receptive_field_samples": 26,
+          "receptive_field_seconds": 0.40625
+        },
+        {
+          "layer": "BatchNorm1d(24, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "input_shape": [
+            24,
+            480
+          ],
+          "output_shape": [
+            24,
+            480
+          ],
+          "parameters": 48,
+          "receptive_field_samples": 26,
+          "receptive_field_seconds": 0.40625
+        },
+        {
+          "layer": "ReLU()",
+          "input_shape": [
+            24,
+            480
+          ],
+          "output_shape": [
+            24,
+            480
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 26,
+          "receptive_field_seconds": 0.40625
+        },
+        {
+          "layer": "AvgPool1d(kernel_size=(16,), stride=(16,), padding=(0,))",
+          "input_shape": [
+            24,
+            480
+          ],
+          "output_shape": [
+            24,
+            30
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 86,
+          "receptive_field_seconds": 1.34375
+        }
+      ],
+      "wrist_slow": [
+        {
+          "layer": "Conv1d(2, 8, kernel_size=(3,), stride=(1,), padding=(1,))",
+          "input_shape": [
+            2,
+            120
+          ],
+          "output_shape": [
+            8,
+            120
+          ],
+          "parameters": 56,
+          "receptive_field_samples": 3,
+          "receptive_field_seconds": 0.75
+        },
+        {
+          "layer": "BatchNorm1d(8, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "input_shape": [
+            8,
+            120
+          ],
+          "output_shape": [
+            8,
+            120
+          ],
+          "parameters": 16,
+          "receptive_field_samples": 3,
+          "receptive_field_seconds": 0.75
+        },
+        {
+          "layer": "ReLU()",
+          "input_shape": [
+            8,
+            120
+          ],
+          "output_shape": [
+            8,
+            120
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 3,
+          "receptive_field_seconds": 0.75
+        },
+        {
+          "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+          "input_shape": [
+            8,
+            120
+          ],
+          "output_shape": [
+            8,
+            60
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 4,
+          "receptive_field_seconds": 1.0
+        },
+        {
+          "layer": "Conv1d(8, 12, kernel_size=(3,), stride=(1,), padding=(1,))",
+          "input_shape": [
+            8,
+            60
+          ],
+          "output_shape": [
+            12,
+            60
+          ],
+          "parameters": 300,
+          "receptive_field_samples": 8,
+          "receptive_field_seconds": 2.0
+        },
+        {
+          "layer": "BatchNorm1d(12, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "input_shape": [
+            12,
+            60
+          ],
+          "output_shape": [
+            12,
+            60
+          ],
+          "parameters": 24,
+          "receptive_field_samples": 8,
+          "receptive_field_seconds": 2.0
+        },
+        {
+          "layer": "ReLU()",
+          "input_shape": [
+            12,
+            60
+          ],
+          "output_shape": [
+            12,
+            60
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 8,
+          "receptive_field_seconds": 2.0
+        },
+        {
+          "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+          "input_shape": [
+            12,
+            60
+          ],
+          "output_shape": [
+            12,
+            30
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 10,
+          "receptive_field_seconds": 2.5
+        },
+        {
+          "layer": "Conv1d(12, 8, kernel_size=(3,), stride=(1,), padding=(1,))",
+          "input_shape": [
+            12,
+            30
+          ],
+          "output_shape": [
+            8,
+            30
+          ],
+          "parameters": 296,
+          "receptive_field_samples": 18,
+          "receptive_field_seconds": 4.5
+        },
+        {
+          "layer": "BatchNorm1d(8, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)",
+          "input_shape": [
+            8,
+            30
+          ],
+          "output_shape": [
+            8,
+            30
+          ],
+          "parameters": 16,
+          "receptive_field_samples": 18,
+          "receptive_field_seconds": 4.5
+        },
+        {
+          "layer": "ReLU()",
+          "input_shape": [
+            8,
+            30
+          ],
+          "output_shape": [
+            8,
+            30
+          ],
+          "parameters": 0,
+          "receptive_field_samples": 18,
+          "receptive_field_seconds": 4.5
+        }
+      ]
+    },
+    "trainable_parameters": 78491,
+    "input_shapes": {
+      "chest": [
+        8,
+        21000
+      ],
+      "wrist_acc": [
+        3,
+        960
+      ],
+      "wrist_bvp": [
+        1,
+        1920
+      ],
+      "wrist_slow": [
+        2,
+        120
+      ]
+    },
+    "device": "cuda",
+    "batch_size": 32,
+    "input_batch_bytes": 22149120,
+    "loader_seconds": 0.09180530000230647,
+    "forward_and_loss_seconds": 0.0711721999978181,
+    "backward_seconds": 0.16901409999991301,
+    "windows_per_second_forward_backward": 133.22991361414986,
+    "process_rss_bytes": 1484906496,
+    "process_peak_working_set_bytes": 2052874240,
+    "model_type": "cnn_gru",
+    "gradients_before_clip_by_branch": {
+      "chest": 0.31692829728126526,
+      "wrist_acc": 0.113804891705513,
+      "wrist_bvp": 0.11317238956689835,
+      "wrist_slow": 0.3140629231929779
+    },
+    "global_gradient_norm_before_clip": 1.539336919784546,
+    "class_weights_fold_1": [
+      0.6144170165061951,
+      1.1349419355392456,
+      2.0352563858032227
+    ],
+    "scheduler": null,
+    "validation_mode_state_unchanged": true,
+    "validation_batch_loss": 1.0593356342184437,
+    "test_model_calls": 0,
+    "checkpoint_reload": true,
+    "tensorboard_readback": true,
+    "seeded_initial_state_equal": true
+  }
+}

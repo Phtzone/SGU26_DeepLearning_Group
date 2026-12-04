@@ -1,4 +1,5 @@
 """Deterministic initialization and complete epoch-boundary RNG recovery."""
+import os
 import random
 import numpy as np
 import torch
@@ -9,6 +10,8 @@ def seed_everything(seed, deterministic=True, threads=2):
     np.random.seed(seed)
     torch.manual_seed(seed)
     if torch.cuda.is_available():
+        if deterministic:
+            os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
         torch.cuda.manual_seed_all(seed)
     torch.set_num_threads(threads)
     torch.use_deterministic_algorithms(deterministic)

@@ -1,0 +1,108 @@
+{
+  "status": "completed",
+  "completed_folds": 5,
+  "expected_folds": 5,
+  "missing_folds": [],
+  "group_id": "20261204T133859Z_e3d3da98",
+  "manifest_checksum": "239949dfebabd802091d14a4494d2216aee9809b0e2993dacdbdfbcdc7133f2c",
+  "per_seed": {
+    "42": {
+      "fold_level": {
+        "macro_f1": {
+          "mean": 0.5714425495793798,
+          "std": 0.11412274875176566,
+          "n": 5
+        },
+        "balanced_accuracy": {
+          "mean": 0.5922442813124029,
+          "std": 0.10078941468698359,
+          "n": 5
+        },
+        "accuracy": {
+          "mean": 0.6306843259412525,
+          "std": 0.11311914525531223,
+          "n": 5
+        },
+        "stress_recall": {
+          "mean": 0.6527663959464016,
+          "std": 0.24852018615371343,
+          "n": 5
+        }
+      },
+      "subject_level": {
+        "macro_f1": {
+          "mean": 0.5351499759933211,
+          "std": 0.19803876903883755,
+          "n": 15
+        },
+        "balanced_accuracy": {
+          "mean": 0.5923706260995211,
+          "std": 0.16558598516327633,
+          "n": 15
+        },
+        "accuracy": {
+          "mean": 0.6308546732132683,
+          "std": 0.1970095006712506,
+          "n": 15
+        },
+        "stress_recall": {
+          "mean": 0.6521905482284912,
+          "std": 0.31438722236033984,
+          "n": 15
+        }
+      },
+      "pooled_oof": {
+        "macro_f1": 0.5800667482414376,
+        "balanced_accuracy": 0.5903214919077507,
+        "accuracy": 0.6302717900656045,
+        "precision_per_class": [
+          0.8319057815845824,
+          0.686046511627907,
+          0.2591973244147157
+        ],
+        "recall_per_class": [
+          0.6756521739130434,
+          0.6473354231974922,
+          0.4479768786127168
+        ],
+        "f1_per_class": [
+          0.7456813819577736,
+          0.6661290322580645,
+          0.3283898305084746
+        ],
+        "support": [
+          1150,
+          638,
+          346
+        ],
+        "confusion_matrix": [
+          [
+            777,
+            112,
+            261
+          ],
+          [
+            43,
+            413,
+            182
+          ],
+          [
+            114,
+            77,
+            155
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "stress_recall": 0.6473354231974922
+      },
+      "oof_windows": 2134,
+      "training_duration_seconds": 967.1051840999971
+    }
+  },
+  "primary_metric": "per_seed[seed].subject_level.macro_f1.mean"
+}

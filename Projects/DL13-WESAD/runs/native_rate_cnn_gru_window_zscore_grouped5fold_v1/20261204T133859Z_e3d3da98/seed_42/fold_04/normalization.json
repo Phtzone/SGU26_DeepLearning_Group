@@ -1,0 +1,99 @@
+{
+  "version": "native-branch-scaler-v1",
+  "mode": "window_zscore",
+  "fold_digest": "026aaa7282c749c6348f0de2a1fb8c084298c728c65bb515cf585c03dad8c8df",
+  "cache_fingerprint": "f30e5d5b0f2fc7e84a8bce43356dd884e25ccc0a5767eefea75c0b93993dbc13",
+  "train_subjects": [
+    "S10",
+    "S16",
+    "S9",
+    "S8",
+    "S17",
+    "S15",
+    "S7",
+    "S4",
+    "S11"
+  ],
+  "weighting": "all native timesteps in Train windows, including overlap; each channel scaled separately",
+  "ddof": 0,
+  "branches": {
+    "chest": {
+      "mean": [
+        5.136641112457596e-11,
+        3.7946379437096833e-13,
+        8.613869166562704e-13,
+        2.9979588256345835e-11,
+        -1.9735298464884643e-11,
+        4.431033611297607,
+        34.20573043823242,
+        3.8322443092139724e-13
+      ],
+      "std": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        3.83616304397583,
+        0.651887834072113,
+        1.0
+      ],
+      "count": 27090000,
+      "std_floor_applied": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "wrist_acc": {
+      "mean": [
+        1.1528644705549596e-10,
+        4.2988407972233134e-11,
+        -2.3741548657585376e-11
+      ],
+      "std": [
+        0.9988365173339844,
+        0.9937791228294373,
+        1.0
+      ],
+      "count": 1238400,
+      "std_floor_applied": [
+        false,
+        false,
+        false
+      ]
+    },
+    "wrist_bvp": {
+      "mean": [
+        -2.250583400198458e-11
+      ],
+      "std": [
+        1.0
+      ],
+      "count": 2476800,
+      "std_floor_applied": [
+        false
+      ]
+    },
+    "wrist_slow": {
+      "mean": [
+        1.5491963624954224,
+        32.610923767089844
+      ],
+      "std": [
+        1.6786842346191406,
+        1.442834496498108
+      ],
+      "count": 154800,
+      "std_floor_applied": [
+        false,
+        false
+      ]
+    }
+  }
+}

@@ -33,7 +33,10 @@ def main():
     print('NATIVE_PREFLIGHT=passed', flush=True)
     run(config, group_id=group, resume=args.resume, experiment_path=args.experiment)
 
-    from scripts.report_native_rate import finalize
+    if config['experiment']['model'] == 'cnn_gru':
+        from scripts.report_native_cnn_gru import finalize
+    else:
+        from scripts.report_native_rate import finalize
     finalize(group)
 
 

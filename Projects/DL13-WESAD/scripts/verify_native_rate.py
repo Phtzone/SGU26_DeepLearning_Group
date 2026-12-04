@@ -109,6 +109,9 @@ def verify(group_id):
         assert file_hash(group / 'source' / name) == expected
     for name, expected in preflight['runtime_source_sha256'].items():
         assert source[name] == expected
+    import os
+    if config['runtime']['deterministic'] and torch.cuda.is_available():
+        os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
     torch.set_num_threads(config['runtime']['torch_threads'])
     torch.use_deterministic_algorithms(config['runtime']['deterministic'])
     seed, = config['training']['seeds']

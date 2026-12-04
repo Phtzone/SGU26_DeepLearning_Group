@@ -91,10 +91,10 @@ def load_config(path=None):
         from src.data.window_preprocessing import OSCILLATORY_CHANNELS
 
         experiment_folder(config)
-        if (config['experiment']['model'] != 'cnn1d' or selection['metric'] != 'val_subject_macro_f1'
+        if (config['experiment']['model'] not in ('cnn1d', 'cnn_gru') or selection['metric'] != 'val_subject_macro_f1'
                 or tc['seeds'] != [42] or config['runtime']['num_workers'] != 0
                 or 'preprocessing' in config):
-            raise ValueError('Native-rate requires CNN-1D, subject-mean selection, seed 42, and the frozen window policy.')
+            raise ValueError('Native-rate requires CNN-1D or CNN-GRU, subject-mean selection, seed 42, and the frozen window policy.')
         if (data['sampling_rate'], data['window_seconds'], data['stride_seconds'],
                 data.get('quality_policy')) != (None, 30, 15, 'reuse_frozen_common_rate_all_samples_valid'):
             raise ValueError('Native-rate requires the original sample clocks and frozen 30/15 s valid windows.')
@@ -134,7 +134,7 @@ def load_config(path=None):
 
             if source != 'common_rate' or not set(OSCILLATORY_CHANNELS) <= set(data.get('channels', ())):
                 raise ValueError('Window z-score requires all ten audited oscillatory channels in Common-rate data.')
-    if model_name == 'cnn_gru':
+    if model_name == 'cnn_gru' and source != 'native_rate':
         preprocessing = config.get('preprocessing', {})
         if source != 'common_rate' or not (preprocessing.get('window_zscore', False)
                                            or preprocessing.get('mode') == 'window_zscore'):

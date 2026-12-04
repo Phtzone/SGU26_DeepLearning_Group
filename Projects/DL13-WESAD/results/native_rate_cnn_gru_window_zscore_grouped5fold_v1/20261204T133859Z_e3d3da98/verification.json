@@ -1,0 +1,1260 @@
+{
+  "status": "passed",
+  "group_id": "20261204T133859Z_e3d3da98",
+  "verified_at": "2026-12-04T13:59:02.165543+00:00",
+  "verified_folds": 5,
+  "windows": 2134,
+  "test_subjects": 15,
+  "folds": [
+    {
+      "fold_id": 1,
+      "run_id": "20261204T134033Z_f26afd42",
+      "started_at": "2026-12-04T13:40:33.802113+00:00",
+      "ended_at": "2026-12-04T13:42:42.348918+00:00",
+      "window_counts": {
+        "train": 1270,
+        "validation": 433,
+        "test": 431
+      },
+      "best_epoch": 2,
+      "epochs": 17,
+      "trainable_parameters": 78491,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_01/checkpoints/best.pt",
+          "sha256": "bb537aa8198e217248221b1ecebf00a2a1cc732548481d8aba6af264d40998bb",
+          "epoch": 2,
+          "size_bytes": 1036390
+        },
+        "last": {
+          "path": "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_01/checkpoints/last.pt",
+          "sha256": "37afde24c8163b4d7817cb8248c54dfc8ab5bde5bf766a01e8ea3027c6a88fb0",
+          "epoch": 17,
+          "size_bytes": 1395060
+        }
+      },
+      "iterations": {
+        "logged_iterations": 680,
+        "committed_iterations": 680,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 17
+      },
+      "tensorboard_files": [
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_01/tensorboard/batches/events.out.tfevents.1796391639.thao.9512.4.e8470cd8285a",
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_01/tensorboard/epochs/events.out.tfevents.1796391639.thao.9512.3.6ce0f205599d",
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_01/tensorboard/evaluation/events.out.tfevents.1796391639.thao.9512.5.2e2eee2612f3"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.48760326742782883,
+        "balanced_accuracy": 0.5298928309217058,
+        "accuracy": 0.5034802784222738,
+        "precision_per_class": [
+          0.8435374149659864,
+          0.8775510204081632,
+          0.2127659574468085
+        ],
+        "recall_per_class": [
+          0.5367965367965368,
+          0.3282442748091603,
+          0.7246376811594203
+        ],
+        "f1_per_class": [
+          0.656084656084656,
+          0.4777777777777778,
+          0.32894736842105265
+        ],
+        "support": [
+          231,
+          131,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            124,
+            6,
+            101
+          ],
+          [
+            4,
+            43,
+            84
+          ],
+          [
+            19,
+            0,
+            50
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 0.8589518695978393,
+        "stress_recall": 0.3282442748091603
+      },
+      "metrics_at_best_replayed": {
+        "train": {
+          "macro_f1": 0.8594056431972934,
+          "balanced_accuracy": 0.8463756386261317,
+          "accuracy": 0.8976377952755905,
+          "precision_per_class": [
+            0.9055007052186178,
+            0.8980582524271845,
+            0.8590604026845637
+          ],
+          "recall_per_class": [
+            0.9317851959361393,
+            0.9919571045576407,
+            0.6153846153846154
+          ],
+          "f1_per_class": [
+            0.9184549356223176,
+            0.9426751592356688,
+            0.7170868347338936
+          ],
+          "support": [
+            689,
+            373,
+            208
+          ],
+          "confusion_matrix": [
+            [
+              642,
+              28,
+              19
+            ],
+            [
+              1,
+              370,
+              2
+            ],
+            [
+              66,
+              14,
+              128
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 0.38821798637017696,
+          "stress_recall": 0.9919571045576407
+        },
+        "validation": {
+          "macro_f1": 0.4781369559601574,
+          "balanced_accuracy": 0.4884851106784916,
+          "accuracy": 0.5103926096997691,
+          "precision_per_class": [
+            0.9261744966442953,
+            0.6075949367088608,
+            0.17073170731707318
+          ],
+          "recall_per_class": [
+            0.6,
+            0.3582089552238806,
+            0.5072463768115942
+          ],
+          "f1_per_class": [
+            0.7282321899736148,
+            0.4507042253521127,
+            0.25547445255474455
+          ],
+          "support": [
+            230,
+            134,
+            69
+          ],
+          "confusion_matrix": [
+            [
+              138,
+              8,
+              84
+            ],
+            [
+              0,
+              48,
+              86
+            ],
+            [
+              11,
+              23,
+              35
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 1.33683038377717,
+          "stress_recall": 0.3582089552238806,
+          "subject_macro_f1": 0.37586846768483495
+        },
+        "test": {
+          "macro_f1": 0.48760326742782883,
+          "balanced_accuracy": 0.5298928309217058,
+          "accuracy": 0.5034802784222738,
+          "precision_per_class": [
+            0.8435374149659864,
+            0.8775510204081632,
+            0.2127659574468085
+          ],
+          "recall_per_class": [
+            0.5367965367965368,
+            0.3282442748091603,
+            0.7246376811594203
+          ],
+          "f1_per_class": [
+            0.656084656084656,
+            0.4777777777777778,
+            0.32894736842105265
+          ],
+          "support": [
+            231,
+            131,
+            69
+          ],
+          "confusion_matrix": [
+            [
+              124,
+              6,
+              101
+            ],
+            [
+              4,
+              43,
+              84
+            ],
+            [
+              19,
+              0,
+              50
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 0.8589518695978393,
+          "stress_recall": 0.3282442748091603
+        }
+      },
+      "max_test_probability_difference": 0.0,
+      "model_and_buffers_unchanged": true,
+      "normalization_sha256": "6ade5b206811507033349848a16ba57d3801dfa025e04bbc70fea0882825ce98"
+    },
+    {
+      "fold_id": 2,
+      "run_id": "20261204T134243Z_fb840be5",
+      "started_at": "2026-12-04T13:42:43.154737+00:00",
+      "ended_at": "2026-12-04T13:46:17.608942+00:00",
+      "window_counts": {
+        "train": 1275,
+        "validation": 426,
+        "test": 433
+      },
+      "best_epoch": 17,
+      "epochs": 32,
+      "trainable_parameters": 78491,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_02/checkpoints/best.pt",
+          "sha256": "eb41061e84aabebaa42329f8c554e384a7e765245b5865c4752f56b6fc0974c9",
+          "epoch": 17,
+          "size_bytes": 1048870
+        },
+        "last": {
+          "path": "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_02/checkpoints/last.pt",
+          "sha256": "68a61b79c52ef1de40e9b5993500ac4023c0e1a0589d60444b08cc018911d4e9",
+          "epoch": 32,
+          "size_bytes": 1407540
+        }
+      },
+      "iterations": {
+        "logged_iterations": 1280,
+        "committed_iterations": 1280,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 32
+      },
+      "tensorboard_files": [
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_02/tensorboard/batches/events.out.tfevents.1796391766.thao.9512.7.dd69b1a227d3",
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_02/tensorboard/epochs/events.out.tfevents.1796391766.thao.9512.6.e296e0775cff",
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_02/tensorboard/evaluation/events.out.tfevents.1796391766.thao.9512.8.a3343ad10017"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.6554176605318179,
+        "balanced_accuracy": 0.6718292594996035,
+        "accuracy": 0.6928406466512702,
+        "precision_per_class": [
+          0.8860103626943006,
+          0.9239130434782609,
+          0.2972972972972973
+        ],
+        "recall_per_class": [
+          0.7434782608695653,
+          0.6343283582089553,
+          0.6376811594202898
+        ],
+        "f1_per_class": [
+          0.8085106382978723,
+          0.7522123893805309,
+          0.4055299539170507
+        ],
+        "support": [
+          230,
+          134,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            171,
+            4,
+            55
+          ],
+          [
+            0,
+            85,
+            49
+          ],
+          [
+            22,
+            3,
+            44
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 1.8530808345341336,
+        "stress_recall": 0.6343283582089553
+      },
+      "metrics_at_best_replayed": {
+        "train": {
+          "macro_f1": 0.9989585673509124,
+          "balanced_accuracy": 0.999516207063377,
+          "accuracy": 0.9992156862745099,
+          "precision_per_class": [
+            1.0,
+            1.0,
+            0.9952153110047847
+          ],
+          "recall_per_class": [
+            0.9985486211901307,
+            1.0,
+            1.0
+          ],
+          "f1_per_class": [
+            0.9992737835875091,
+            1.0,
+            0.9976019184652278
+          ],
+          "support": [
+            689,
+            378,
+            208
+          ],
+          "confusion_matrix": [
+            [
+              688,
+              0,
+              1
+            ],
+            [
+              0,
+              378,
+              0
+            ],
+            [
+              0,
+              0,
+              208
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 0.002829549344164911,
+          "stress_recall": 1.0
+        },
+        "validation": {
+          "macro_f1": 0.6453641096138578,
+          "balanced_accuracy": 0.7605976953803041,
+          "accuracy": 0.647887323943662,
+          "precision_per_class": [
+            0.91,
+            0.7076023391812866,
+            0.4129032258064516
+          ],
+          "recall_per_class": [
+            0.3939393939393939,
+            0.9603174603174603,
+            0.927536231884058
+          ],
+          "f1_per_class": [
+            0.5498489425981873,
+            0.8148148148148148,
+            0.5714285714285714
+          ],
+          "support": [
+            231,
+            126,
+            69
+          ],
+          "confusion_matrix": [
+            [
+              91,
+              49,
+              91
+            ],
+            [
+              5,
+              121,
+              0
+            ],
+            [
+              4,
+              1,
+              64
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 1.4546796843968222,
+          "stress_recall": 0.9603174603174603,
+          "subject_macro_f1": 0.6316864294392227
+        },
+        "test": {
+          "macro_f1": 0.6554176605318179,
+          "balanced_accuracy": 0.6718292594996035,
+          "accuracy": 0.6928406466512702,
+          "precision_per_class": [
+            0.8860103626943006,
+            0.9239130434782609,
+            0.2972972972972973
+          ],
+          "recall_per_class": [
+            0.7434782608695653,
+            0.6343283582089553,
+            0.6376811594202898
+          ],
+          "f1_per_class": [
+            0.8085106382978723,
+            0.7522123893805309,
+            0.4055299539170507
+          ],
+          "support": [
+            230,
+            134,
+            69
+          ],
+          "confusion_matrix": [
+            [
+              171,
+              4,
+              55
+            ],
+            [
+              0,
+              85,
+              49
+            ],
+            [
+              22,
+              3,
+              44
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 1.8530808345341336,
+          "stress_recall": 0.6343283582089553
+        }
+      },
+      "max_test_probability_difference": 0.0,
+      "model_and_buffers_unchanged": true,
+      "normalization_sha256": "87831389713d8fc7e351d583921902980691c1568ab0e632a63f1b7651def286"
+    },
+    {
+      "fold_id": 3,
+      "run_id": "20261204T134618Z_2027a41f",
+      "started_at": "2026-12-04T13:46:18.200912+00:00",
+      "ended_at": "2026-12-04T13:49:22.722588+00:00",
+      "window_counts": {
+        "train": 1281,
+        "validation": 427,
+        "test": 426
+      },
+      "best_epoch": 11,
+      "epochs": 26,
+      "trainable_parameters": 78491,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_03/checkpoints/best.pt",
+          "sha256": "d2465c37646b8f35e5109499d82c5befa7e600bbe967ac2ec6ceb4205f59ee28",
+          "epoch": 11,
+          "size_bytes": 1043878
+        },
+        "last": {
+          "path": "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_03/checkpoints/last.pt",
+          "sha256": "c061ac9aab3190b0649bbb5c1937082688aaf65423db7fc7760c25e53cff343c",
+          "epoch": 26,
+          "size_bytes": 1402548
+        }
+      },
+      "iterations": {
+        "logged_iterations": 1066,
+        "committed_iterations": 1066,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 26
+      },
+      "tensorboard_files": [
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_03/tensorboard/batches/events.out.tfevents.1796391983.thao.9512.10.8ad007414e7b",
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_03/tensorboard/epochs/events.out.tfevents.1796391983.thao.9512.9.4ae1e39769cd",
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_03/tensorboard/evaluation/events.out.tfevents.1796391983.thao.9512.11.58761834c3bf"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.41223050181329485,
+        "balanced_accuracy": 0.44476859694251,
+        "accuracy": 0.5117370892018779,
+        "precision_per_class": [
+          0.8357142857142857,
+          0.41630901287553645,
+          0.07547169811320754
+        ],
+        "recall_per_class": [
+          0.5064935064935064,
+          0.7698412698412699,
+          0.057971014492753624
+        ],
+        "f1_per_class": [
+          0.6307277628032345,
+          0.5403899721448467,
+          0.06557377049180328
+        ],
+        "support": [
+          231,
+          126,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            117,
+            90,
+            24
+          ],
+          [
+            4,
+            97,
+            25
+          ],
+          [
+            19,
+            46,
+            4
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 3.3478160662822325,
+        "stress_recall": 0.7698412698412699
+      },
+      "metrics_at_best_replayed": {
+        "train": {
+          "macro_f1": 0.6962263277572563,
+          "balanced_accuracy": 0.7332198457218254,
+          "accuracy": 0.7822014051522248,
+          "precision_per_class": [
+            0.8815958815958816,
+            0.9931506849315068,
+            0.48044692737430167
+          ],
+          "recall_per_class": [
+            0.9970887918486172,
+            0.3756476683937824,
+            0.8269230769230769
+          ],
+          "f1_per_class": [
+            0.9357923497267759,
+            0.5451127819548872,
+            0.607773851590106
+          ],
+          "support": [
+            687,
+            386,
+            208
+          ],
+          "confusion_matrix": [
+            [
+              685,
+              1,
+              1
+            ],
+            [
+              56,
+              145,
+              185
+            ],
+            [
+              36,
+              0,
+              172
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 1.4403751669837586,
+          "stress_recall": 0.3756476683937824
+        },
+        "validation": {
+          "macro_f1": 0.7398799674098896,
+          "balanced_accuracy": 0.7062441001721362,
+          "accuracy": 0.7892271662763466,
+          "precision_per_class": [
+            0.757679180887372,
+            0.9058823529411765,
+            0.7755102040816326
+          ],
+          "recall_per_class": [
+            0.9568965517241379,
+            0.6111111111111112,
+            0.5507246376811594
+          ],
+          "f1_per_class": [
+            0.8457142857142858,
+            0.7298578199052133,
+            0.6440677966101694
+          ],
+          "support": [
+            232,
+            126,
+            69
+          ],
+          "confusion_matrix": [
+            [
+              222,
+              2,
+              8
+            ],
+            [
+              46,
+              77,
+              3
+            ],
+            [
+              25,
+              6,
+              38
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 1.4064138356946172,
+          "stress_recall": 0.6111111111111112,
+          "subject_macro_f1": 0.6867037347734187
+        },
+        "test": {
+          "macro_f1": 0.41223050181329485,
+          "balanced_accuracy": 0.44476859694251,
+          "accuracy": 0.5117370892018779,
+          "precision_per_class": [
+            0.8357142857142857,
+            0.41630901287553645,
+            0.07547169811320754
+          ],
+          "recall_per_class": [
+            0.5064935064935064,
+            0.7698412698412699,
+            0.057971014492753624
+          ],
+          "f1_per_class": [
+            0.6307277628032345,
+            0.5403899721448467,
+            0.06557377049180328
+          ],
+          "support": [
+            231,
+            126,
+            69
+          ],
+          "confusion_matrix": [
+            [
+              117,
+              90,
+              24
+            ],
+            [
+              4,
+              97,
+              25
+            ],
+            [
+              19,
+              46,
+              4
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 3.3478160662822325,
+          "stress_recall": 0.7698412698412699
+        }
+      },
+      "max_test_probability_difference": 0.0,
+      "model_and_buffers_unchanged": true,
+      "normalization_sha256": "b6ecd7123dace8c76aedf37663c7b880c76b82c7c1375e4e3c91215dc6099f05"
+    },
+    {
+      "fold_id": 4,
+      "run_id": "20261204T134923Z_c1336ac3",
+      "started_at": "2026-12-04T13:49:23.341944+00:00",
+      "ended_at": "2026-12-04T13:51:22.867938+00:00",
+      "window_counts": {
+        "train": 1290,
+        "validation": 417,
+        "test": 427
+      },
+      "best_epoch": 2,
+      "epochs": 17,
+      "trainable_parameters": 78491,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_04/checkpoints/best.pt",
+          "sha256": "6ff0446895355efb7928e108b93edde005cbfbdd39bd72b7e7118a9edbf8efca",
+          "epoch": 2,
+          "size_bytes": 1036390
+        },
+        "last": {
+          "path": "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_04/checkpoints/last.pt",
+          "sha256": "cf3d046e20ec05eadd27b384bb69e5be11ef27ae9a9199b7cad6b58e1949751e",
+          "epoch": 17,
+          "size_bytes": 1395060
+        }
+      },
+      "iterations": {
+        "logged_iterations": 697,
+        "committed_iterations": 697,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 17
+      },
+      "tensorboard_files": [
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_04/tensorboard/batches/events.out.tfevents.1796392167.thao.9512.13.130271f11722",
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_04/tensorboard/epochs/events.out.tfevents.1796392167.thao.9512.12.a7be73cde5f5",
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_04/tensorboard/evaluation/events.out.tfevents.1796392167.thao.9512.14.85281759cd66"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.6483287950504796,
+        "balanced_accuracy": 0.6478268802106882,
+        "accuracy": 0.7283372365339579,
+        "precision_per_class": [
+          0.8221343873517787,
+          0.7472527472527473,
+          0.42168674698795183
+        ],
+        "recall_per_class": [
+          0.896551724137931,
+          0.5396825396825397,
+          0.5072463768115942
+        ],
+        "f1_per_class": [
+          0.8577319587628865,
+          0.6267281105990783,
+          0.4605263157894737
+        ],
+        "support": [
+          232,
+          126,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            208,
+            0,
+            24
+          ],
+          [
+            34,
+            68,
+            24
+          ],
+          [
+            11,
+            23,
+            35
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 0.8634729712806659,
+        "stress_recall": 0.5396825396825397
+      },
+      "metrics_at_best_replayed": {
+        "train": {
+          "macro_f1": 0.8847943861700441,
+          "balanced_accuracy": 0.8821003897915034,
+          "accuracy": 0.9155038759689923,
+          "precision_per_class": [
+            0.921875,
+            0.994750656167979,
+            0.7463414634146341
+          ],
+          "recall_per_class": [
+            0.9378612716763006,
+            0.969309462915601,
+            0.7391304347826086
+          ],
+          "f1_per_class": [
+            0.9297994269340975,
+            0.9818652849740933,
+            0.7427184466019418
+          ],
+          "support": [
+            692,
+            391,
+            207
+          ],
+          "confusion_matrix": [
+            [
+              649,
+              0,
+              43
+            ],
+            [
+              3,
+              379,
+              9
+            ],
+            [
+              52,
+              2,
+              153
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 0.2941384134100263,
+          "stress_recall": 0.969309462915601
+        },
+        "validation": {
+          "macro_f1": 0.4524716453898383,
+          "balanced_accuracy": 0.4585272330244172,
+          "accuracy": 0.6402877697841727,
+          "precision_per_class": [
+            0.6392961876832844,
+            1.0,
+            0.03571428571428571
+          ],
+          "recall_per_class": [
+            0.9646017699115044,
+            0.39669421487603307,
+            0.014285714285714285
+          ],
+          "f1_per_class": [
+            0.7689594356261023,
+            0.5680473372781065,
+            0.02040816326530612
+          ],
+          "support": [
+            226,
+            121,
+            70
+          ],
+          "confusion_matrix": [
+            [
+              218,
+              0,
+              8
+            ],
+            [
+              54,
+              48,
+              19
+            ],
+            [
+              69,
+              0,
+              1
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 1.438101628020823,
+          "stress_recall": 0.39669421487603307,
+          "subject_macro_f1": 0.4076519060097432
+        },
+        "test": {
+          "macro_f1": 0.6483287950504796,
+          "balanced_accuracy": 0.6478268802106882,
+          "accuracy": 0.7283372365339579,
+          "precision_per_class": [
+            0.8221343873517787,
+            0.7472527472527473,
+            0.42168674698795183
+          ],
+          "recall_per_class": [
+            0.896551724137931,
+            0.5396825396825397,
+            0.5072463768115942
+          ],
+          "f1_per_class": [
+            0.8577319587628865,
+            0.6267281105990783,
+            0.4605263157894737
+          ],
+          "support": [
+            232,
+            126,
+            69
+          ],
+          "confusion_matrix": [
+            [
+              208,
+              0,
+              24
+            ],
+            [
+              34,
+              68,
+              24
+            ],
+            [
+              11,
+              23,
+              35
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 0.8634729712806659,
+          "stress_recall": 0.5396825396825397
+        }
+      },
+      "max_test_probability_difference": 0.0,
+      "model_and_buffers_unchanged": true,
+      "normalization_sha256": "a2942fbc7dcfcae0042d27aceb8e216bae5a29741ef8d9d362b3f182074bfbd0"
+    },
+    {
+      "fold_id": 5,
+      "run_id": "20261204T135123Z_05b22e7f",
+      "started_at": "2026-12-04T13:51:23.502706+00:00",
+      "ended_at": "2026-12-04T13:56:43.572115+00:00",
+      "window_counts": {
+        "train": 1286,
+        "validation": 431,
+        "test": 417
+      },
+      "best_epoch": 30,
+      "epochs": 45,
+      "trainable_parameters": 78491,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_05/checkpoints/best.pt",
+          "sha256": "899f4fe6680c51bfe36ad8145976173f895b89c8a96cc4f32bb17daf9a35b3db",
+          "epoch": 30,
+          "size_bytes": 1059750
+        },
+        "last": {
+          "path": "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_05/checkpoints/last.pt",
+          "sha256": "08e94f8e01415f6c6389724ade479137e63e095da384cbd8bf648ec2727e11a9",
+          "epoch": 45,
+          "size_bytes": 1418420
+        }
+      },
+      "iterations": {
+        "logged_iterations": 1845,
+        "committed_iterations": 1845,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 45
+      },
+      "tensorboard_files": [
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_05/tensorboard/batches/events.out.tfevents.1796392288.thao.9512.16.5fe9b87c34d2",
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_05/tensorboard/epochs/events.out.tfevents.1796392288.thao.9512.15.4b928e0a3bbf",
+        "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/seed_42/fold_05/tensorboard/evaluation/events.out.tfevents.1796392288.thao.9512.17.7b548fa353e5"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.6536325230734777,
+        "balanced_accuracy": 0.6669038389875075,
+        "accuracy": 0.7170263788968825,
+        "precision_per_class": [
+          0.7810945273631841,
+          0.8759124087591241,
+          0.27848101265822783
+        ],
+        "recall_per_class": [
+          0.6946902654867256,
+          0.9917355371900827,
+          0.3142857142857143
+        ],
+        "f1_per_class": [
+          0.7353629976580797,
+          0.9302325581395349,
+          0.2953020134228188
+        ],
+        "support": [
+          226,
+          121,
+          70
+        ],
+        "confusion_matrix": [
+          [
+            157,
+            12,
+            57
+          ],
+          [
+            1,
+            120,
+            0
+          ],
+          [
+            43,
+            5,
+            22
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 2.262765192535571,
+        "stress_recall": 0.9917355371900827
+      },
+      "metrics_at_best_replayed": {
+        "train": {
+          "macro_f1": 0.955446255014656,
+          "balanced_accuracy": 0.9778739778739779,
+          "accuracy": 0.9642301710730948,
+          "precision_per_class": [
+            1.0,
+            0.9974160206718347,
+            0.8214285714285714
+          ],
+          "recall_per_class": [
+            0.9336219336219336,
+            1.0,
+            1.0
+          ],
+          "f1_per_class": [
+            0.9656716417910448,
+            0.9987063389391979,
+            0.9019607843137255
+          ],
+          "support": [
+            693,
+            386,
+            207
+          ],
+          "confusion_matrix": [
+            [
+              647,
+              1,
+              45
+            ],
+            [
+              0,
+              386,
+              0
+            ],
+            [
+              0,
+              0,
+              207
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 0.09724849489079042,
+          "stress_recall": 1.0
+        },
+        "validation": {
+          "macro_f1": 0.7379282991625965,
+          "balanced_accuracy": 0.7628501601286203,
+          "accuracy": 0.7610208816705336,
+          "precision_per_class": [
+            0.8860103626943006,
+            0.6973684210526315,
+            0.5930232558139535
+          ],
+          "recall_per_class": [
+            0.7402597402597403,
+            0.8091603053435115,
+            0.7391304347826086
+          ],
+          "f1_per_class": [
+            0.8066037735849056,
+            0.7491166077738516,
+            0.6580645161290323
+          ],
+          "support": [
+            231,
+            131,
+            69
+          ],
+          "confusion_matrix": [
+            [
+              171,
+              46,
+              14
+            ],
+            [
+              4,
+              106,
+              21
+            ],
+            [
+              18,
+              0,
+              51
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 1.4152890519888253,
+          "stress_recall": 0.8091603053435115,
+          "subject_macro_f1": 0.7274967257217604
+        },
+        "test": {
+          "macro_f1": 0.6536325230734777,
+          "balanced_accuracy": 0.6669038389875075,
+          "accuracy": 0.7170263788968825,
+          "precision_per_class": [
+            0.7810945273631841,
+            0.8759124087591241,
+            0.27848101265822783
+          ],
+          "recall_per_class": [
+            0.6946902654867256,
+            0.9917355371900827,
+            0.3142857142857143
+          ],
+          "f1_per_class": [
+            0.7353629976580797,
+            0.9302325581395349,
+            0.2953020134228188
+          ],
+          "support": [
+            226,
+            121,
+            70
+          ],
+          "confusion_matrix": [
+            [
+              157,
+              12,
+              57
+            ],
+            [
+              1,
+              120,
+              0
+            ],
+            [
+              43,
+              5,
+              22
+            ]
+          ],
+          "label_order": [
+            "baseline",
+            "stress",
+            "amusement"
+          ],
+          "absent_classes": [],
+          "loss": 2.262765192535571,
+          "stress_recall": 0.9917355371900827
+        }
+      },
+      "max_test_probability_difference": 0.0,
+      "model_and_buffers_unchanged": true,
+      "normalization_sha256": "c1294cb9757e13ff098249cf408f776fb44834d8783ffdcffdc6875f695fd55d"
+    }
+  ],
+  "normalization_train_only": true,
+  "raw_cache_sha256_verified": "f30e5d5b0f2fc7e84a8bce43356dd884e25ccc0a5767eefea75c0b93993dbc13",
+  "no_subject_overlap": true,
+  "reference_windows_exact_match": true,
+  "protected_original_files": 518,
+  "raw_sources_sha256_after_run": 15,
+  "common_rate_inputs_sha256_after_run": 33,
+  "verification_source_sha256": "1fadf04d0e845f3110fa40efa90a1fc97160133661f7275965a655afd019379d",
+  "test_export_recovery": null,
+  "source_snapshot_files": 115,
+  "checkpoint_count": 10,
+  "tensorboard_files": 15,
+  "figure_count": 139,
+  "figure_files": 278,
+  "max_test_probability_difference": 0.0
+}

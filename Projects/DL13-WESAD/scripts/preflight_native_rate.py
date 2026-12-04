@@ -97,8 +97,9 @@ def module_layout(model, inputs):
     for name, branch in model.branches.items():
         rf = jump = 1
         for layer, row in zip(branch, rows[name], strict=True):
-            if isinstance(layer, (nn.Conv1d, nn.MaxPool1d)):
-                kernel, stride, dilation = (getattr(layer, k) for k in ('kernel_size', 'stride', 'dilation'))
+            if isinstance(layer, (nn.Conv1d, nn.MaxPool1d, nn.AvgPool1d)):
+                kernel, stride = (getattr(layer, k) for k in ('kernel_size', 'stride'))
+                dilation = getattr(layer, 'dilation', 1)
                 kernel, stride, dilation = (value[0] if isinstance(value, tuple) else value for value in (kernel, stride, dilation))
                 rf += (kernel - 1) * dilation * jump
                 jump *= stride
@@ -114,7 +115,8 @@ def smoke_batch(config, split, cache, manifest, folder, group_id):
     seed = config['training']['seeds'][0]
     seed_everything(seed, True, config['runtime']['torch_threads'])
     tc, fold = config['training'], split['folds'][0]
-    device = torch.device(config['runtime']['device'])
+    requested = config['runtime']['device']
+    device = torch.device(('cuda' if torch.cuda.is_available() else 'cpu') if requested == 'auto' else requested)
     process = psutil.Process()
     with ExitStack() as stack:
         train, val = [MultiRateDataset(cache, fold, role, verified_manifest=manifest) for role in ('train', 'validation')]
@@ -187,6 +189,7 @@ def smoke_batch(config, split, cache, manifest, folder, group_id):
             'loader_seconds': fetch, 'forward_and_loss_seconds': forward, 'backward_seconds': backward,
             'windows_per_second_forward_backward': tc['batch_size'] / (forward + backward),
             'process_rss_bytes': memory.rss, 'process_peak_working_set_bytes': getattr(memory, 'peak_wset', None),
+            'model_type': config['experiment']['model'],
             'gradients_before_clip_by_branch': gradients, 'global_gradient_norm_before_clip': float(norm),
             'class_weights_fold_1': weights.cpu().tolist(), 'scheduler': None, 'validation_mode_state_unchanged': True,
             'validation_batch_loss': metrics['loss'], 'test_model_calls': 0, 'checkpoint_reload': True,
@@ -196,6 +199,7 @@ def smoke_batch(config, split, cache, manifest, folder, group_id):
 def architecture_artifacts(folder, smoke):
     output = folder / 'figures'
     output.mkdir(exist_ok=False)
+    is_gru = smoke.get('model_type') == 'cnn_gru'
     fig, ax = plt.subplots(figsize=(12, 5.2))
     ax.set(xlim=(0, 1), ylim=(0, 1))
     ax.axis('off')
@@ -205,19 +209,29 @@ def architecture_artifacts(folder, smoke):
         c, n = smoke['input_shapes'][branch]
         ax.text(.12, y, f"{names[branch]}\n{c} × {n:,} at {BRANCHES[branch]['rate']} Hz", ha='center', va='center',
                 bbox={'boxstyle': 'round,pad=.55', 'fc': '#E5EEF7', 'ec': '#325C7B'})
-        ax.text(.43, y, f"3 Conv1D blocks · global mean\n{layers[-1]['output_shape'][0]} features",
+        out_shape = layers[-1]['output_shape']
+        branch_desc = (f"3 Conv1D blocks · align 30 steps\n{out_shape[0]} × {out_shape[1]}" if is_gru
+                       else f"3 Conv1D blocks · global mean\n{out_shape[0]} features")
+        ax.text(.43, y, branch_desc,
                 ha='center', va='center', bbox={'boxstyle': 'round,pad=.55', 'fc': '#E8F3E9', 'ec': '#30694D'})
         ax.annotate('', xy=(.30, y), xytext=(.22, y), arrowprops={'arrowstyle': '->', 'color': '#526273'})
         ax.annotate('', xy=(.68, .51), xytext=(.56, y), arrowprops={'arrowstyle': '->', 'color': '#526273'})
-    ax.text(.83, .51, 'Concatenate 128 features\nLinear 64 · ReLU · Dropout 0.3\n3 raw logits', ha='center', va='center',
+    fusion_text = ('Concat [128, 30] → GRU(64)\nLinear 64 · ReLU · Dropout 0.3\n3 raw logits' if is_gru
+                   else 'Concatenate 128 features\nLinear 64 · ReLU · Dropout 0.3\n3 raw logits')
+    ax.text(.83, .51, fusion_text, ha='center', va='center',
             bbox={'boxstyle': 'round,pad=.6', 'fc': '#F8EDDF', 'ec': '#8A5933'})
-    ax.set_title('Native-rate CNN-1D for synchronized 30-second WESAD windows', pad=12, fontsize=14)
+    title = ('Native-rate CNN-GRU for synchronized 30-second WESAD windows' if is_gru
+             else 'Native-rate CNN-1D for synchronized 30-second WESAD windows')
+    ax.set_title(title, pad=12, fontsize=14)
     fig.tight_layout()
     for suffix in ('png', 'svg'):
         fig.savefig(output / f'architecture.{suffix}', dpi=200)
     plt.close(fig)
-    lines = ['# CNN-1D native-rate', '', f"{smoke['trainable_parameters']:,} tham số khả huấn. "
-             'Bốn nhánh dùng trực tiếp tensor theo đồng hồ gốc. Lớp conv đầu nhánh ngực học lọc cục bộ với stride 16. '
+    heading = '# CNN-GRU native-rate' if is_gru else '# CNN-1D native-rate'
+    stride_note = ('Lớp conv đầu nhánh ngực dùng stride 25 và các nhánh căn về đúng 30 bước thời gian (1 bước/giây) trước GRU.'
+                   if is_gru else 'Lớp conv đầu nhánh ngực học lọc cục bộ với stride 16.')
+    lines = [heading, '', f"{smoke['trainable_parameters']:,} tham số khả huấn. "
+             f'Bốn nhánh dùng trực tiếp tensor theo đồng hồ gốc. {stride_note} '
              'Receptive field dưới đây tính trên lý thuyết cho điểm trong feature map. Padding ở biên làm giảm số mẫu thực.',
              '', '[PNG](figures/architecture.png) · [SVG](figures/architecture.svg)', '']
     for name, layers in smoke['layers'].items():
@@ -228,13 +242,23 @@ def architecture_artifacts(folder, smoke):
             lines.append(f"| `{row['layer']}` | {row['input_shape']} | {row['output_shape']} | {row['parameters']} | "
                          f"{row['receptive_field_samples']} / {row['receptive_field_seconds']:.4f} |")
         lines.append('')
-    lines.extend(['## Fusion và chi phí', '',
-                  'Ghép vector 128 đặc trưng, Linear 128 → 64, ReLU, Dropout 0,3 và Linear 64 → 3. '
-                  'Weighted cross-entropy nhận logits. Softmax dùng để lưu xác suất. AdaptiveAvgPool1d làm vector mỗi nhánh bao phủ toàn cửa sổ.',
-                  '', 'Common-rate dùng một nhánh Conv1D với receptive field cục bộ 26 mẫu ở 64 Hz và 47.075 tham số. '
-                  'Khác biệt kiến trúc, stride và pooling là một phần của đối chứng.',
-                  '', f"Batch {smoke['batch_size']} có {smoke['input_batch_bytes'] / 2**20:.2f} MiB tensor đầu vào. "
-                  f"Peak working set đo được trong tiến trình preflight là {smoke['process_peak_working_set_bytes']} byte."])
+    if is_gru:
+        lines.extend(['## Fusion, GRU và chi phí', '',
+                      'Ghép bốn chuỗi đặc trưng về tensor `[B, 128, 30]`, chuyển vị `[B, 30, 128]` đưa vào 1 lớp GRU một chiều (64 hidden units), '
+                      'sau đó lấy trạng thái cuối qua `Linear(64→64) + ReLU + Dropout(0.3) + Linear(64→3)`. '
+                      'Weighted cross-entropy nhận logits.',
+                      '', 'Common-rate E3 CNN-GRU dùng một nhánh Conv1D (480 bước) + GRU 64 với 80.227 tham số. '
+                      'Khác biệt kiến trúc, stride và căn chỉnh chuỗi là một phần của đối chứng.',
+                      '', f"Batch {smoke['batch_size']} có {smoke['input_batch_bytes'] / 2**20:.2f} MiB tensor đầu vào. "
+                      f"Thiết bị preflight: `{smoke['device']}`. Peak working set: {smoke['process_peak_working_set_bytes']} byte."])
+    else:
+        lines.extend(['## Fusion và chi phí', '',
+                      'Ghép vector 128 đặc trưng, Linear 128 → 64, ReLU, Dropout 0,3 và Linear 64 → 3. '
+                      'Weighted cross-entropy nhận logits. Softmax dùng để lưu xác suất. AdaptiveAvgPool1d làm vector mỗi nhánh bao phủ toàn cửa sổ.',
+                      '', 'Common-rate dùng một nhánh Conv1D với receptive field cục bộ 26 mẫu ở 64 Hz và 47.075 tham số. '
+                      'Khác biệt kiến trúc, stride và pooling là một phần của đối chứng.',
+                      '', f"Batch {smoke['batch_size']} có {smoke['input_batch_bytes'] / 2**20:.2f} MiB tensor đầu vào. "
+                      f"Peak working set đo được trong tiến trình preflight là {smoke['process_peak_working_set_bytes']} byte."])
     (folder / 'ARCHITECTURE.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
@@ -295,7 +319,10 @@ def run_preflight(config, split, group_id):
         peak_note = (f"{peak['max_abs_z']:.4f} ở {peak['channel']}, {peak['window_id']}, "
                      f"Fold {peak['fold']} {peak['role']}." if peak else 'Không ghi nhận mẫu vượt 10.')
         since = f"{smoke['loader_seconds']:.3f} s đọc batch, {smoke['forward_and_loss_seconds']:.3f} s forward/loss, {smoke['backward_seconds']:.3f} s backward."
-        report = ['# Preflight CNN-1D native-rate', '', f"**Đạt** cho group `{group_id}`.", '',
+        model_title = 'CNN-GRU' if config['experiment']['model'] == 'cnn_gru' else 'CNN-1D'
+        device_label = (f"CUDA ({torch.cuda.get_device_name(0)})" if smoke['device'].startswith('cuda') and torch.cuda.is_available()
+                        else f"CPU, {config['runtime']['torch_threads']} threads")
+        report = [f'# Preflight {model_title} native-rate', '', f"**Đạt** cho group `{group_id}`.", '',
                   'SHA256 raw và cache đã kiểm. 15 subject, 2.134 cửa sổ, 2 cửa sổ loại theo quality mask đóng băng. '
                   'Các khoảng nửa kín, nhãn, thứ tự kênh và số mẫu khớp input audit. Cùng subject split 9/3/3, mỗi subject Test đúng một lần.',
                   '', 'Cả 5 bộ scaler fit trên Train, khớp phép tính độc lập bằng moments của các subject Train. '
@@ -307,7 +334,7 @@ def run_preflight(config, split, group_id):
                   '', f"Forward/backward trên batch Train thật {smoke['batch_size']}, đủ nhánh có gradient hữu hạn. "
                   'Đã kiểm Adam update, reload checkpoint, Eval giữ nguyên parameters và BatchNorm buffers, cùng TensorBoard EventAccumulator. '
                   'Smoke chỉ gọi mô hình trên Train và Validation.',
-                  '', f"CPU, {config['runtime']['torch_threads']} threads. Torch {torch.__version__}. {since} "
+                  '', f"{device_label}. Torch {torch.__version__}. {since} "
                   f"Batch đầu vào {smoke['input_batch_bytes'] / 2**20:.2f} MiB. Đĩa trống {free / 2**30:.1f} GiB.",
                   '', '[Đối chứng đã khóa](common_rate_reference.json) · [Bằng chứng batch](batch_verification.json) · '
                   '[Chuẩn hóa](normalization/audit.json) · [Kiến trúc](ARCHITECTURE.md).']
