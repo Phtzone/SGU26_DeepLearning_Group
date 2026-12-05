@@ -10,10 +10,11 @@ Dự án xây dựng quy trình học sâu bằng **PyTorch** để phân loại
 ## 1. Câu hỏi nghiên cứu (Research Questions) & Bảng kết quả tổng hợp
 
 ### Các câu hỏi nghiên cứu
-- **RQ1 (So sánh kiến trúc)**: `CNN-1D`, `GRU` và `CNN-GRU` phân loại 3 trạng thái *Baseline / Stress / Amusement* trên người mới tốt đến mức nào? `CNN-GRU` có cải thiện so với `CNN-1D` và `GRU` riêng lẻ không?
-- **RQ2 (Ablation tiền xử lý & biểu diễn tần số)**: Việc giảm dịch chuyển phân phối giữa người (*subject distribution shift*) bằng *Chest-Temp Median Centering*, *Window Z-score* (trên 10 kênh dao động), và giữ nguyên tần số gốc đa nhánh (*Native-rate*) cải thiện khả năng tổng quát hóa đến mức nào?
-- **RQ3 (Độ ổn định theo khởi tạo)**: Kết quả của `CNN-GRU` có ổn định qua nhiều training seeds (`42–47`) không?
-- **RQ4 (Ablation cảm biến — kế hoạch tiếp theo)**: Hiệu năng thay đổi ra sao khi lần lượt vô hiệu hóa các nhóm cảm biến (`EDA`, `BVP`, `ACC`) và huấn luyện lại?
+- **RQ1 (So sánh kiến trúc)**: `CNN-1D`, `GRU` và `CNN-GRU` khác nhau thế nào khi phân loại ba trạng thái trên đầy đủ 14 kênh WESAD theo cùng giao thức đánh giá theo người?
+- **RQ2 (Ablation cảm biến)**: Việc loại bỏ từng nhóm tín hiệu cảm biến ảnh hưởng thế nào đến hiệu quả phân loại? Kế hoạch hiện tại loại bỏ riêng các nhóm **cổ tay** EDA, BVP và ACC, giữ nguyên các kênh ngực.
+- **RQ3 (Biểu diễn Common-rate và Multi-rate/Multi-branch)**: Hai chiến lược khác nhau thế nào về hiệu quả phân loại và chi phí tính toán trên WESAD?
+
+Chỉ số chính là subject-mean Macro-F1; Stress recall là chỉ số bổ sung. Với RQ2 và RQ3, các biến thể được đối chiếu với CNN-GRU đầy đủ kênh. RQ1 đã có so sánh matched-preprocessing qua sáu training seeds. RQ3 đã có đối chứng Common-rate/Native-rate và benchmark chi phí trên cùng GPU; kết quả Test hiện tại vẫn mang tính exploratory vì cùng 15 subjects đã được xem.
 
 ### Tổng hợp kết quả Benchmark 14 kênh (2.134 cửa sổ hợp lệ, 15 subjects)
 
@@ -30,7 +31,9 @@ Chỉ số chính là **Test subject-mean Macro-F1** (tính Macro-F1 riêng từ
 | **E3 CNN-GRU (Seed Sensitivity)** | 64 Hz, Window Z-score + Train Z-score | 42–47 (6 seeds) | `0.4143 ± 0.0202` *(SD giữa 6 seeds)* | Hoàn tất 30 folds (25 folds mới) · [README](experiments/e3_cnn_gru_seed_sensitivity/README.md) |
 | **E3 CNN-GRU (2-block)** | 64 Hz, Window Z-score + Train Z-score | 42 | `0.4224 ± 0.1995` | Hoàn tất 5/5 fold · [So sánh](results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T133456Z_2f89e94f/comparison.md) |
 | **Native-rate CNN-1D (4 nhánh)** | Tần số gốc (700/32/64/4 Hz), Window Z-score + Train Z-score | 42 | **`0.4972 ± 0.2098`** | Hoàn tất 5/5 fold · [README](experiments/native_rate_cnn1d_window_zscore_grouped5fold_v1/README.md) |
-| **Ablation cảm biến** (`no_eda`, `no_bvp`, `no_acc`) | Đặt kênh mục tiêu = 0 sau chuẩn hóa | — | *Chưa chạy* | Cấu hình dự kiến tại [`experiments/ablation/`](experiments/ablation/) |
+| **RQ2 wrist EDA ablation** | `wrist_EDA = 0` sau chuẩn hóa; giữ nguyên 14 kênh vào | 42 | *Chưa chạy* | [Protocol](experiments/ablation/README.md) · [Config](experiments/ablation/no_eda.yaml) |
+| **RQ2 wrist BVP ablation** | `wrist_BVP = 0` sau chuẩn hóa; giữ nguyên 14 kênh vào | 42 | *Chưa chạy* | [Protocol](experiments/ablation/README.md) · [Config](experiments/ablation/no_bvp.yaml) |
+| **RQ2 wrist ACC ablation** | `wrist_ACC_X/Y/Z = 0` sau chuẩn hóa; giữ nguyên 14 kênh vào | 42 | *Chưa chạy* | [Protocol](experiments/ablation/README.md) · [Config](experiments/ablation/no_acc.yaml) |
 
 **Nhận định chính từ kiểm toán & đối chứng**:
 - Kiểm toán hậu thực nghiệm ([AUDIT_REPORT.md](docs/audits/common_rate64_cnn1d_grouped5fold_v1/AUDIT_REPORT.md)) xác nhận pipeline chuẩn hóa và đánh giá đúng tuyệt đối, đồng thời chỉ ra nguyên nhân hiệu năng thấp ở baseline 14 kênh là **overfitting** và **subject distribution shift** mạnh (ví dụ `chest_Temp` ở Validation Fold 4 lệch `-3.35` độ lệch chuẩn Train).
@@ -213,6 +216,6 @@ Canonical E1 5-channel GROUP_ID: `20261108T154303Z_474b38f9`. **5/5 folds, 15 Te
 
 - **Giới hạn**: Bộ dữ liệu chỉ gồm 15 subjects trong điều kiện phòng thí nghiệm WESAD; điểm số biến thiên đáng kể giữa các subjects (SD ~`0.17–0.23`); mới có đánh giá đa seed (`42–47`) cho `E3 CNN-GRU` 3-block, các mô hình khác mới chạy 1 seed (`42`).
 - **Kế hoạch cuối kỳ**:
-  1. Hoàn tất **Ablation cảm biến** (`no_eda`, `no_bvp`, `no_acc`) để trả lời RQ4.
-  2. Mở rộng kiểm tra độ ổn định đa seed cho `NativeCNN1D`.
-  3. Hoàn thiện ứng dụng demo tương tác (Streamlit/Gradio) sử dụng trực tiếp [src/evaluation/inference.py](src/evaluation/inference.py).
+  1. Chạy và kiểm chứng ba **wrist-sensor ablations** để trả lời RQ2.
+  2. Hoàn thiện báo cáo RQ3 Common-rate vs Multi-rate/Multi-branch, giữ rõ giới hạn exploratory.
+  3. Mở rộng kiểm tra độ ổn định đa seed cho `NativeCNN1D` và hoàn thiện ứng dụng demo tương tác (Streamlit/Gradio) sử dụng trực tiếp [src/evaluation/inference.py](src/evaluation/inference.py).
