@@ -1,0 +1,56 @@
+{
+  "tag": "20261207_e3_cnn_gru_3seeds",
+  "started_at": "2026-12-07T08:24:11.547286+00:00",
+  "variants": {
+    "full": {
+      "config": "experiments/ablation/rq2_full.yaml",
+      "group_id": "20261207T082411Z_2590ff5f",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "zero_channels": [],
+      "status": "verified",
+      "started_at": "2026-12-07T08:24:11.562814+00:00",
+      "verification_status": "passed",
+      "replay": {
+        "group_id": "20261207T082411Z_2590ff5f",
+        "replayed_folds": 15,
+        "max_test_probability_difference": 0.0,
+        "zero_channels_verified": []
+      },
+      "elapsed_seconds": 1228.6602858999995,
+      "completed_at": "2026-12-07T08:44:40.226521+00:00"
+    },
+    "no_eda": {
+      "config": "experiments/ablation/rq2_no_eda.yaml",
+      "group_id": "20261207T084440Z_fc889cdb",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "zero_channels": [
+        "chest_EDA",
+        "wrist_EDA"
+      ],
+      "status": "verified",
+      "started_at": "2026-12-07T08:44:40.247331+00:00",
+      "verification_status": "passed",
+      "replay": {
+        "group_id": "20261207T084440Z_fc889cdb",
+        "replayed_folds": 15,
+        "max_test_probability_difference": 0.0,
+        "zero_channels_verified": [
+          "chest_EDA",
+          "wrist_EDA"
+        ]
+      },
+      "elapsed_seconds": 351.87404510000124,
+      "completed_at": "2026-12-07T09:11:22.176192+00:00"
+    }
+  },
+  "total_elapsed_seconds": 351.8937133999989,
+  "completed_at": "2026-12-07T09:11:22.181294+00:00"
+}

@@ -50,7 +50,7 @@ def _center_channels(config, scaler_data, channels):
     return window_centering_channels(options, channels)
 
 
-def _apply_standard_preprocessing(windows, channels, scaler_data, use_window_zscore, centered_channels):
+def _apply_standard_preprocessing(windows, channels, scaler_data, use_window_zscore, centered_channels, zero_channels=()):
     arr = np.asarray(windows, dtype=np.float32)
     if arr.ndim == 2:
         arr = arr[None, ...]
@@ -81,6 +81,9 @@ def _apply_standard_preprocessing(windows, channels, scaler_data, use_window_zsc
         ).astype(np.float32)
 
     normalized = ((prepared - mean[None, :, None]) / std[None, :, None]).astype(np.float32)
+    if zero_channels:
+        zero_indices = [channels.index(ch) for ch in zero_channels]
+        normalized[:, zero_indices, :] = 0.0
     return normalized
 
 
@@ -132,6 +135,9 @@ class StressPredictor:
         self.use_window_zscore = _uses_window_zscore(config, scaler_data)
         self.centered_channels = (
             () if self.is_native else _center_channels(config, scaler_data, self.channels)
+        )
+        self.zero_channels = (
+            () if self.is_native else tuple(config.get('preprocessing', {}).get('zero_channels') or ())
         )
 
     @classmethod
@@ -191,6 +197,7 @@ class StressPredictor:
                 prepared = _apply_standard_preprocessing(
                     inputs, self.channels, self.scaler_data,
                     self.use_window_zscore, self.centered_channels,
+                    self.zero_channels,
                 )
             total = prepared.shape[0]
             prob_chunks = []

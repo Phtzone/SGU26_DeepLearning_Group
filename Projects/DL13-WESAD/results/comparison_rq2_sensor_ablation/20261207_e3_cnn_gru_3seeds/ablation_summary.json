@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-12-07T09:11:23.950632+00:00",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cuda",
+  "summary": [
+    {
+      "variant": "full",
+      "display_name": "Đầy đủ 14 kênh (Full)",
+      "dropped_channels": "— (0 kênh)",
+      "active_channels": 14,
+      "group_id": "20261207T082411Z_2590ff5f",
+      "n_seeds": 3,
+      "subject_macro_f1_mean": 0.41344745606958927,
+      "subject_macro_f1_seed_sd": 0.028684818132721602,
+      "subject_macro_f1_subj_sd": 0.15975519546612088,
+      "delta_macro_f1": 0.0,
+      "delta_macro_f1_sd": 0.0,
+      "subject_stress_recall_mean": 0.47659509328086824,
+      "subject_stress_recall_seed_sd": 0.08029479513280127,
+      "delta_stress_recall": 0.0,
+      "subject_balanced_accuracy_mean": 0.4857405614397862,
+      "subject_accuracy_mean": 0.5517761205441972,
+      "pooled_oof_macro_f1_mean": 0.4839277062101104,
+      "pooled_oof_accuracy_mean": 0.5515463917525772,
+      "pooled_f1_baseline_mean": 0.6853385950954242,
+      "pooled_f1_stress_mean": 0.5103459937234253,
+      "pooled_f1_amusement_mean": 0.25609852981148157,
+      "wins": 0,
+      "ties": 15,
+      "losses": 0,
+      "verification": "passed",
+      "max_replay_diff": 0.0
+    },
+    {
+      "variant": "no_eda",
+      "display_name": "Bỏ EDA (no_eda)",
+      "dropped_channels": "chest_EDA, wrist_EDA (2)",
+      "active_channels": 12,
+      "group_id": "20261207T084440Z_fc889cdb",
+      "n_seeds": 3,
+      "subject_macro_f1_mean": 0.47151427466760915,
+      "subject_macro_f1_seed_sd": 0.04364990938031648,
+      "subject_macro_f1_subj_sd": 0.18499064968933807,
+      "delta_macro_f1": 0.0580668185980199,
+      "delta_macro_f1_sd": 0.24501289082754715,
+      "subject_stress_recall_mean": 0.5477547997460864,
+      "subject_stress_recall_seed_sd": 0.022602060949318388,
+      "delta_stress_recall": 0.0711597064652181,
+      "subject_balanced_accuracy_mean": 0.5385593229759457,
+      "subject_accuracy_mean": 0.577437380042935,
+      "pooled_oof_macro_f1_mean": 0.531426721535526,
+      "pooled_oof_accuracy_mean": 0.577788191190253,
+      "pooled_f1_baseline_mean": 0.6872319730959472,
+      "pooled_f1_stress_mean": 0.5864325717117994,
+      "pooled_f1_amusement_mean": 0.3206156197988314,
+      "wins": 8,
+      "ties": 0,
+      "losses": 7,
+      "verification": "passed",
+      "max_replay_diff": 0.0
+    }
+  ],
+  "replays": {
+    "full": {
+      "group_id": "20261207T082411Z_2590ff5f",
+      "replayed_folds": 15,
+      "max_test_probability_difference": 0.0,
+      "zero_channels_verified": []
+    },
+    "no_eda": {
+      "group_id": "20261207T084440Z_fc889cdb",
+      "replayed_folds": 15,
+      "max_test_probability_difference": 0.0,
+      "zero_channels_verified": [
+        "chest_EDA",
+        "wrist_EDA"
+      ]
+    }
+  }
+}

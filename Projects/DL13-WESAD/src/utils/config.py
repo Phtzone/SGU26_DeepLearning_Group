@@ -115,8 +115,16 @@ def load_config(path=None):
         from src.data.normalization import window_centering_channels
 
         preprocessing = config['preprocessing']
-        if not isinstance(preprocessing, dict) or set(preprocessing) - {'window_centering', 'window_zscore', 'mode'}:
+        if not isinstance(preprocessing, dict) or set(preprocessing) - {'window_centering', 'window_zscore', 'mode', 'zero_channels'}:
             raise ValueError('Invalid preprocessing options.')
+        zero_channels = preprocessing.get('zero_channels')
+        if zero_channels is not None:
+            channels = list(data.get('channels', ()))
+            if (source != 'common_rate' or not isinstance(zero_channels, list)
+                    or not all(isinstance(ch, str) and ch in channels for ch in zero_channels)
+                    or len(set(zero_channels)) != len(zero_channels)
+                    or len(zero_channels) >= len(channels)):
+                raise ValueError('preprocessing.zero_channels must be a list of distinct valid Common-rate channels leaving at least one active channel.')
         window_centering_channels(preprocessing.get('window_centering'), data.get('channels', ()) if source == 'common_rate' else ())
         if 'mode' in preprocessing and (
                 preprocessing != {'mode': 'window_zscore'} or model_name != 'cnn_gru'

@@ -10,7 +10,7 @@ from src.utils.tracking import read_json
 
 
 class WindowDataset(Dataset):
-    def __init__(self, cache, subjects, scaler=None, *, window_centering=None):
+    def __init__(self, cache, subjects, scaler=None, *, window_centering=None, zero_channels=None):
         self.subjects = list(subjects)
         self.scaler = scaler
         self.arrays, self.rows, self.indices, self.cache_keys = {}, [], [], {}
@@ -28,6 +28,11 @@ class WindowDataset(Dataset):
             self.input_channels = len(channel_indices)
         centered_channels = window_centering_channels(window_centering, selected_channels)
         self.center_indices = [selected_channels.index(channel) for channel in centered_channels]
+        self.zero_channels = tuple(zero_channels or ())
+        unknown_zero = [channel for channel in self.zero_channels if channel not in selected_channels]
+        if unknown_zero:
+            raise ValueError(f'Unknown zero_channels for dataset: {unknown_zero}')
+        self.zero_indices = [selected_channels.index(channel) for channel in self.zero_channels]
         self.window_zscore_channels = ()
         self.window_centering = ({'enabled': True, 'method': 'median', 'channels': list(centered_channels)}
                                  if centered_channels else None)
@@ -91,17 +96,22 @@ class WindowDataset(Dataset):
         x = self.prepared_window(subject, offset)
         if self.scaler is not None:
             x = self.scaler.transform(x)
+        if self.zero_indices:
+            x = np.array(x, copy=True, order='C')
+            x[self.zero_indices, :] = 0.0
         return torch.from_numpy(x), int(self.labels[index]), index
 
 
 def make_window_dataset(cache, subjects, config):
     preprocessing = config.get('preprocessing', {})
     window_centering = preprocessing.get('window_centering')
+    zero_channels = preprocessing.get('zero_channels')
     if preprocessing.get('window_zscore', False) or preprocessing.get('mode') == 'window_zscore':
         from src.data.window_preprocessing import PreprocessedWindowDataset
 
         return PreprocessedWindowDataset(
             cache, subjects, config['data']['channels'], 'window_zscore',
             window_centering=window_centering,
+            zero_channels=zero_channels,
         )
-    return WindowDataset(cache, subjects, window_centering=window_centering)
+    return WindowDataset(cache, subjects, window_centering=window_centering, zero_channels=zero_channels)

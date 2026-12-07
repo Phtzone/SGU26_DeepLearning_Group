@@ -33,8 +33,8 @@ def window_zscore(window, channels):
 
 
 class PreprocessedWindowDataset(WindowDataset):
-    def __init__(self, cache, subjects, channels, mode, *, window_centering=None):
-        super().__init__(cache, subjects, window_centering=window_centering)
+    def __init__(self, cache, subjects, channels, mode, *, window_centering=None, zero_channels=None):
+        super().__init__(cache, subjects, window_centering=window_centering, zero_channels=zero_channels)
         if not self.timeline or mode not in ('control','window_zscore'):
             raise ValueError('Expected common-rate timelines and supported preprocessing mode.')
         self.channels,self.mode=list(channels),mode
