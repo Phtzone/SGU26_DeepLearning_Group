@@ -10,6 +10,7 @@ from src.data.normalization import ChannelScaler
 from src.evaluation.inference import _apply_standard_preprocessing
 from src.models import build_model
 from src.utils.config import ROOT, load_config
+from scripts.report_rq2_ablation import paired_subject_bootstrap_ci
 
 
 def _base_rq2_config(zero_channels=None):
@@ -35,6 +36,15 @@ def test_rq2_configs_load_and_preserve_parameter_count():
         assert cfg['preprocessing'].get('zero_channels', []) == zero_list
         model = build_model(cfg, 14)
         assert sum(p.numel() for p in model.parameters() if p.requires_grad) == 80227
+
+
+def test_paired_subject_bootstrap_ci_is_reproducible_and_contains_mean():
+    differences = np.asarray([-0.10, -0.02, 0.03, 0.08, 0.12])
+    first = paired_subject_bootstrap_ci(differences, resamples=2000, seed=7)
+    second = paired_subject_bootstrap_ci(differences, resamples=2000, seed=7)
+
+    assert first == second
+    assert first[0] <= differences.mean() <= first[1]
 
 
 @pytest.mark.parametrize('bad', [

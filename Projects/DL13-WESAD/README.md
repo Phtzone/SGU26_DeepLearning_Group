@@ -11,10 +11,10 @@ Dự án xây dựng quy trình học sâu bằng **PyTorch** để phân loại
 
 ### Các câu hỏi nghiên cứu
 - **RQ1 (So sánh kiến trúc)**: `CNN-1D`, `GRU` và `CNN-GRU` khác nhau thế nào khi phân loại ba trạng thái trên đầy đủ 14 kênh WESAD theo cùng giao thức đánh giá theo người?
-- **RQ2 (Ablation cảm biến)**: Việc loại bỏ từng nhóm tín hiệu cảm biến ảnh hưởng thế nào đến hiệu quả phân loại? Kế hoạch hiện tại loại bỏ riêng các nhóm **cổ tay** EDA, BVP và ACC, giữ nguyên các kênh ngực.
+- **RQ2 (Ablation cảm biến)**: Khi vô hiệu hóa các nhóm tín hiệu định trước (ECG+BVP, ACC, toàn bộ tín hiệu cổ tay hoặc toàn bộ tín hiệu ngực), hiệu năng phân loại thay đổi thế nào so với đầu vào đầy đủ? Biến thể `no_eda` bổ sung vô hiệu hóa EDA ở cả ngực và cổ tay.
 - **RQ3 (Biểu diễn Common-rate và Multi-rate/Multi-branch)**: Hai chiến lược khác nhau thế nào về hiệu quả phân loại và chi phí tính toán trên WESAD?
 
-Chỉ số chính là subject-mean Macro-F1; Stress recall là chỉ số bổ sung. Với RQ2 và RQ3, các biến thể được đối chiếu với CNN-GRU đầy đủ kênh. RQ1 đã có so sánh matched-preprocessing qua sáu training seeds. RQ3 đã có đối chứng Common-rate/Native-rate và benchmark chi phí trên cùng GPU; kết quả Test hiện tại vẫn mang tính exploratory vì cùng 15 subjects đã được xem.
+Chỉ số chính là subject-mean Macro-F1; Stress recall là chỉ số bổ sung. Với RQ2 và RQ3, các biến thể được đối chiếu với CNN-GRU đầy đủ kênh. RQ1 đã có so sánh matched-preprocessing qua sáu training seeds. RQ2 sử dụng 3 training seeds × 5 subject-wise folds trên cùng 15 người; đây là kiểm tra độ nhạy khởi tạo sơ bộ, không phải 15 cohort độc lập. Các lượt Test hiện tại vẫn mang tính exploratory vì cùng 15 subjects đã được xem.
 
 ### Tổng hợp kết quả Benchmark 14 kênh (2.134 cửa sổ hợp lệ, 15 subjects)
 
@@ -31,14 +31,13 @@ Chỉ số chính là **Test subject-mean Macro-F1** (tính Macro-F1 riêng từ
 | **E3 CNN-GRU (Seed Sensitivity)** | 64 Hz, Window Z-score + Train Z-score | 42–47 (6 seeds) | `0.4143 ± 0.0202` *(SD giữa 6 seeds)* | Hoàn tất 30 folds (25 folds mới) · [README](experiments/e3_cnn_gru_seed_sensitivity/README.md) |
 | **E3 CNN-GRU (2-block)** | 64 Hz, Window Z-score + Train Z-score | 42 | `0.4224 ± 0.1995` | Hoàn tất 5/5 fold · [So sánh](results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T133456Z_2f89e94f/comparison.md) |
 | **Native-rate CNN-1D (4 nhánh)** | Tần số gốc (700/32/64/4 Hz), Window Z-score + Train Z-score | 42 | **`0.4972 ± 0.2098`** | Hoàn tất 5/5 fold · [README](experiments/native_rate_cnn1d_window_zscore_grouped5fold_v1/README.md) |
-| **RQ2 wrist EDA ablation** | `wrist_EDA = 0` sau chuẩn hóa; giữ nguyên 14 kênh vào | 42 | *Chưa chạy* | [Protocol](experiments/ablation/README.md) · [Config](experiments/ablation/no_eda.yaml) |
-| **RQ2 wrist BVP ablation** | `wrist_BVP = 0` sau chuẩn hóa; giữ nguyên 14 kênh vào | 42 | *Chưa chạy* | [Protocol](experiments/ablation/README.md) · [Config](experiments/ablation/no_bvp.yaml) |
-| **RQ2 wrist ACC ablation** | `wrist_ACC_X/Y/Z = 0` sau chuẩn hóa; giữ nguyên 14 kênh vào | 42 | *Chưa chạy* | [Protocol](experiments/ablation/README.md) · [Config](experiments/ablation/no_acc.yaml) |
+| **RQ2 sensor ablations (E3 CNN-GRU)** | Zero-channel sau chuẩn hóa; Common-rate 64 Hz | 42–44 (3 seeds) | Hoàn tất 6 biến thể, 90/90 fits; tất cả đã xác minh và replay chính xác | [Protocol](experiments/ablation/README.md) · [Báo cáo](results/comparison_rq2_sensor_ablation/20261209_gtx1660s_cuda_e3_3seeds/ablation_report.md) |
 
 **Nhận định chính từ kiểm toán & đối chứng**:
 - Kiểm toán hậu thực nghiệm ([AUDIT_REPORT.md](docs/audits/common_rate64_cnn1d_grouped5fold_v1/AUDIT_REPORT.md)) xác nhận pipeline chuẩn hóa và đánh giá đúng tuyệt đối, đồng thời chỉ ra nguyên nhân hiệu năng thấp ở baseline 14 kênh là **overfitting** và **subject distribution shift** mạnh (ví dụ `chest_Temp` ở Validation Fold 4 lệch `-3.35` độ lệch chuẩn Train).
 - Áp dụng **Window Z-score** trên 10 kênh dao động giúp tăng đồng loạt cả `GRU` (`+0.0703`) và `CNN-1D` (`+0.0562` so với control hiện hành); kết hợp **CNN-GRU** tăng tiếp lên `0.4178–0.4224` và ổn định qua 6 seeds (`0.4143 ± 0.0202`).
-- Giữ nguyên tần số lấy mẫu gốc bằng **Native-rate CNN-1D** đạt kết quả cao nhất hiện tại (**`0.4972 ± 0.2098`**).
+- Trong benchmark kiến trúc/biểu diễn RQ1–RQ3, **Native-rate CNN-1D** đạt `0.4972 ± 0.2098`; kết quả `wrist_only` cao hơn trong RQ2 là một ablation exploratory, cần diễn giải riêng theo giao thức và giới hạn cohort.
+- Trong RQ2 matched-run, `wrist_only` đạt `0.5263 ± 0.0396` Macro-F1 (Δ `+0.0879`, CI bootstrap ghép cặp 95% `[+0.0266, +0.1529]`; thắng 12/15 người), còn `no_acc` giảm `0.0768` (CI `[-0.1314, -0.0320]`). CI của `no_eda`, `no_cardio` và `chest_only` chứa 0. Đây là kết quả mô tả trên cùng cohort WESAD, chưa phải xác nhận độc lập; zero-channel cũng không đo chi phí tính toán.
 
 ---
 
@@ -214,8 +213,8 @@ Canonical E1 5-channel GROUP_ID: `20261108T154303Z_474b38f9`. **5/5 folds, 15 Te
 
 ## 10. Giới hạn hiện tại & Kế hoạch giai đoạn cuối kỳ
 
-- **Giới hạn**: Bộ dữ liệu chỉ gồm 15 subjects trong điều kiện phòng thí nghiệm WESAD; điểm số biến thiên đáng kể giữa các subjects (SD ~`0.17–0.23`); mới có đánh giá đa seed (`42–47`) cho `E3 CNN-GRU` 3-block, các mô hình khác mới chạy 1 seed (`42`).
+- **Giới hạn**: Bộ dữ liệu chỉ gồm 15 subjects trong điều kiện phòng thí nghiệm WESAD; điểm số biến thiên đáng kể giữa các subjects (SD ~`0.17–0.23`). RQ2 dùng ba seed để mô tả độ nhạy khởi tạo; cần cohort độc lập để xác nhận khả năng tổng quát hóa.
 - **Kế hoạch cuối kỳ**:
-  1. Chạy và kiểm chứng ba **wrist-sensor ablations** để trả lời RQ2.
-  2. Hoàn thiện báo cáo RQ3 Common-rate vs Multi-rate/Multi-branch, giữ rõ giới hạn exploratory.
-  3. Mở rộng kiểm tra độ ổn định đa seed cho `NativeCNN1D` và hoàn thiện ứng dụng demo tương tác (Streamlit/Gradio) sử dụng trực tiếp [src/evaluation/inference.py](src/evaluation/inference.py).
+  1. Hoàn thiện báo cáo RQ3 Common-rate vs Multi-rate/Multi-branch, giữ rõ giới hạn exploratory.
+  2. Mở rộng kiểm tra độ ổn định đa seed cho `NativeCNN1D` và hoàn thiện ứng dụng demo tương tác (Streamlit/Gradio) sử dụng trực tiếp [src/evaluation/inference.py](src/evaluation/inference.py).
+  3. Xác nhận các kết quả RQ2 trên cohort độc lập trước khi đưa ra kết luận về khả năng tổng quát hóa.

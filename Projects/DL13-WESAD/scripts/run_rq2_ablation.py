@@ -1,6 +1,7 @@
-"""Run the 6 RQ2 sensor-ablation experiments (full + 5 zero-channel variants) with full verification."""
+"""Run the six RQ2 sensor ablations with full verification."""
 import argparse
 import os
+import platform
 import time
 import torch
 
@@ -20,12 +21,30 @@ VARIANTS = [
 ]
 
 
+def runtime_info(config):
+    requested = config['runtime'].get('device', 'auto')
+    if requested == 'cuda' or (requested == 'auto' and torch.cuda.is_available()):
+        device = 'cuda'
+        device_name = torch.cuda.get_device_name(0)
+    else:
+        device = 'cpu'
+        device_name = platform.processor() or platform.machine()
+    return {
+        'device': device,
+        'device_name': device_name,
+        'torch_version': torch.__version__,
+        'cuda_version': torch.version.cuda,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tag', default='20261207_e3_cnn_gru_3seeds')
     parser.add_argument('--seeds', type=int, nargs='+', help='Optional override list of seeds.')
     parser.add_argument('--variants', nargs='+', choices=[k for k, _ in VARIANTS],
                         help='Subset of variants to run (default: all 6).')
+    parser.add_argument('--device', choices=['auto', 'cpu', 'cuda'],
+                        help='Override the configured device for every selected variant.')
     args = parser.parse_args()
 
     selected_variants = [v for v in VARIANTS if not args.variants or v[0] in args.variants]
@@ -51,12 +70,17 @@ def main():
         config = load_config(yaml_path)
         if args.seeds:
             config['training']['seeds'] = list(args.seeds)
+        if args.device:
+            config['runtime']['device'] = args.device
+        environment = runtime_info(config)
         resume = bool(existing and existing.get('group_id'))
         gid = existing['group_id'] if resume else identifier()
         state['variants'][key] = {
             'config': yaml_path,
             'group_id': gid,
             'seeds': config['training']['seeds'],
+            'requested_device': config['runtime'].get('device', 'auto'),
+            'environment': environment,
             'zero_channels': config['preprocessing'].get('zero_channels', []),
             'status': 'running',
             'started_at': existing.get('started_at', now()) if existing else now(),

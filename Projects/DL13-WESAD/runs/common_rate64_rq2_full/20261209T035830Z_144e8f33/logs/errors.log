@@ -1,0 +1,17 @@
+2026-12-09T03:59:29.651262+00:00
+Traceback (most recent call last):
+  File "C:\Uni\SGU26_DeepLearning_Group\Projects\DL13-WESAD\scripts\run_grouped_cv.py", line 217, in run
+    completed.append(train_fold(group / f'seed_{seed}' / f'fold_{fold["fold_id"]:02d}', cache, fold, seed,
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                config, digest(split), resume=resume, group_id=group_id,
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                total_folds=len(split['folds']), native_manifest=native_manifest))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Uni\SGU26_DeepLearning_Group\Projects\DL13-WESAD\src\training\trainer.py", line 214, in train_fold
+    save_checkpoint(last_path, state)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Uni\SGU26_DeepLearning_Group\Projects\DL13-WESAD\src\training\checkpoint.py", line 16, in save_checkpoint
+    os.replace(temporary, path)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Uni\\SGU26_DeepLearning_Group\\Projects\\DL13-WESAD\\runs\\common_rate64_rq2_full\\20261209T035830Z_144e8f33\\seed_42\\fold_01\\checkpoints\\last.pt.a3cba71893674f589941e9a4b0f23367.tmp' -> 'C:\\Uni\\SGU26_DeepLearning_Group\\Projects\\DL13-WESAD\\runs\\common_rate64_rq2_full\\20261209T035830Z_144e8f33\\seed_42\\fold_01\\checkpoints\\last.pt'
+

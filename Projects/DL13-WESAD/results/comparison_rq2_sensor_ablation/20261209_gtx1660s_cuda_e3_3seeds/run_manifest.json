@@ -1,0 +1,234 @@
+{
+  "tag": "20261209_gtx1660s_cuda_e3_3seeds",
+  "started_at": "2026-12-09T03:58:30.329042+00:00",
+  "variants": {
+    "full": {
+      "config": "experiments/ablation/rq2_full.yaml",
+      "group_id": "20261209T035830Z_144e8f33",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "requested_device": "cuda",
+      "environment": {
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce GTX 1660 SUPER",
+        "torch_version": "2.10.0+cu128",
+        "cuda_version": "12.8"
+      },
+      "zero_channels": [],
+      "status": "verified",
+      "started_at": "2026-12-09T03:58:30.340126+00:00",
+      "verification_status": "passed",
+      "replay": {
+        "group_id": "20261209T035830Z_144e8f33",
+        "replayed_folds": 15,
+        "max_test_probability_difference": 0.0,
+        "zero_channels_verified": []
+      },
+      "elapsed_seconds": 1388.0398804000001,
+      "completed_at": "2026-12-09T04:32:17.636618+00:00"
+    },
+    "no_eda": {
+      "config": "experiments/ablation/rq2_no_eda.yaml",
+      "group_id": "20261209T043217Z_3746fb77",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "requested_device": "cuda",
+      "environment": {
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce GTX 1660 SUPER",
+        "torch_version": "2.10.0+cu128",
+        "cuda_version": "12.8"
+      },
+      "zero_channels": [
+        "chest_EDA",
+        "wrist_EDA"
+      ],
+      "status": "verified",
+      "started_at": "2026-12-09T04:32:17.649973+00:00",
+      "verification_status": "passed",
+      "replay": {
+        "group_id": "20261209T043217Z_3746fb77",
+        "replayed_folds": 15,
+        "max_test_probability_difference": 0.0,
+        "zero_channels_verified": [
+          "chest_EDA",
+          "wrist_EDA"
+        ]
+      },
+      "elapsed_seconds": 2453.9777158000006,
+      "completed_at": "2026-12-09T05:13:11.633884+00:00"
+    },
+    "no_cardio": {
+      "config": "experiments/ablation/rq2_no_cardio.yaml",
+      "group_id": "20261209T051311Z_b7500b9d",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "requested_device": "cuda",
+      "environment": {
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce GTX 1660 SUPER",
+        "torch_version": "2.10.0+cu128",
+        "cuda_version": "12.8"
+      },
+      "zero_channels": [
+        "chest_ECG",
+        "wrist_BVP"
+      ],
+      "status": "verified",
+      "started_at": "2026-12-09T05:13:11.654555+00:00",
+      "verification_status": "passed",
+      "replay": {
+        "group_id": "20261209T051311Z_b7500b9d",
+        "replayed_folds": 15,
+        "max_test_probability_difference": 0.0,
+        "zero_channels_verified": [
+          "chest_ECG",
+          "wrist_BVP"
+        ]
+      },
+      "elapsed_seconds": 2417.0173011999996,
+      "completed_at": "2026-12-09T05:53:28.677337+00:00"
+    },
+    "no_acc": {
+      "config": "experiments/ablation/rq2_no_acc.yaml",
+      "group_id": "20261209T055328Z_63e7f5f2",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "requested_device": "cuda",
+      "environment": {
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce GTX 1660 SUPER",
+        "torch_version": "2.10.0+cu128",
+        "cuda_version": "12.8"
+      },
+      "zero_channels": [
+        "chest_ACC_X",
+        "chest_ACC_Y",
+        "chest_ACC_Z",
+        "wrist_ACC_X",
+        "wrist_ACC_Y",
+        "wrist_ACC_Z"
+      ],
+      "status": "verified",
+      "started_at": "2026-12-09T05:53:28.701094+00:00",
+      "verification_status": "passed",
+      "replay": {
+        "group_id": "20261209T055328Z_63e7f5f2",
+        "replayed_folds": 15,
+        "max_test_probability_difference": 0.0,
+        "zero_channels_verified": [
+          "chest_ACC_X",
+          "chest_ACC_Y",
+          "chest_ACC_Z",
+          "wrist_ACC_X",
+          "wrist_ACC_Y",
+          "wrist_ACC_Z"
+        ]
+      },
+      "elapsed_seconds": 2139.3279091999993,
+      "completed_at": "2026-12-09T06:29:08.034969+00:00"
+    },
+    "wrist_only": {
+      "config": "experiments/ablation/rq2_wrist_only.yaml",
+      "group_id": "20261209T062908Z_f978a898",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "requested_device": "cuda",
+      "environment": {
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce GTX 1660 SUPER",
+        "torch_version": "2.10.0+cu128",
+        "cuda_version": "12.8"
+      },
+      "zero_channels": [
+        "chest_ACC_X",
+        "chest_ACC_Y",
+        "chest_ACC_Z",
+        "chest_ECG",
+        "chest_EMG",
+        "chest_EDA",
+        "chest_Temp",
+        "chest_Resp"
+      ],
+      "status": "verified",
+      "started_at": "2026-12-09T06:29:08.055828+00:00",
+      "verification_status": "passed",
+      "replay": {
+        "group_id": "20261209T062908Z_f978a898",
+        "replayed_folds": 15,
+        "max_test_probability_difference": 0.0,
+        "zero_channels_verified": [
+          "chest_ACC_X",
+          "chest_ACC_Y",
+          "chest_ACC_Z",
+          "chest_ECG",
+          "chest_EMG",
+          "chest_EDA",
+          "chest_Temp",
+          "chest_Resp"
+        ]
+      },
+      "elapsed_seconds": 3186.8329495999988,
+      "completed_at": "2026-12-09T07:22:14.893441+00:00"
+    },
+    "chest_only": {
+      "config": "experiments/ablation/rq2_chest_only.yaml",
+      "group_id": "20261209T072214Z_71e2d6da",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "requested_device": "cuda",
+      "environment": {
+        "device": "cuda",
+        "device_name": "NVIDIA GeForce GTX 1660 SUPER",
+        "torch_version": "2.10.0+cu128",
+        "cuda_version": "12.8"
+      },
+      "zero_channels": [
+        "wrist_ACC_X",
+        "wrist_ACC_Y",
+        "wrist_ACC_Z",
+        "wrist_BVP",
+        "wrist_EDA",
+        "wrist_TEMP"
+      ],
+      "status": "verified",
+      "started_at": "2026-12-09T07:22:14.919493+00:00",
+      "verification_status": "passed",
+      "replay": {
+        "group_id": "20261209T072214Z_71e2d6da",
+        "replayed_folds": 15,
+        "max_test_probability_difference": 0.0,
+        "zero_channels_verified": [
+          "wrist_ACC_X",
+          "wrist_ACC_Y",
+          "wrist_ACC_Z",
+          "wrist_BVP",
+          "wrist_EDA",
+          "wrist_TEMP"
+        ]
+      },
+      "elapsed_seconds": 1751.8723461999998,
+      "completed_at": "2026-12-09T07:51:26.797209+00:00"
+    }
+  },
+  "total_elapsed_seconds": 13337.2240728,
+  "completed_at": "2026-12-09T07:51:26.802338+00:00"
+}

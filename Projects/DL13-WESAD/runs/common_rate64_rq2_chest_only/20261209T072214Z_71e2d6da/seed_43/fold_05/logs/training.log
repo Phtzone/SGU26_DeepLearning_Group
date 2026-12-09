@@ -1,0 +1,87 @@
+2026-12-09T07:41:43.677906+00:00 [FOLD_START] {'run_id': '20261209T074143Z_419775f9', 'attempt_id': '20261209T074143Z_dca94caa', 'fold_id': 5, 'seed': 43, 'device': 'cuda'}
+2026-12-09T07:41:45.183865+00:00 [PREPROCESSING] {'train_subjects': ['S8', 'S17', 'S15', 'S7', 'S4', 'S11', 'S5', 'S6', 'S14'], 'validation_subjects': ['S10', 'S16', 'S9'], 'test_subjects': ['S2', 'S3', 'S13'], 'window_counts': {'train': 1286, 'validation': 431, 'test': 417}, 'window_zscore_channels': ['chest_ACC_X', 'chest_ACC_Y', 'chest_ACC_Z', 'chest_ECG', 'chest_EMG', 'chest_Resp', 'wrist_ACC_X', 'wrist_ACC_Y', 'wrist_ACC_Z', 'wrist_BVP']}
+2026-12-09T07:41:45.239850+00:00 [MODEL] {'parameters': 80227}
+RUN HEADER {'run_id': '20261209T074143Z_419775f9', 'fold_id': 5, 'training_seed': 43, 'window_counts': {'train': 1286, 'validation': 431, 'test': 417}, 'trainable_parameters': 80227, 'device': 'cuda'}
+2026-12-09T07:41:45.299225+00:00 [EPOCH_START] {'epoch': 1, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=1 train_accuracy=0.5334370139968896 val_accuracy=0.5661252900232019 train_eval_loss=1.0125015007207294 val_loss=1.0263062734480164 train_macro_f1=0.47838647428980846 val_macro_f1=0.42351505563465697 train_balanced_accuracy=0.48317874461149973 val_balanced_accuracy=0.4748255395450882
+2026-12-09T07:41:49.861490+00:00 [VALIDATION_COMPLETED] {'epoch': 1, 'val_macro_f1': 0.42351505563465697, 'val_loss': 1.0263062734480164}
+2026-12-09T07:41:49.862239+00:00 [CHECKPOINT_SAVED] {'epoch': 1, 'best': True}
+2026-12-09T07:41:49.863122+00:00 [EPOCH_END] {'epoch': 1, 'train_online_loss': 1.0704258078856044, 'val_macro_f1': 0.42351505563465697, 'best_epoch': 1}
+2026-12-09T07:41:49.863923+00:00 [EPOCH_START] {'epoch': 2, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=2 train_accuracy=0.5707620528771384 val_accuracy=0.4756380510440835 train_eval_loss=0.9518358165937054 val_loss=1.1011845189483882 train_macro_f1=0.530114043576248 val_macro_f1=0.38498321660198603 train_balanced_accuracy=0.5466126741188693 val_balanced_accuracy=0.46157320203121727
+2026-12-09T07:41:53.293926+00:00 [VALIDATION_COMPLETED] {'epoch': 2, 'val_macro_f1': 0.38498321660198603, 'val_loss': 1.1011845189483882}
+2026-12-09T07:41:53.294495+00:00 [CHECKPOINT_SAVED] {'epoch': 2, 'best': False}
+2026-12-09T07:41:53.294994+00:00 [EPOCH_END] {'epoch': 2, 'train_online_loss': 1.0118362708965405, 'val_macro_f1': 0.38498321660198603, 'best_epoch': 1}
+2026-12-09T07:41:53.295496+00:00 [EPOCH_START] {'epoch': 3, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=3 train_accuracy=0.5933125972006221 val_accuracy=0.4176334106728538 train_eval_loss=0.8780021976868272 val_loss=1.1341454970405833 train_macro_f1=0.5544603595639949 val_macro_f1=0.3741215305016799 train_balanced_accuracy=0.5876713042741427 val_balanced_accuracy=0.4063085934974418
+2026-12-09T07:41:56.521900+00:00 [VALIDATION_COMPLETED] {'epoch': 3, 'val_macro_f1': 0.3741215305016799, 'val_loss': 1.1341454970405833}
+2026-12-09T07:41:56.522565+00:00 [CHECKPOINT_SAVED] {'epoch': 3, 'best': False}
+2026-12-09T07:41:56.534731+00:00 [EPOCH_END] {'epoch': 3, 'train_online_loss': 0.9640695185252995, 'val_macro_f1': 0.3741215305016799, 'best_epoch': 1}
+2026-12-09T07:41:56.535591+00:00 [EPOCH_START] {'epoch': 4, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=4 train_accuracy=0.6625194401244168 val_accuracy=0.46635730858468677 train_eval_loss=0.7521194721853791 val_loss=1.1277383473330966 train_macro_f1=0.6414247637388205 val_macro_f1=0.4149092687815918 train_balanced_accuracy=0.6822662415138199 val_balanced_accuracy=0.4499132906036325
+2026-12-09T07:41:59.158540+00:00 [VALIDATION_COMPLETED] {'epoch': 4, 'val_macro_f1': 0.4149092687815918, 'val_loss': 1.1277383473330966}
+2026-12-09T07:41:59.159244+00:00 [CHECKPOINT_SAVED] {'epoch': 4, 'best': False}
+2026-12-09T07:41:59.159941+00:00 [EPOCH_END] {'epoch': 4, 'train_online_loss': 0.8726619424526814, 'val_macro_f1': 0.4149092687815918, 'best_epoch': 1}
+2026-12-09T07:41:59.160712+00:00 [EPOCH_START] {'epoch': 5, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=5 train_accuracy=0.7674961119751167 val_accuracy=0.4431554524361949 train_eval_loss=0.5427672142354569 val_loss=1.4390280479172737 train_macro_f1=0.7479145222988647 val_macro_f1=0.405021303155554 train_balanced_accuracy=0.78217304292997 val_balanced_accuracy=0.4268377195692164
+2026-12-09T07:42:02.619442+00:00 [VALIDATION_COMPLETED] {'epoch': 5, 'val_macro_f1': 0.405021303155554, 'val_loss': 1.4390280479172737}
+2026-12-09T07:42:02.622069+00:00 [CHECKPOINT_SAVED] {'epoch': 5, 'best': False}
+2026-12-09T07:42:02.622665+00:00 [EPOCH_END] {'epoch': 5, 'train_online_loss': 0.7437704988408115, 'val_macro_f1': 0.405021303155554, 'best_epoch': 1}
+2026-12-09T07:42:02.623272+00:00 [EPOCH_START] {'epoch': 6, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=6 train_accuracy=0.8164852255054432 val_accuracy=0.45707656612529 train_eval_loss=0.5388581326266794 val_loss=1.8292745669559922 train_macro_f1=0.7608722776367552 val_macro_f1=0.38852727216519334 train_balanced_accuracy=0.7610758785572932 val_balanced_accuracy=0.4260168418814287
+2026-12-09T07:42:05.192252+00:00 [VALIDATION_COMPLETED] {'epoch': 6, 'val_macro_f1': 0.38852727216519334, 'val_loss': 1.8292745669559922}
+2026-12-09T07:42:05.192867+00:00 [CHECKPOINT_SAVED] {'epoch': 6, 'best': False}
+2026-12-09T07:42:05.193630+00:00 [EPOCH_END] {'epoch': 6, 'train_online_loss': 0.607745745078718, 'val_macro_f1': 0.38852727216519334, 'best_epoch': 1}
+2026-12-09T07:42:05.194323+00:00 [EPOCH_START] {'epoch': 7, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=7 train_accuracy=0.8164852255054432 val_accuracy=0.4709976798143852 train_eval_loss=0.38803734026253806 val_loss=1.9635086215364224 train_macro_f1=0.7975632581147701 val_macro_f1=0.4461966604823748 train_balanced_accuracy=0.84391610242027 val_balanced_accuracy=0.49133456800234104
+2026-12-09T07:42:08.793652+00:00 [VALIDATION_COMPLETED] {'epoch': 7, 'val_macro_f1': 0.4461966604823748, 'val_loss': 1.9635086215364224}
+2026-12-09T07:42:08.794378+00:00 [CHECKPOINT_SAVED] {'epoch': 7, 'best': False}
+2026-12-09T07:42:08.795072+00:00 [EPOCH_END] {'epoch': 7, 'train_online_loss': 0.5230088692384706, 'val_macro_f1': 0.4461966604823748, 'best_epoch': 1}
+2026-12-09T07:42:08.795723+00:00 [EPOCH_START] {'epoch': 8, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=8 train_accuracy=0.8833592534992224 val_accuracy=0.54292343387471 train_eval_loss=0.36914848725987826 val_loss=2.1038948047222195 train_macro_f1=0.8406931859316691 val_macro_f1=0.4349017307632132 train_balanced_accuracy=0.8348643213477636 val_balanced_accuracy=0.4604319234256174
+2026-12-09T07:42:11.189338+00:00 [VALIDATION_COMPLETED] {'epoch': 8, 'val_macro_f1': 0.4349017307632132, 'val_loss': 2.1038948047222195}
+2026-12-09T07:42:11.190039+00:00 [CHECKPOINT_SAVED] {'epoch': 8, 'best': False}
+2026-12-09T07:42:11.190824+00:00 [EPOCH_END] {'epoch': 8, 'train_online_loss': 0.4388042576241345, 'val_macro_f1': 0.4349017307632132, 'best_epoch': 1}
+2026-12-09T07:42:11.191477+00:00 [EPOCH_START] {'epoch': 9, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=9 train_accuracy=0.8841368584758943 val_accuracy=0.4408352668213457 train_eval_loss=0.28668982287076306 val_loss=2.4750580030525464 train_macro_f1=0.8666868656984971 val_macro_f1=0.3880503846317311 train_balanced_accuracy=0.8959085269064994 val_balanced_accuracy=0.4261629140487421
+2026-12-09T07:42:14.335520+00:00 [VALIDATION_COMPLETED] {'epoch': 9, 'val_macro_f1': 0.3880503846317311, 'val_loss': 2.4750580030525464}
+2026-12-09T07:42:14.336062+00:00 [CHECKPOINT_SAVED] {'epoch': 9, 'best': False}
+2026-12-09T07:42:14.336699+00:00 [EPOCH_END] {'epoch': 9, 'train_online_loss': 0.3966477416907062, 'val_macro_f1': 0.3880503846317311, 'best_epoch': 1}
+2026-12-09T07:42:14.337207+00:00 [EPOCH_START] {'epoch': 10, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=10 train_accuracy=0.8996889580093312 val_accuracy=0.505800464037123 train_eval_loss=0.2237808101873408 val_loss=2.263538907078678 train_macro_f1=0.881706661943857 val_macro_f1=0.46680501781182165 train_balanced_accuracy=0.9096815677126558 val_balanced_accuracy=0.4960400074903892
+2026-12-09T07:42:16.960359+00:00 [VALIDATION_COMPLETED] {'epoch': 10, 'val_macro_f1': 0.46680501781182165, 'val_loss': 2.263538907078678}
+2026-12-09T07:42:16.961189+00:00 [CHECKPOINT_SAVED] {'epoch': 10, 'best': False}
+2026-12-09T07:42:16.961827+00:00 [EPOCH_END] {'epoch': 10, 'train_online_loss': 0.35963254428027547, 'val_macro_f1': 0.46680501781182165, 'best_epoch': 1}
+2026-12-09T07:42:16.962574+00:00 [EPOCH_START] {'epoch': 11, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=11 train_accuracy=0.8926905132192846 val_accuracy=0.4733178654292343 train_eval_loss=0.23755795950053113 val_loss=1.9224727809122268 train_macro_f1=0.8763549745297116 val_macro_f1=0.43381487315434025 train_balanced_accuracy=0.9121651295564339 val_balanced_accuracy=0.46448937720096034
+2026-12-09T07:42:20.275294+00:00 [VALIDATION_COMPLETED] {'epoch': 11, 'val_macro_f1': 0.43381487315434025, 'val_loss': 1.9224727809122268}
+2026-12-09T07:42:20.276086+00:00 [CHECKPOINT_SAVED] {'epoch': 11, 'best': False}
+2026-12-09T07:42:20.276845+00:00 [EPOCH_END] {'epoch': 11, 'train_online_loss': 0.3500120211569093, 'val_macro_f1': 0.43381487315434025, 'best_epoch': 1}
+2026-12-09T07:42:20.277496+00:00 [EPOCH_START] {'epoch': 12, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=12 train_accuracy=0.8779160186625194 val_accuracy=0.45707656612529 train_eval_loss=0.2038391106774213 val_loss=2.2795988297006 train_macro_f1=0.8657500973063459 val_macro_f1=0.41373349163462164 train_balanced_accuracy=0.9206757173641608 val_balanced_accuracy=0.4387169787103408
+2026-12-09T07:42:22.651935+00:00 [VALIDATION_COMPLETED] {'epoch': 12, 'val_macro_f1': 0.41373349163462164, 'val_loss': 2.2795988297006}
+2026-12-09T07:42:22.652647+00:00 [CHECKPOINT_SAVED] {'epoch': 12, 'best': False}
+2026-12-09T07:42:22.653476+00:00 [EPOCH_END] {'epoch': 12, 'train_online_loss': 0.2553267382878453, 'val_macro_f1': 0.41373349163462164, 'best_epoch': 1}
+2026-12-09T07:42:22.654211+00:00 [EPOCH_START] {'epoch': 13, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=13 train_accuracy=0.9346811819595645 val_accuracy=0.5197215777262181 train_eval_loss=0.13437063192508727 val_loss=2.1557290979941617 train_macro_f1=0.9242609728879355 val_macro_f1=0.4673013245033113 train_balanced_accuracy=0.9489578196494168 val_balanced_accuracy=0.48225079489599904
+2026-12-09T07:42:25.734696+00:00 [VALIDATION_COMPLETED] {'epoch': 13, 'val_macro_f1': 0.4673013245033113, 'val_loss': 2.1557290979941617}
+2026-12-09T07:42:25.735450+00:00 [CHECKPOINT_SAVED] {'epoch': 13, 'best': False}
+2026-12-09T07:42:25.736789+00:00 [EPOCH_END] {'epoch': 13, 'train_online_loss': 0.21337267613807942, 'val_macro_f1': 0.4673013245033113, 'best_epoch': 1}
+2026-12-09T07:42:25.737774+00:00 [EPOCH_START] {'epoch': 14, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=14 train_accuracy=0.911353032659409 val_accuracy=0.4895591647331787 train_eval_loss=0.16467635132913658 val_loss=2.26323936979446 train_macro_f1=0.8988184184401403 val_macro_f1=0.4598847172456768 train_balanced_accuracy=0.9311215221330111 val_balanced_accuracy=0.4839026076994879
+2026-12-09T07:42:27.825286+00:00 [VALIDATION_COMPLETED] {'epoch': 14, 'val_macro_f1': 0.4598847172456768, 'val_loss': 2.26323936979446}
+2026-12-09T07:42:27.826388+00:00 [CHECKPOINT_SAVED] {'epoch': 14, 'best': False}
+2026-12-09T07:42:27.827230+00:00 [EPOCH_END] {'epoch': 14, 'train_online_loss': 0.22297573233549128, 'val_macro_f1': 0.4598847172456768, 'best_epoch': 1}
+2026-12-09T07:42:27.827841+00:00 [EPOCH_START] {'epoch': 15, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=15 train_accuracy=0.9758942457231726 val_accuracy=0.5336426914153132 train_eval_loss=0.10892115527894852 val_loss=3.0874990985317035 train_macro_f1=0.9686032631182417 val_macro_f1=0.44319551900402004 train_balanced_accuracy=0.9609726460368497 val_balanced_accuracy=0.4615190834905405
+2026-12-09T07:42:31.274026+00:00 [VALIDATION_COMPLETED] {'epoch': 15, 'val_macro_f1': 0.44319551900402004, 'val_loss': 3.0874990985317035}
+2026-12-09T07:42:31.274678+00:00 [CHECKPOINT_SAVED] {'epoch': 15, 'best': False}
+2026-12-09T07:42:31.275273+00:00 [EPOCH_END] {'epoch': 15, 'train_online_loss': 0.18483196549587097, 'val_macro_f1': 0.44319551900402004, 'best_epoch': 1}
+2026-12-09T07:42:31.275978+00:00 [EPOCH_START] {'epoch': 16, 'attempt_id': '20261209T074143Z_dca94caa'}
+EPOCH SUMMARY epoch=16 train_accuracy=0.9199066874027994 val_accuracy=0.505800464037123 train_eval_loss=0.4154548931004664 val_loss=3.1788928942366326 train_macro_f1=0.890005170063764 val_macro_f1=0.42494743163192356 train_balanced_accuracy=0.8762686130336501 val_balanced_accuracy=0.4464061218126933
+2026-12-09T07:42:33.930931+00:00 [VALIDATION_COMPLETED] {'epoch': 16, 'val_macro_f1': 0.42494743163192356, 'val_loss': 3.1788928942366326}
+2026-12-09T07:42:33.931624+00:00 [CHECKPOINT_SAVED] {'epoch': 16, 'best': False}
+2026-12-09T07:42:33.932285+00:00 [EPOCH_END] {'epoch': 16, 'train_online_loss': 0.1861827920441086, 'val_macro_f1': 0.42494743163192356, 'best_epoch': 1}
+2026-12-09T07:42:33.933136+00:00 [EARLY_STOPPING] {'epoch': 16, 'patience': 15}
+2026-12-09T07:42:34.811106+00:00 [TEST_COMPLETED] {'macro_f1': 0.3389573781626762, 'balanced_accuracy': 0.38703527633535684}
+2026-12-09T07:42:34.811754+00:00 [FOLD_END] {'status': 'completed'}

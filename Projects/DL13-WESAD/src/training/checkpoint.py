@@ -1,5 +1,6 @@
 """Atomic trusted local checkpoints. last.pt defines committed epochs."""
 import os
+import time
 import uuid
 import torch
 from pathlib import Path
@@ -13,7 +14,15 @@ def save_checkpoint(path, state):
         torch.save(state, stream)
         stream.flush()
         os.fsync(stream.fileno())
-    os.replace(temporary, path)
+    # Windows file scanners can briefly hold the destination during replacement.
+    for attempt in range(7):
+        try:
+            os.replace(temporary, path)
+            return
+        except PermissionError:
+            if attempt == 6:
+                raise
+            time.sleep(0.1 * (2 ** attempt))
 
 
 def load_checkpoint(path):

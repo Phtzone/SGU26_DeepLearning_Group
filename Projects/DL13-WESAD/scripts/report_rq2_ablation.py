@@ -1,5 +1,6 @@
 """Verify and generate publication-ready RQ2 sensor-ablation report and figures."""
 import argparse
+import copy
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
@@ -33,6 +34,24 @@ VARIANT_META = {
     'wrist_only': ('Chỉ cổ tay (wrist_only)', '8 kênh ngực RespiBAN (8)', 6),
     'chest_only': ('Chỉ ngực (chest_only)', '6 kênh cổ tay E4 (6)', 8),
 }
+
+BOOTSTRAP_RESAMPLES = 10_000
+BOOTSTRAP_SEED = 20261209
+
+
+def paired_subject_bootstrap_ci(values, resamples=BOOTSTRAP_RESAMPLES, seed=BOOTSTRAP_SEED):
+    """Return a percentile CI for a paired mean difference, resampling subjects."""
+    values = np.asarray(values, dtype=np.float64)
+    if values.ndim != 1 or values.size < 2 or not np.isfinite(values).all():
+        raise ValueError('Paired subject differences must be a finite 1D array with at least two subjects.')
+    if resamples < 1:
+        raise ValueError('resamples must be positive.')
+
+    rng = np.random.default_rng(seed)
+    indices = rng.integers(0, values.size, size=(resamples, values.size))
+    bootstrap_means = values[indices].mean(axis=1)
+    low, high = np.quantile(bootstrap_means, [0.025, 0.975])
+    return float(low), float(high)
 
 
 def replay_group_probabilities(group_id):
@@ -152,7 +171,7 @@ def plot_figures(summary_rows, out_dir):
         ax.set_yticklabels(labels, fontsize=9.5, fontweight='semibold')
         ax.invert_yaxis()
         ax.set_xlim(0, max(vals) + 0.16)
-        ax.set_title(title, fontsize=11.5, fontweight='bold', color='#102A43')
+        ax.set_title(title + '\n(error bars: SD giữa seed means)', fontsize=11.5, fontweight='bold', color='#102A43')
         ax.grid(axis='x', linestyle=':', alpha=0.45)
         ax.legend(loc='lower right', fontsize=8.5)
         for bar, v in zip(bars, vals):
@@ -174,14 +193,22 @@ def plot_figures(summary_rows, out_dir):
     d_labels = [r['display_name'] for r in sub_sorted]
     deltas = [r['delta_macro_f1'] for r in sub_sorted]
     d_colors = ['#DC2626' if d < 0 else '#059669' for d in deltas]
-    bars = ax.barh(d_labels, deltas, color=d_colors, alpha=0.88, edgecolor='#1E293B', linewidth=0.7)
+    bars = ax.barh(
+        d_labels, deltas, color=d_colors, alpha=0.72,
+        edgecolor='#1E293B', linewidth=0.7,
+    )
     ax.axvline(0, color='#102A43', linewidth=1.2)
     span = max(max(abs(d) for d in deltas), 0.05) + 0.045
     ax.set_xlim(-span, span)
-    ax.set_xlabel('Δ Test Subject-Mean Macro-F1 (Biến thể − Đầy đủ 14 kênh)', fontsize=10)
+    ax.set_xlabel('Δ Test Subject-Mean Macro-F1 (Biến thể − Đầy đủ 14 kênh); thanh sai số = CI 95% bootstrap theo subject', fontsize=10)
     ax.set_title('Mức thay đổi Macro-F1 khi vô hiệu hóa từng nhóm cảm biến (RQ2)', fontsize=12, fontweight='bold', color='#102A43')
     ax.grid(axis='x', linestyle='--', alpha=0.4)
     for bar, d, r in zip(bars, deltas, sub_sorted):
+        y_center = bar.get_y() + bar.get_height() / 2
+        ci_low, ci_high = r['delta_macro_f1_ci95_low'], r['delta_macro_f1_ci95_high']
+        ax.hlines(y_center, ci_low, ci_high, color='#102A43', linewidth=2.0, zorder=4)
+        ax.vlines([ci_low, ci_high], y_center - 0.10, y_center + 0.10,
+                  color='#102A43', linewidth=1.5, zorder=4)
         ha = 'right' if d < 0 else 'left'
         off = -0.005 if d < 0 else 0.005
         ax.text(d + off, bar.get_y() + bar.get_height() / 2,
@@ -228,6 +255,9 @@ def generate_report(manifest_path, skip_verify=False):
 
     verifications, replays, per_seed_map, subj_mean_map, seed_rows = {}, {}, {}, {}, []
     seeds = None
+    shared_settings = None
+    actual_device = None
+    shared_environment = None
     for key in order:
         entry = variants[key]
         gid = entry['group_id']
@@ -235,10 +265,38 @@ def generate_report(manifest_path, skip_verify=False):
         res_dir = ROOT / 'results' / group.parent.name / gid
         cfg = read_json(group / 'experiment_manifest.json')['effective_config']
         v_seeds = cfg['training']['seeds']
+        settings = copy.deepcopy(cfg)
+        settings.get('experiment', {}).pop('id', None)
+        settings.get('preprocessing', {}).pop('zero_channels', None)
+        if shared_settings is None:
+            shared_settings = settings
+        elif settings != shared_settings:
+            raise ValueError(f'RQ2 variants do not share the same effective settings: {key}.')
+
+        group_devices = {
+            read_json(group / f'seed_{seed}/fold_{fold:02d}/metadata.json').get('device', 'unknown')
+            for seed in v_seeds
+            for fold in range(1, 6)
+        }
+        if len(group_devices) != 1:
+            raise ValueError(f'RQ2 variant {key} used multiple devices: {sorted(group_devices)}.')
+        variant_device = next(iter(group_devices))
+        if actual_device is None:
+            actual_device = variant_device
+        elif variant_device != actual_device:
+            raise ValueError(
+                f'RQ2 variants must use the same device; {key} used {variant_device}, '
+                f'expected {actual_device}.'
+            )
+        environment = entry.get('environment', {})
+        if shared_environment is None:
+            shared_environment = environment
+        elif environment != shared_environment:
+            raise ValueError(f'RQ2 variants do not share the same runtime environment: {key}.')
         if seeds is None:
             seeds = v_seeds
-        else:
-            assert v_seeds == seeds, f'Seed mismatch for {key}: {v_seeds} vs {seeds}'
+        elif v_seeds != seeds:
+            raise ValueError(f'Seed mismatch for {key}: {v_seeds} vs {seeds}')
 
         if not skip_verify:
             verifications[key] = verify_common_rate(gid)['status']
@@ -275,6 +333,8 @@ def generate_report(manifest_path, skip_verify=False):
 
         df1 = [sm[s]['macro_f1'] - base_sm[s]['macro_f1'] for s in subjects_sorted]
         dsr = [sm[s]['stress_recall'] - base_sm[s]['stress_recall'] for s in subjects_sorted]
+        df1_ci = paired_subject_bootstrap_ci(df1)
+        dsr_ci = paired_subject_bootstrap_ci(dsr)
         wins = sum(d > 1e-12 for d in df1)
         losses = sum(d < -1e-12 for d in df1)
         ties = len(df1) - wins - losses
@@ -303,9 +363,13 @@ def generate_report(manifest_path, skip_verify=False):
             'subject_macro_f1_subj_sd': float(np.std([sm[s]['macro_f1'] for s in subjects_sorted], ddof=1)),
             'delta_macro_f1': float(np.mean(df1)),
             'delta_macro_f1_sd': float(np.std(df1, ddof=1)),
+            'delta_macro_f1_ci95_low': df1_ci[0],
+            'delta_macro_f1_ci95_high': df1_ci[1],
             'subject_stress_recall_mean': float(np.mean(sr_seeds)),
             'subject_stress_recall_seed_sd': float(np.std(sr_seeds, ddof=1)) if len(seeds) > 1 else None,
             'delta_stress_recall': float(np.mean(dsr)),
+            'delta_stress_recall_ci95_low': dsr_ci[0],
+            'delta_stress_recall_ci95_high': dsr_ci[1],
             'subject_balanced_accuracy_mean': float(np.mean(ba_seeds)),
             'subject_accuracy_mean': float(np.mean(acc_seeds)),
             'pooled_oof_macro_f1_mean': float(np.mean(oof_f1_seeds)),
@@ -340,11 +404,18 @@ def generate_report(manifest_path, skip_verify=False):
             h_sr = float(np.mean([v['subject_stress_recall'] for v in hist_ps.values()]))
             hist_note = f"Đối chiếu thêm mốc E3 CNN-GRU lịch sử (CPU) trên cùng seeds `{sorted(hist_ps)}`: Macro-F1 = `{h_f1:.4f}`, Stress Recall = `{h_sr:.4f}`."
 
-    device_used = read_json(resolve_group(variants['full']['group_id']) / f'seed_{seeds[0]}/fold_01/metadata.json').get('device', 'unknown')
+    device_used = actual_device or 'unknown'
+    runtime_environment = shared_environment or {}
+    device_name = runtime_environment.get('device_name', 'not recorded')
+    torch_version = runtime_environment.get('torch_version', 'not recorded')
+    cuda_version = runtime_environment.get('cuda_version') or 'not recorded'
     payload = {
         'generated_at': now(),
         'seeds': seeds,
         'device': device_used,
+        'device_name': device_name,
+        'torch_version': torch_version,
+        'cuda_version': cuda_version,
         'summary': summary_rows,
         'replays': replays,
     }
@@ -359,7 +430,9 @@ def generate_report(manifest_path, skip_verify=False):
         '',
         f"- **Mô hình nền:** `Common-rate 64 Hz E3 CNN-GRU` (3-block, **80.227 tham số cố định** ở mọi biến thể).",
         f"- **Cơ chế loại bỏ:** Đặt các kênh bị loại bằng `0.0` **sau chuẩn hóa** (`Window Z-score` 10 kênh dao động + `Train-only Z-score` 14 kênh) trên cả Train, Validation và Test, rồi **huấn luyện lại từ đầu**.",
-        f"- **Giao thức:** Grouped Subject-wise 5-Fold (`9/3/3`, `split_seed = 42`), **2.134 cửa sổ OOF / seed**, training seeds = `{seeds}` ({5 * len(seeds)} folds / biến thể), thiết bị đồng nhất: `{device_used}`.",
+        f"- **Giao thức:** Grouped Subject-wise 5-Fold (`9/3/3`, `split_seed = 42`), **2.134 cửa sổ OOF / seed**, training seeds = `{seeds}` ({5 * len(seeds)} fits / biến thể), thiết bị đồng nhất: `{device_used}` (`{device_name}`), PyTorch `{torch_version}`, CUDA runtime `{cuda_version}`.",
+        f"- **Ước lượng:** SD sau dấu `±` là SD giữa các seed-level means. CI 95% cho chênh lệch ghép cặp được bootstrap trên 15 subject (10.000 lần lấy mẫu có hoàn lại; seed `{BOOTSTRAP_SEED}`); các seed/fold không được xem là quan sát độc lập.",
+        "- **Phạm vi:** Đây là ablation tín hiệu cho hiệu năng phân loại; zero-channel giữ nguyên tensor 14 kênh và số tham số, nên không đo giảm chi phí tính toán hay số cảm biến vật lý cần dùng.",
     ]
     if hist_note:
         lines.append(f"- {hist_note}")
@@ -368,12 +441,18 @@ def generate_report(manifest_path, skip_verify=False):
         '',
         f'## 1. Bảng tổng hợp kết quả ({sd_label})',
         '',
-        '| Biến thể | Kênh bị vô hiệu hóa | Kênh hoạt động | Subject Macro-F1 | Δ Macro-F1 vs Full | Stress Recall | Δ Stress Recall | Pooled OOF F1 | T/H/G (15 người) |',
+        '| Biến thể | Kênh bị vô hiệu hóa | Kênh hoạt động | Subject Macro-F1 | Δ Macro-F1 vs Full [CI 95% ghép cặp] | Stress Recall | Δ Stress Recall | Pooled OOF F1 | T/H/G (15 người) |',
         '|---|---|---:|---:|---:|---:|---:|---:|---:|',
     ])
     for r in summary_rows:
-        delta_f1_str = '—' if r['variant'] == 'full' else f"**{r['delta_macro_f1']:+.4f}**"
-        delta_sr_str = '—' if r['variant'] == 'full' else f"{r['delta_stress_recall']:+.4f}"
+        delta_f1_str = '—' if r['variant'] == 'full' else (
+            f"**{r['delta_macro_f1']:+.4f}** "
+            f"[{r['delta_macro_f1_ci95_low']:+.4f}, {r['delta_macro_f1_ci95_high']:+.4f}]"
+        )
+        delta_sr_str = '—' if r['variant'] == 'full' else (
+            f"{r['delta_stress_recall']:+.4f} "
+            f"[{r['delta_stress_recall_ci95_low']:+.4f}, {r['delta_stress_recall_ci95_high']:+.4f}]"
+        )
         wtl = '—' if r['variant'] == 'full' else f"{r['wins']} / {r['ties']} / {r['losses']}"
         lines.append(
             f"| {r['display_name']} | {r['dropped_channels']} | {r['active_channels']}/14 "
@@ -415,7 +494,7 @@ def generate_report(manifest_path, skip_verify=False):
         '- [Biểu đồ F1 từng lớp (PNG)](figures/rq2_per_class_f1.png) · [SVG](figures/rq2_per_class_f1.svg)',
         '- [Tổng hợp CSV](variant_summary.csv) · [Theo từng seed](variant_seed_summary.csv) · [Ghép cặp 15 người](paired_subject_deltas.csv)',
         '',
-        '> **Lưu ý diễn giải:** Đây là so sánh mô tả nội bộ trên cùng 15 người WESAD (cửa sổ chồng lấp 50%); không dùng Test để chọn lại cấu hình hay siêu tham số.',
+        '> **Lưu ý diễn giải:** So sánh mô tả trên cùng 15 người WESAD với cửa sổ chồng lấp 50%; CI bootstrap mô tả độ bất định giữa người trong cohort này, không phải xác nhận độc lập. Không dùng Test để chọn lại cấu hình hay siêu tham số. `no_eda` vô hiệu hóa cả EDA ngực và cổ tay; các biến thể khác theo đúng danh sách kênh trong config.',
     ])
     (out_dir / 'ablation_report.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print('RQ2_REPORT=' + str(out_dir / 'ablation_report.md'), flush=True)

@@ -1,0 +1,1405 @@
+{
+  "status": "passed",
+  "verified_at": "2026-12-09T07:22:08.869170+00:00",
+  "group_id": "20261209T062908Z_f978a898",
+  "data_fingerprint": "9f2f09b7aee2ec94134a4734d7b9a1382e03936a49ecb9e8c5952e3b92760772",
+  "split_manifest_sha256": "239949dfebabd802091d14a4494d2216aee9809b0e2993dacdbdfbcdc7133f2c",
+  "source_snapshot_files": 122,
+  "verified_seeds": [
+    42,
+    43,
+    44
+  ],
+  "verified_folds": 15,
+  "folds": [
+    {
+      "fold_id": 1,
+      "run_id": "20261209T062910Z_fc586db6",
+      "started_at": "2026-12-09T06:29:10.698133+00:00",
+      "ended_at": "2026-12-09T06:32:03.901885+00:00",
+      "window_counts": {
+        "train": 1270,
+        "validation": 433,
+        "test": 431
+      },
+      "best_epoch": 33,
+      "epochs": 48,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_01/checkpoints/best.pt",
+          "sha256": "ae075ba3af10b1e7a9bc7d8e70139dbda0592832f1c6f162018e3c84f62a82dc",
+          "epoch": 33,
+          "size_bytes": 1034450
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_01/checkpoints/last.pt",
+          "sha256": "db39b0ab3b941a8bde23b68d5dd802e3b64a9fc3828f5a9921046800bd9f3866",
+          "epoch": 48,
+          "size_bytes": 1378325
+        }
+      },
+      "iterations": {
+        "logged_iterations": 1920,
+        "committed_iterations": 1920,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 48
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_01/tensorboard/batches/events.out.tfevents.1796797752.Psdesk.20980.181.d8e9968b77f2",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_01/tensorboard/epochs/events.out.tfevents.1796797752.Psdesk.20980.180.4511be721846",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_01/tensorboard/evaluation/events.out.tfevents.1796797752.Psdesk.20980.182.14f37e817f5f"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.6050974725927795,
+        "balanced_accuracy": 0.635346878294107,
+        "accuracy": 0.6218097447795824,
+        "precision_per_class": [
+          0.7912087912087912,
+          0.9036144578313253,
+          0.29518072289156627
+        ],
+        "recall_per_class": [
+          0.6233766233766234,
+          0.5725190839694656,
+          0.7101449275362319
+        ],
+        "f1_per_class": [
+          0.6973365617433414,
+          0.7009345794392523,
+          0.41702127659574467
+        ],
+        "support": [
+          231,
+          131,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            144,
+            8,
+            79
+          ],
+          [
+            18,
+            75,
+            38
+          ],
+          [
+            20,
+            0,
+            49
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 2.3227256479839835,
+        "stress_recall": 0.5725190839694656
+      },
+      "training_seed": 42
+    },
+    {
+      "fold_id": 2,
+      "run_id": "20261209T063204Z_8b0a5604",
+      "started_at": "2026-12-09T06:32:04.494074+00:00",
+      "ended_at": "2026-12-09T06:32:58.575740+00:00",
+      "window_counts": {
+        "train": 1275,
+        "validation": 426,
+        "test": 433
+      },
+      "best_epoch": 1,
+      "epochs": 16,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_02/checkpoints/best.pt",
+          "sha256": "6c55242683955d9c36ed0be27a90c453a6d344db78a897c0dd6c42beece0fa0c",
+          "epoch": 1,
+          "size_bytes": 1009490
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_02/checkpoints/last.pt",
+          "sha256": "1eecd764422bf0ee2c240ff2a11947402c1e720a9c6fb7e31210bd2c1e4cb919",
+          "epoch": 16,
+          "size_bytes": 1353429
+        }
+      },
+      "iterations": {
+        "logged_iterations": 640,
+        "committed_iterations": 640,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 16
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_02/tensorboard/batches/events.out.tfevents.1796797926.Psdesk.20980.184.4029c0148215",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_02/tensorboard/epochs/events.out.tfevents.1796797926.Psdesk.20980.183.735e0aa0d9d7",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_02/tensorboard/evaluation/events.out.tfevents.1796797926.Psdesk.20980.185.5246aac67626"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.3746536726163339,
+        "balanced_accuracy": 0.39291225034249044,
+        "accuracy": 0.42725173210161665,
+        "precision_per_class": [
+          0.6213592233009708,
+          0.4915254237288136,
+          0.16666666666666666
+        ],
+        "recall_per_class": [
+          0.5565217391304348,
+          0.21641791044776118,
+          0.4057971014492754
+        ],
+        "f1_per_class": [
+          0.5871559633027523,
+          0.3005181347150259,
+          0.23628691983122363
+        ],
+        "support": [
+          230,
+          134,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            128,
+            24,
+            78
+          ],
+          [
+            43,
+            29,
+            62
+          ],
+          [
+            35,
+            6,
+            28
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 1.10673124291623,
+        "stress_recall": 0.21641791044776118
+      },
+      "training_seed": 42
+    },
+    {
+      "fold_id": 3,
+      "run_id": "20261209T063259Z_038c56e9",
+      "started_at": "2026-12-09T06:32:59.022689+00:00",
+      "ended_at": "2026-12-09T06:35:00.267889+00:00",
+      "window_counts": {
+        "train": 1281,
+        "validation": 427,
+        "test": 426
+      },
+      "best_epoch": 17,
+      "epochs": 32,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_03/checkpoints/best.pt",
+          "sha256": "77ba72b2bb684285fe320a9421fd0ca5b058cc32a94bfbb14a6e278548fa120f",
+          "epoch": 17,
+          "size_bytes": 1021970
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_03/checkpoints/last.pt",
+          "sha256": "a23db3825b49fbcb3c376a61801fb5ce505dea8b129d7cb692e2d3f85f6f050e",
+          "epoch": 32,
+          "size_bytes": 1365845
+        }
+      },
+      "iterations": {
+        "logged_iterations": 1312,
+        "committed_iterations": 1312,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 32
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_03/tensorboard/batches/events.out.tfevents.1796797979.Psdesk.20980.187.af6d7953fdd4",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_03/tensorboard/epochs/events.out.tfevents.1796797979.Psdesk.20980.186.b9ea47bd7382",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_03/tensorboard/evaluation/events.out.tfevents.1796797979.Psdesk.20980.188.67e8bf33c92b"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.5314729047668162,
+        "balanced_accuracy": 0.5638998682476943,
+        "accuracy": 0.6502347417840375,
+        "precision_per_class": [
+          0.8516483516483516,
+          0.5786802030456852,
+          0.1702127659574468
+        ],
+        "recall_per_class": [
+          0.670995670995671,
+          0.9047619047619048,
+          0.11594202898550725
+        ],
+        "f1_per_class": [
+          0.7506053268765133,
+          0.7058823529411765,
+          0.13793103448275862
+        ],
+        "support": [
+          231,
+          126,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            155,
+            39,
+            37
+          ],
+          [
+            10,
+            114,
+            2
+          ],
+          [
+            17,
+            44,
+            8
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 1.4825380990319639,
+        "stress_recall": 0.9047619047619048
+      },
+      "training_seed": 42
+    },
+    {
+      "fold_id": 4,
+      "run_id": "20261209T063501Z_a6fe63a9",
+      "started_at": "2026-12-09T06:35:01.050017+00:00",
+      "ended_at": "2026-12-09T06:38:18.200162+00:00",
+      "window_counts": {
+        "train": 1290,
+        "validation": 417,
+        "test": 427
+      },
+      "best_epoch": 21,
+      "epochs": 36,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_04/checkpoints/best.pt",
+          "sha256": "1a12aff1c296e6251d6ae0dc1d1dff3f9a91d0b88b7aa547f4ec448ed07d5745",
+          "epoch": 21,
+          "size_bytes": 1025042
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_04/checkpoints/last.pt",
+          "sha256": "ec34c6fecf21e356a5f28d4a5a4094c539c5c4151ef9b5590eeb280dd6c10ad4",
+          "epoch": 36,
+          "size_bytes": 1368981
+        }
+      },
+      "iterations": {
+        "logged_iterations": 1476,
+        "committed_iterations": 1476,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 36
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_04/tensorboard/batches/events.out.tfevents.1796798102.Psdesk.20980.190.966b2307d3ec",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_04/tensorboard/epochs/events.out.tfevents.1796798102.Psdesk.20980.189.45c4a471ca90",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_04/tensorboard/evaluation/events.out.tfevents.1796798102.Psdesk.20980.191.509db8965b63"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.49985176089017375,
+        "balanced_accuracy": 0.49532178355266815,
+        "accuracy": 0.6112412177985949,
+        "precision_per_class": [
+          0.6855123674911661,
+          0.6049382716049383,
+          0.2857142857142857
+        ],
+        "recall_per_class": [
+          0.8362068965517241,
+          0.3888888888888889,
+          0.2608695652173913
+        ],
+        "f1_per_class": [
+          0.7533980582524272,
+          0.47342995169082125,
+          0.2727272727272727
+        ],
+        "support": [
+          232,
+          126,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            194,
+            11,
+            27
+          ],
+          [
+            59,
+            49,
+            18
+          ],
+          [
+            30,
+            21,
+            18
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 2.402067531521012,
+        "stress_recall": 0.3888888888888889
+      },
+      "training_seed": 42
+    },
+    {
+      "fold_id": 5,
+      "run_id": "20261209T063820Z_9b3fd7e2",
+      "started_at": "2026-12-09T06:38:20.147486+00:00",
+      "ended_at": "2026-12-09T06:42:13.146575+00:00",
+      "window_counts": {
+        "train": 1286,
+        "validation": 431,
+        "test": 417
+      },
+      "best_epoch": 22,
+      "epochs": 37,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_05/checkpoints/best.pt",
+          "sha256": "c7bf05dc3301f1f7dc121de7fae4735b331a3efe94680f4e58d2b92758003977",
+          "epoch": 22,
+          "size_bytes": 1025874
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_05/checkpoints/last.pt",
+          "sha256": "50262590e02fe7f3307d2935c09cf346940fe3f03a8d494dfb3f49bc5e9817b7",
+          "epoch": 37,
+          "size_bytes": 1369749
+        }
+      },
+      "iterations": {
+        "logged_iterations": 1517,
+        "committed_iterations": 1517,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 37
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_05/tensorboard/batches/events.out.tfevents.1796798302.Psdesk.20980.193.2edae9c903e9",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_05/tensorboard/epochs/events.out.tfevents.1796798302.Psdesk.20980.192.090a837dd6a3",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_42/fold_05/tensorboard/evaluation/events.out.tfevents.1796798302.Psdesk.20980.194.471d46c2764b"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.6248833662750449,
+        "balanced_accuracy": 0.6263940403924314,
+        "accuracy": 0.697841726618705,
+        "precision_per_class": [
+          0.7688888888888888,
+          0.753968253968254,
+          0.3484848484848485
+        ],
+        "recall_per_class": [
+          0.7654867256637168,
+          0.7851239669421488,
+          0.32857142857142857
+        ],
+        "f1_per_class": [
+          0.7671840354767184,
+          0.7692307692307693,
+          0.3382352941176471
+        ],
+        "support": [
+          226,
+          121,
+          70
+        ],
+        "confusion_matrix": [
+          [
+            173,
+            27,
+            26
+          ],
+          [
+            9,
+            95,
+            17
+          ],
+          [
+            43,
+            4,
+            23
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 1.7607880897093873,
+        "stress_recall": 0.7851239669421488
+      },
+      "training_seed": 42
+    },
+    {
+      "fold_id": 1,
+      "run_id": "20261209T064215Z_68bf78b8",
+      "started_at": "2026-12-09T06:42:15.237581+00:00",
+      "ended_at": "2026-12-09T06:45:57.994470+00:00",
+      "window_counts": {
+        "train": 1270,
+        "validation": 433,
+        "test": 431
+      },
+      "best_epoch": 29,
+      "epochs": 44,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_01/checkpoints/best.pt",
+          "sha256": "71d7b7c3a22dfa3ca038ab9479606542b17a379fb3d0c8b97f30da9cf16aea16",
+          "epoch": 29,
+          "size_bytes": 1031314
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_01/checkpoints/last.pt",
+          "sha256": "65811191529bb1d4c22a1e21fa8966603b051e691b292dd787ba452b954bfff6",
+          "epoch": 44,
+          "size_bytes": 1375189
+        }
+      },
+      "iterations": {
+        "logged_iterations": 1760,
+        "committed_iterations": 1760,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 44
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_01/tensorboard/batches/events.out.tfevents.1796798537.Psdesk.20980.196.147e90fb502b",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_01/tensorboard/epochs/events.out.tfevents.1796798537.Psdesk.20980.195.684a944235d1",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_01/tensorboard/evaluation/events.out.tfevents.1796798537.Psdesk.20980.197.c5e6e5d83b2d"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.5969731945018794,
+        "balanced_accuracy": 0.6189925426566648,
+        "accuracy": 0.617169373549884,
+        "precision_per_class": [
+          0.8176795580110497,
+          0.935064935064935,
+          0.2658959537572254
+        ],
+        "recall_per_class": [
+          0.6406926406926406,
+          0.549618320610687,
+          0.6666666666666666
+        ],
+        "f1_per_class": [
+          0.7184466019417476,
+          0.6923076923076923,
+          0.38016528925619836
+        ],
+        "support": [
+          231,
+          131,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            148,
+            5,
+            78
+          ],
+          [
+            10,
+            72,
+            49
+          ],
+          [
+            23,
+            0,
+            46
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 2.696407149647729,
+        "stress_recall": 0.549618320610687
+      },
+      "training_seed": 43
+    },
+    {
+      "fold_id": 2,
+      "run_id": "20261209T064558Z_a0fe1f3b",
+      "started_at": "2026-12-09T06:45:58.677614+00:00",
+      "ended_at": "2026-12-09T06:48:58.814270+00:00",
+      "window_counts": {
+        "train": 1275,
+        "validation": 426,
+        "test": 433
+      },
+      "best_epoch": 24,
+      "epochs": 39,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_02/checkpoints/best.pt",
+          "sha256": "4b6a37e0493f4f6436d51da98ce9344bcd4f81604656d601de7542a15a615cbc",
+          "epoch": 24,
+          "size_bytes": 1027346
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_02/checkpoints/last.pt",
+          "sha256": "682fa81cbca286bf9de71c8e8833c27411b54ae19832508b2287bde32b6182b0",
+          "epoch": 39,
+          "size_bytes": 1371285
+        }
+      },
+      "iterations": {
+        "logged_iterations": 1560,
+        "committed_iterations": 1560,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 39
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_02/tensorboard/batches/events.out.tfevents.1796798759.Psdesk.20980.199.429e1865ab0f",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_02/tensorboard/epochs/events.out.tfevents.1796798759.Psdesk.20980.198.cd8aafafb6eb",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_02/tensorboard/evaluation/events.out.tfevents.1796798759.Psdesk.20980.200.cedfcb70991c"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.5333079885185571,
+        "balanced_accuracy": 0.5342778859326556,
+        "accuracy": 0.5958429561200924,
+        "precision_per_class": [
+          0.6983471074380165,
+          0.759493670886076,
+          0.25892857142857145
+        ],
+        "recall_per_class": [
+          0.7347826086956522,
+          0.44776119402985076,
+          0.42028985507246375
+        ],
+        "f1_per_class": [
+          0.7161016949152542,
+          0.5633802816901409,
+          0.32044198895027626
+        ],
+        "support": [
+          230,
+          134,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            169,
+            7,
+            54
+          ],
+          [
+            45,
+            60,
+            29
+          ],
+          [
+            28,
+            12,
+            29
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 1.776771954973786,
+        "stress_recall": 0.44776119402985076
+      },
+      "training_seed": 43
+    },
+    {
+      "fold_id": 3,
+      "run_id": "20261209T064859Z_158fc03d",
+      "started_at": "2026-12-09T06:48:59.605958+00:00",
+      "ended_at": "2026-12-09T06:54:09.247346+00:00",
+      "window_counts": {
+        "train": 1281,
+        "validation": 427,
+        "test": 426
+      },
+      "best_epoch": 52,
+      "epochs": 67,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_03/checkpoints/best.pt",
+          "sha256": "1dc4aaa1de2c4b3999750cc7e98c515f595ece8c8462c155b0db27a3e7cccee1",
+          "epoch": 52,
+          "size_bytes": 1049170
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_03/checkpoints/last.pt",
+          "sha256": "d449f1ef55d80203d6f83a464fabeea29401ef2678c86b7b2a7bdb6ce9384876",
+          "epoch": 67,
+          "size_bytes": 1393045
+        }
+      },
+      "iterations": {
+        "logged_iterations": 2747,
+        "committed_iterations": 2747,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 67
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_03/tensorboard/batches/events.out.tfevents.1796798941.Psdesk.20980.202.55c99e53ea46",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_03/tensorboard/epochs/events.out.tfevents.1796798941.Psdesk.20980.201.b9d5cb7ef075",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_03/tensorboard/evaluation/events.out.tfevents.1796798941.Psdesk.20980.203.0b488d700719"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.6383150483702341,
+        "balanced_accuracy": 0.6611456176673567,
+        "accuracy": 0.7746478873239436,
+        "precision_per_class": [
+          0.9,
+          0.6741573033707865,
+          0.42857142857142855
+        ],
+        "recall_per_class": [
+          0.8571428571428571,
+          0.9523809523809523,
+          0.17391304347826086
+        ],
+        "f1_per_class": [
+          0.8780487804878049,
+          0.7894736842105263,
+          0.24742268041237114
+        ],
+        "support": [
+          231,
+          126,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            198,
+            19,
+            14
+          ],
+          [
+            4,
+            120,
+            2
+          ],
+          [
+            18,
+            39,
+            12
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 3.006074775663473,
+        "stress_recall": 0.9523809523809523
+      },
+      "training_seed": 43
+    },
+    {
+      "fold_id": 4,
+      "run_id": "20261209T065410Z_69256ebf",
+      "started_at": "2026-12-09T06:54:10.960762+00:00",
+      "ended_at": "2026-12-09T06:55:40.376352+00:00",
+      "window_counts": {
+        "train": 1290,
+        "validation": 417,
+        "test": 427
+      },
+      "best_epoch": 6,
+      "epochs": 21,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_04/checkpoints/best.pt",
+          "sha256": "a3cb5c9f4602c05f446cf2d254ae5ec7204d053e2ea2ed4c5c7567333ac7a834",
+          "epoch": 6,
+          "size_bytes": 1013330
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_04/checkpoints/last.pt",
+          "sha256": "194ba062ce5844c3cfaac44db1e36a174797217248668d56d0abdc3145bcfad9",
+          "epoch": 21,
+          "size_bytes": 1357269
+        }
+      },
+      "iterations": {
+        "logged_iterations": 861,
+        "committed_iterations": 861,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 21
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_04/tensorboard/batches/events.out.tfevents.1796799253.Psdesk.20980.205.ac35350c1a88",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_04/tensorboard/epochs/events.out.tfevents.1796799253.Psdesk.20980.204.fa5698677431",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_04/tensorboard/evaluation/events.out.tfevents.1796799253.Psdesk.20980.206.bfb5cf0b910e"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.466706980558973,
+        "balanced_accuracy": 0.4697095896496197,
+        "accuracy": 0.5362997658079626,
+        "precision_per_class": [
+          0.6695278969957081,
+          0.5157894736842106,
+          0.24242424242424243
+        ],
+        "recall_per_class": [
+          0.6724137931034483,
+          0.3888888888888889,
+          0.34782608695652173
+        ],
+        "f1_per_class": [
+          0.6709677419354839,
+          0.4434389140271493,
+          0.2857142857142857
+        ],
+        "support": [
+          232,
+          126,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            156,
+            23,
+            53
+          ],
+          [
+            55,
+            49,
+            22
+          ],
+          [
+            22,
+            23,
+            24
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 1.4684572862215655,
+        "stress_recall": 0.3888888888888889
+      },
+      "training_seed": 43
+    },
+    {
+      "fold_id": 5,
+      "run_id": "20261209T065541Z_80391f70",
+      "started_at": "2026-12-09T06:55:41.238898+00:00",
+      "ended_at": "2026-12-09T06:57:07.524203+00:00",
+      "window_counts": {
+        "train": 1286,
+        "validation": 431,
+        "test": 417
+      },
+      "best_epoch": 2,
+      "epochs": 17,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_05/checkpoints/best.pt",
+          "sha256": "76003bde0e87970a787eb0ed0353b94cc5b5c070cdccdf08c742282b606a8b3f",
+          "epoch": 2,
+          "size_bytes": 1010258
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_05/checkpoints/last.pt",
+          "sha256": "4629cf1aee18fc5643d31a36f4caf4435ccc1ce554c784420efc34b2ad81b018",
+          "epoch": 17,
+          "size_bytes": 1354197
+        }
+      },
+      "iterations": {
+        "logged_iterations": 697,
+        "committed_iterations": 697,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 17
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_05/tensorboard/batches/events.out.tfevents.1796799343.Psdesk.20980.208.557b20c1498a",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_05/tensorboard/epochs/events.out.tfevents.1796799343.Psdesk.20980.207.fcc7babd8a12",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_43/fold_05/tensorboard/evaluation/events.out.tfevents.1796799343.Psdesk.20980.209.d9752a43f5f0"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.5737228083748254,
+        "balanced_accuracy": 0.565450853785528,
+        "accuracy": 0.6498800959232613,
+        "precision_per_class": [
+          0.6984126984126984,
+          0.7019230769230769,
+          0.36065573770491804
+        ],
+        "recall_per_class": [
+          0.7787610619469026,
+          0.6033057851239669,
+          0.3142857142857143
+        ],
+        "f1_per_class": [
+          0.7364016736401674,
+          0.6488888888888888,
+          0.33587786259541985
+        ],
+        "support": [
+          226,
+          121,
+          70
+        ],
+        "confusion_matrix": [
+          [
+            176,
+            30,
+            20
+          ],
+          [
+            29,
+            73,
+            19
+          ],
+          [
+            47,
+            1,
+            22
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 1.0077831124622258,
+        "stress_recall": 0.6033057851239669
+      },
+      "training_seed": 43
+    },
+    {
+      "fold_id": 1,
+      "run_id": "20261209T065708Z_7b20e751",
+      "started_at": "2026-12-09T06:57:08.198072+00:00",
+      "ended_at": "2026-12-09T07:00:03.723775+00:00",
+      "window_counts": {
+        "train": 1270,
+        "validation": 433,
+        "test": 431
+      },
+      "best_epoch": 20,
+      "epochs": 35,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_01/checkpoints/best.pt",
+          "sha256": "62f9aee66616d467c5932959035d3de6cb84637ba5946f907e94ec81e95660b0",
+          "epoch": 20,
+          "size_bytes": 1024274
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_01/checkpoints/last.pt",
+          "sha256": "6d7f89f7a8531044efe91c999d7c0ece2985957394bd09c8d0ef40a55a6e3afe",
+          "epoch": 35,
+          "size_bytes": 1368213
+        }
+      },
+      "iterations": {
+        "logged_iterations": 1400,
+        "committed_iterations": 1400,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 35
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_01/tensorboard/batches/events.out.tfevents.1796799430.Psdesk.20980.211.5787ca8175a1",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_01/tensorboard/epochs/events.out.tfevents.1796799430.Psdesk.20980.210.b5e39ef1f886",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_01/tensorboard/evaluation/events.out.tfevents.1796799430.Psdesk.20980.212.eda1fee9c26f"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.5670045103830391,
+        "balanced_accuracy": 0.6196055668342426,
+        "accuracy": 0.5707656612529002,
+        "precision_per_class": [
+          0.8472222222222222,
+          0.85,
+          0.27053140096618356
+        ],
+        "recall_per_class": [
+          0.5281385281385281,
+          0.5190839694656488,
+          0.8115942028985508
+        ],
+        "f1_per_class": [
+          0.6506666666666666,
+          0.6445497630331753,
+          0.4057971014492754
+        ],
+        "support": [
+          231,
+          131,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            122,
+            12,
+            97
+          ],
+          [
+            9,
+            68,
+            54
+          ],
+          [
+            13,
+            0,
+            56
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 1.9164992332403243,
+        "stress_recall": 0.5190839694656488
+      },
+      "training_seed": 44
+    },
+    {
+      "fold_id": 2,
+      "run_id": "20261209T070004Z_59d243a1",
+      "started_at": "2026-12-09T07:00:04.512819+00:00",
+      "ended_at": "2026-12-09T07:06:58.465229+00:00",
+      "window_counts": {
+        "train": 1275,
+        "validation": 426,
+        "test": 433
+      },
+      "best_epoch": 72,
+      "epochs": 87,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_02/checkpoints/best.pt",
+          "sha256": "1285d4dba0e3a416ab56f98747b13567be598c4d6738a9ebd56a0770801b91a8",
+          "epoch": 72,
+          "size_bytes": 1064722
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_02/checkpoints/last.pt",
+          "sha256": "5a5a0f341da308c8b4203bcf4dc77ed76314b763134d42557ad85a63c18c8af4",
+          "epoch": 87,
+          "size_bytes": 1408597
+        }
+      },
+      "iterations": {
+        "logged_iterations": 3480,
+        "committed_iterations": 3480,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 87
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_02/tensorboard/batches/events.out.tfevents.1796799605.Psdesk.20980.214.64db889d7cdd",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_02/tensorboard/epochs/events.out.tfevents.1796799605.Psdesk.20980.213.6db2b03c1083",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_02/tensorboard/evaluation/events.out.tfevents.1796799605.Psdesk.20980.215.87bdd7ca3b21"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.6258283325144319,
+        "balanced_accuracy": 0.6131588434638402,
+        "accuracy": 0.7066974595842956,
+        "precision_per_class": [
+          0.7397769516728625,
+          0.7321428571428571,
+          0.4807692307692308
+        ],
+        "recall_per_class": [
+          0.8652173913043478,
+          0.6119402985074627,
+          0.36231884057971014
+        ],
+        "f1_per_class": [
+          0.7975951903807615,
+          0.6666666666666666,
+          0.4132231404958678
+        ],
+        "support": [
+          230,
+          134,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            199,
+            15,
+            16
+          ],
+          [
+            41,
+            82,
+            11
+          ],
+          [
+            29,
+            15,
+            25
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 3.250509127853257,
+        "stress_recall": 0.6119402985074627
+      },
+      "training_seed": 44
+    },
+    {
+      "fold_id": 3,
+      "run_id": "20261209T070700Z_9822e327",
+      "started_at": "2026-12-09T07:07:00.367707+00:00",
+      "ended_at": "2026-12-09T07:09:15.052247+00:00",
+      "window_counts": {
+        "train": 1281,
+        "validation": 427,
+        "test": 426
+      },
+      "best_epoch": 11,
+      "epochs": 26,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_03/checkpoints/best.pt",
+          "sha256": "ce90e1915ca1623773031f7290050b99f07a8b398cc9f3166a9c7dc419066cc4",
+          "epoch": 11,
+          "size_bytes": 1017234
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_03/checkpoints/last.pt",
+          "sha256": "4829c2633dab29c4263a70851aaca3395a4da59358c7b7f14e1ce2bea1b08cdc",
+          "epoch": 26,
+          "size_bytes": 1361173
+        }
+      },
+      "iterations": {
+        "logged_iterations": 1066,
+        "committed_iterations": 1066,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 26
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_03/tensorboard/batches/events.out.tfevents.1796800024.Psdesk.20980.217.69c06d03ba3f",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_03/tensorboard/epochs/events.out.tfevents.1796800024.Psdesk.20980.216.0d91214c6ade",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_03/tensorboard/evaluation/events.out.tfevents.1796800024.Psdesk.20980.218.513260f33d63"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.6024575643701601,
+        "balanced_accuracy": 0.6323692410648932,
+        "accuracy": 0.7018779342723005,
+        "precision_per_class": [
+          0.936046511627907,
+          0.6039603960396039,
+          0.3076923076923077
+        ],
+        "recall_per_class": [
+          0.696969696969697,
+          0.9682539682539683,
+          0.2318840579710145
+        ],
+        "f1_per_class": [
+          0.7990074441687345,
+          0.7439024390243902,
+          0.2644628099173554
+        ],
+        "support": [
+          231,
+          126,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            161,
+            35,
+            35
+          ],
+          [
+            3,
+            122,
+            1
+          ],
+          [
+            8,
+            45,
+            16
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 1.1861767085156387,
+        "stress_recall": 0.9682539682539683
+      },
+      "training_seed": 44
+    },
+    {
+      "fold_id": 4,
+      "run_id": "20261209T070915Z_5e896c29",
+      "started_at": "2026-12-09T07:09:15.834298+00:00",
+      "ended_at": "2026-12-09T07:13:57.445529+00:00",
+      "window_counts": {
+        "train": 1290,
+        "validation": 417,
+        "test": 427
+      },
+      "best_epoch": 70,
+      "epochs": 73,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_04/checkpoints/best.pt",
+          "sha256": "977218fa9c94a56163b57da522b10bb2e8df59ad137115df47215afa19897e89",
+          "epoch": 70,
+          "size_bytes": 1063186
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_04/checkpoints/last.pt",
+          "sha256": "e28efc927ca87a5dc365d61db35d91cd808d6676fa24cd2eb9c5373f7f7a7092",
+          "epoch": 73,
+          "size_bytes": 1397717
+        }
+      },
+      "iterations": {
+        "logged_iterations": 2993,
+        "committed_iterations": 2993,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 73
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_04/tensorboard/batches/events.out.tfevents.1796800159.Psdesk.20980.220.dd2646ddef29",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_04/tensorboard/epochs/events.out.tfevents.1796800159.Psdesk.20980.219.8248c35b57ec",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_04/tensorboard/evaluation/events.out.tfevents.1796800159.Psdesk.20980.221.1a716df2b9a4"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.5277594950101765,
+        "balanced_accuracy": 0.5276627559236254,
+        "accuracy": 0.5971896955503513,
+        "precision_per_class": [
+          0.6770428015564203,
+          0.5652173913043478,
+          0.3717948717948718
+        ],
+        "recall_per_class": [
+          0.75,
+          0.4126984126984127,
+          0.42028985507246375
+        ],
+        "f1_per_class": [
+          0.7116564417177914,
+          0.47706422018348627,
+          0.3945578231292517
+        ],
+        "support": [
+          232,
+          126,
+          69
+        ],
+        "confusion_matrix": [
+          [
+            174,
+            16,
+            42
+          ],
+          [
+            67,
+            52,
+            7
+          ],
+          [
+            16,
+            24,
+            29
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 3.4273653940756916,
+        "stress_recall": 0.4126984126984127
+      },
+      "training_seed": 44
+    },
+    {
+      "fold_id": 5,
+      "run_id": "20261209T071358Z_5e544f04",
+      "started_at": "2026-12-09T07:13:58.249065+00:00",
+      "ended_at": "2026-12-09T07:17:54.514088+00:00",
+      "window_counts": {
+        "train": 1286,
+        "validation": 431,
+        "test": 417
+      },
+      "best_epoch": 53,
+      "epochs": 68,
+      "trainable_parameters": 80227,
+      "normalized_on_train": true,
+      "validation_selection_replayed": true,
+      "checkpoints": {
+        "best": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_05/checkpoints/best.pt",
+          "sha256": "fbafcabac113661e368b5ecddb5b6e3b5d4b2667465b7e1cd929540083fba734",
+          "epoch": 53,
+          "size_bytes": 1050002
+        },
+        "last": {
+          "path": "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_05/checkpoints/last.pt",
+          "sha256": "16e0b2298c0af53db3fed9fdf875f073f45f3fcddd3250df9aa46b3134465937",
+          "epoch": 68,
+          "size_bytes": 1393877
+        }
+      },
+      "iterations": {
+        "logged_iterations": 2788,
+        "committed_iterations": 2788,
+        "orphan_or_replayed_iterations": 0,
+        "completed_epochs": 68
+      },
+      "tensorboard_files": [
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_05/tensorboard/batches/events.out.tfevents.1796800439.Psdesk.20980.223.6981a7bb1e13",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_05/tensorboard/epochs/events.out.tfevents.1796800439.Psdesk.20980.222.20746318c674",
+        "runs/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/seed_44/fold_05/tensorboard/evaluation/events.out.tfevents.1796800439.Psdesk.20980.224.ee60d8c3a5cd"
+      ],
+      "test_metrics": {
+        "macro_f1": 0.6568798821957039,
+        "balanced_accuracy": 0.6572086802979804,
+        "accuracy": 0.7194244604316546,
+        "precision_per_class": [
+          0.762114537444934,
+          0.8145161290322581,
+          0.3939393939393939
+        ],
+        "recall_per_class": [
+          0.7654867256637168,
+          0.8347107438016529,
+          0.37142857142857144
+        ],
+        "f1_per_class": [
+          0.7637969094922737,
+          0.8244897959183674,
+          0.38235294117647056
+        ],
+        "support": [
+          226,
+          121,
+          70
+        ],
+        "confusion_matrix": [
+          [
+            173,
+            22,
+            31
+          ],
+          [
+            11,
+            101,
+            9
+          ],
+          [
+            43,
+            1,
+            26
+          ]
+        ],
+        "label_order": [
+          "baseline",
+          "stress",
+          "amusement"
+        ],
+        "absent_classes": [],
+        "loss": 2.4902964706481705,
+        "stress_recall": 0.8347107438016529
+      },
+      "training_seed": 44
+    }
+  ],
+  "oof_windows": 6402,
+  "oof_windows_per_seed": 2134,
+  "total_oof_windows": 6402,
+  "test_subjects": 15,
+  "tensorboard_files": 45,
+  "checkpoint_count": 30,
+  "verified_figures": 384,
+  "verified_figure_files": 768,
+  "figure_directory": "results/common_rate64_rq2_wrist_only/20261209T062908Z_f978a898/enhanced_visualizations/scientific-v2_d02fd2ca8896782c"
+}
