@@ -27,9 +27,14 @@ def safe_load_checkpoint(path):
         raise ValueError(f'Unexpected checkpoint globals: {sorted(unexpected)}')
     # These exact NumPy types encode the saved MT19937 RNG state. No fallback
     # to weights_only=False or arbitrary checkpoint-provided globals is allowed.
-    with torch.serialization.safe_globals([
-            np.ndarray, np.dtype, np._core.multiarray._reconstruct, np.dtypes.UInt32DType]):
-        return torch.load(path, map_location='cpu', weights_only=True)
+    previous_safe_globals = list(torch.serialization.get_safe_globals())
+    try:
+        with torch.serialization.safe_globals([
+                np.ndarray, np.dtype, np._core.multiarray._reconstruct, np.dtypes.UInt32DType]):
+            return torch.load(path, map_location='cpu', weights_only=True)
+    finally:
+        torch.serialization.clear_safe_globals()
+        torch.serialization.add_safe_globals(previous_safe_globals)
 
 
 def close(actual, expected, tolerance=1e-12):
