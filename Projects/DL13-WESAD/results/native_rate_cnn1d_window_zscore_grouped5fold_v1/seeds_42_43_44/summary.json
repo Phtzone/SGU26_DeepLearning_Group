@@ -1,0 +1,135 @@
+{
+  "status": "verified_summary",
+  "groups": {
+    "42": "20261129T143112Z_8c9f8bcf",
+    "43": "20261211T044417Z_cd8b20f6",
+    "44": "20261211T053157Z_9887c10d"
+  },
+  "aggregate": {
+    "macro_f1": {
+      "mean": 0.5055320032912648,
+      "seed_sd": 0.011791430527616598,
+      "min": 0.49723540081693246,
+      "max": 0.5190297764078895,
+      "seeds": 3
+    },
+    "balanced_accuracy": {
+      "mean": 0.564913941033571,
+      "seed_sd": 0.0035818961449604857,
+      "min": 0.5610496992681563,
+      "max": 0.5681230531758809,
+      "seeds": 3
+    },
+    "accuracy": {
+      "mean": 0.6118235326403564,
+      "seed_sd": 0.013530005568227426,
+      "min": 0.6035791243733777,
+      "max": 0.6274384888342442,
+      "seeds": 3
+    },
+    "stress_recall": {
+      "mean": 0.6626716158588812,
+      "seed_sd": 0.02508516727775628,
+      "min": 0.6471402706410732,
+      "max": 0.6916115323538599,
+      "seeds": 3
+    }
+  },
+  "source_sha256": {
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/summary.json": "ca7c35f870899709c7a8626ae27dab1c2838e3ef2303a6232db133e3ced64af3",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/verification.json": "01e7ae7a919cf1c81eac6101f013a33519ac08d29aeb1e300973d5ec0938f69e",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/subject_metrics.csv": "0ffd9e6f81c008a5db744e2f8100e608f7d0f8c0f45c0f94db69adfae416d348",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/oof_predictions.csv": "0e8b767c0bd5a1d096747b360ccdc8dea112d247636fcc38f35812c1a579df06",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/experiment_manifest.json": "10a89b07fc162fd1fcce6be930da5a561fe118e3f3e0c1cfd229dc0ae9b25e5f",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T044417Z_cd8b20f6/summary.json": "380f4e5e44861979d2371fab3394c6202d56933ad0f18d1153bbc2b452c8055c",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T044417Z_cd8b20f6/verification.json": "65f7f8850383416d464e2965da64cc50afa985828b79be710f18093b569921bf",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T044417Z_cd8b20f6/subject_metrics.csv": "0a640294fcc25fc7e9848d75f69ec34484786e7581171f96b78e4ff0ec3b6288",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T044417Z_cd8b20f6/oof_predictions.csv": "c6500eeab215150409783cbdc1f79280889fe38f214add626c5e0b21f3484780",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T044417Z_cd8b20f6/experiment_manifest.json": "9c683c8d5e85238871fda8eca9d7af464b49cc7c20dd782e616125a646ca2300",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T053157Z_9887c10d/summary.json": "4a14af7b019fc259cc855f373789b65d04b47a50f25b429a2d34536ba7f2f454",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T053157Z_9887c10d/verification.json": "5daecb3d15e36e92582335f0cff0107908c9be2f74a609778f2902a816aa7aab",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T053157Z_9887c10d/subject_metrics.csv": "5e84fab7d8069bc5215f037e65c748c0b9a297e4554261559ad879f76e68cde4",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T053157Z_9887c10d/oof_predictions.csv": "e323f0f0bafd9750a34fa0aa1538a9014bdd916d9c0046e64821692cad0d3ed2",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T053157Z_9887c10d/experiment_manifest.json": "aa4577723aa7dd0929cfc31bf14774489e38bc167d2185e105e3e6e47eaff3ec"
+  },
+  "systems": {
+    "42": {
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+      "executable": "D:\\Deep_learning_group\\.venv_new\\Scripts\\python.exe",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+      "cpu_count": 4,
+      "ram_total": 12762271744,
+      "ram_available": 4076056576,
+      "cuda_version": null,
+      "gpu": null,
+      "packages": {
+        "torch": "2.14.0",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.9.1",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "psutil": "7.2.2",
+        "pytest": null,
+        "tensorboard": "2.21.0"
+      },
+      "git_commit": "a4ad31146115d6c316ff30324e6451fb56cd2fca",
+      "git_dirty": true
+    },
+    "43": {
+      "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "E:\\SGU26-DL\\Projects\\DL13-WESAD\\.venv\\Scripts\\python.exe",
+      "os": "Windows-11-10.0.28000-SP0",
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cpu_count": 16,
+      "ram_total": 16886784000,
+      "ram_available": 3820707840,
+      "cuda_version": null,
+      "gpu": null,
+      "packages": {
+        "torch": "2.14.0",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.9.1",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "psutil": "7.2.2",
+        "pytest": "9.2.0",
+        "tensorboard": "2.21.0"
+      },
+      "git_commit": "bc755c5c93c1c3a82e13bc4eb0272c5f54b677b4",
+      "git_dirty": true
+    },
+    "44": {
+      "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "E:\\SGU26-DL\\Projects\\DL13-WESAD\\.venv\\Scripts\\python.exe",
+      "os": "Windows-11-10.0.28000-SP0",
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cpu_count": 16,
+      "ram_total": 16886784000,
+      "ram_available": 3979882496,
+      "cuda_version": null,
+      "gpu": null,
+      "packages": {
+        "torch": "2.14.0",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.9.1",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "psutil": "7.2.2",
+        "pytest": "9.2.0",
+        "tensorboard": "2.21.0"
+      },
+      "git_commit": "bc755c5c93c1c3a82e13bc4eb0272c5f54b677b4",
+      "git_dirty": true
+    }
+  },
+  "checks": {
+    "configurations_match": true,
+    "oof_identity_match": true,
+    "subject_metrics_recomputed": true
+  },
+  "scope": "Aggregation of stored results; checkpoint replay reports were read."
+}
