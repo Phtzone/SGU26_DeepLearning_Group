@@ -295,7 +295,7 @@ def run_preflight(config, split, group_id):
         if reference_file.exists():
             ref = read_json(reference_file)
             assert ref['split_checksum'] == digest(split)
-            assert ref['effective_config']['training'] == config['training']
+            assert ref['effective_config']['training'] == {**config['training'], 'seeds': [42]}
             assert ref['frozen_windows_sha256'] == file_hash(ROOT / config['data']['common_rate_test'] / 'window_index/windows.csv')
         else:
             ref = verify_reference(config, split)

@@ -1,0 +1,115 @@
+Installing preprocessing notebook dependencies
+Collecting pandas
+  Downloading pandas-3.1.2-cp314-cp314-win_amd64.whl.metadata (16 kB)
+Collecting ipython
+  Downloading ipython-9.19.1-py3-none-any.whl.metadata (4.6 kB)
+Requirement already satisfied: numpy>=2.3.3 in .\.venv\Lib\site-packages (from pandas) (2.5.3)
+Requirement already satisfied: python-dateutil>=2.9.0 in .\.venv\Lib\site-packages (from pandas) (4.0.0)
+Requirement already satisfied: tzdata in .\.venv\Lib\site-packages (from pandas) (2026.6)
+Requirement already satisfied: colorama>=0.4.4 in .\.venv\Lib\site-packages (from ipython) (0.4.6)
+Collecting ipython-pygments-lexers>=1.0.0 (from ipython)
+  Downloading ipython_pygments_lexers-1.2.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting jedi>=0.18.2 (from ipython)
+  Downloading jedi-0.20.2-py2.py3-none-any.whl.metadata (24 kB)
+Collecting matplotlib-inline>=0.1.6 (from ipython)
+  Downloading matplotlib_inline-0.2.2-py3-none-any.whl.metadata (2.4 kB)
+Collecting prompt_toolkit<3.1.0,>=3.0.41 (from ipython)
+  Downloading prompt_toolkit-3.0.53-py3-none-any.whl.metadata (6.4 kB)
+Requirement already satisfied: psutil>=7 in .\.venv\Lib\site-packages (from ipython) (7.2.2)
+Requirement already satisfied: pygments>=2.14.0 in .\.venv\Lib\site-packages (from ipython) (2.21.0)
+Collecting stack_data>=0.6.0 (from ipython)
+  Downloading stack_data-0.6.3-py3-none-any.whl.metadata (18 kB)
+Collecting traitlets>=5.13.0 (from ipython)
+  Using cached traitlets-5.16.1-py3-none-any.whl.metadata (10 kB)
+Collecting wcwidth>=0.1.4 (from prompt_toolkit<3.1.0,>=3.0.41->ipython)
+  Downloading wcwidth-0.9.6-cp310-abi3-win_amd64.whl.metadata (26 kB)
+Collecting parso<0.9.0,>=0.8.7 (from jedi>=0.18.2->ipython)
+  Downloading parso-0.8.8-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting executing>=1.2.0 (from stack_data>=0.6.0->ipython)
+  Downloading executing-2.3.0-py3-none-any.whl.metadata (9.1 kB)
+Collecting asttokens>=2.1.0 (from stack_data>=0.6.0->ipython)
+  Downloading asttokens-3.0.2-py3-none-any.whl.metadata (5.7 kB)
+Collecting pure-eval (from stack_data>=0.6.0->ipython)
+  Downloading pure_eval-0.2.4-py3-none-any.whl.metadata (6.4 kB)
+Downloading pandas-3.1.2-cp314-cp314-win_amd64.whl (10.8 MB)
+   ---------------------------------------- 10.8/10.8 MB 8.2 MB/s  0:00:01
+Downloading ipython-9.19.1-py3-none-any.whl (649 kB)
+   ---------------------------------------- 649.9/649.9 kB 7.3 MB/s  0:00:00
+Downloading prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
+Downloading ipython_pygments_lexers-1.2.0-py3-none-any.whl (8.7 kB)
+Downloading jedi-0.20.2-py2.py3-none-any.whl (4.9 MB)
+   ---------------------------------------- 4.9/4.9 MB 8.1 MB/s  0:00:00
+Downloading parso-0.8.8-py2.py3-none-any.whl (107 kB)
+Downloading matplotlib_inline-0.2.2-py3-none-any.whl (9.5 kB)
+Downloading stack_data-0.6.3-py3-none-any.whl (24 kB)
+Downloading asttokens-3.0.2-py3-none-any.whl (28 kB)
+Downloading executing-2.3.0-py3-none-any.whl (29 kB)
+Using cached traitlets-5.16.1-py3-none-any.whl (86 kB)
+Downloading wcwidth-0.9.6-cp310-abi3-win_amd64.whl (620 kB)
+   ---------------------------------------- 620.5/620.5 kB 6.8 MB/s  0:00:00
+Downloading pure_eval-0.2.4-py3-none-any.whl (11 kB)
+Installing collected packages: pure-eval, wcwidth, traitlets, parso, ipython-pygments-lexers, executing, asttokens, stack_data, prompt_toolkit, pandas, matplotlib-inline, jedi, ipython
+
+Successfully installed asttokens-3.0.2 executing-2.3.0 ipython-9.19.1 ipython-pygments-lexers-1.2.0 jedi-0.20.2 matplotlib-inline-0.2.2 pandas-3.1.2 parso-0.8.8 prompt_toolkit-3.0.53 pure-eval-0.2.4 stack_data-0.6.3 traitlets-5.16.1 wcwidth-0.9.6
+Notebook cell 2
+Nguồn: E:\SGU26-DL\Projects\DL13-WESAD\data\raw\WESAD
+Đầu ra: E:\SGU26-DL\Projects\DL13-WESAD\data\processed\common_rate_64hz
+Subjects: 15 | Channels: 14
+Notebook cell 4
+[OK] S2: X=(389056, 14), raw_suspicious=0
+[OK] S3: X=(415552, 14), raw_suspicious=83
+[OK] S4: X=(411072, 14), raw_suspicious=0
+[OK] S5: X=(400512, 14), raw_suspicious=0
+[OK] S6: X=(452544, 14), raw_suspicious=0
+[OK] S7: X=(335232, 14), raw_suspicious=0
+[OK] S8: X=(349824, 14), raw_suspicious=0
+[OK] S9: X=(334272, 14), raw_suspicious=0
+[OK] S10: X=(351744, 14), raw_suspicious=0
+[OK] S11: X=(334912, 14), raw_suspicious=0
+[OK] S13: X=(354368, 14), raw_suspicious=0
+[OK] S14: X=(355072, 14), raw_suspicious=0
+[OK] S15: X=(336128, 14), raw_suspicious=0
+[OK] S16: X=(360384, 14), raw_suspicious=0
+[OK] S17: X=(378880, 14), raw_suspicious=0
+   Subject  Duration_sec  ...  Suspicious_samples_700  Invalid_samples_64
+0       S2        6079.0  ...                       0                   0
+1       S3        6493.0  ...                      83                 265
+2       S4        6423.0  ...                       0                   0
+3       S5        6258.0  ...                       0                   0
+4       S6        7071.0  ...                       0                   0
+5       S7        5238.0  ...                       0                   0
+6       S8        5466.0  ...                       0                   0
+7       S9        5223.0  ...                       0                   0
+8      S10        5496.0  ...                       0                   0
+9      S11        5233.0  ...                       0                   0
+10     S13        5537.0  ...                       0                   0
+11     S14        5548.0  ...                       0                   0
+12     S15        5252.0  ...                       0                   0
+13     S16        5631.0  ...                       0                   0
+14     S17        5920.0  ...                       0                   0
+
+[15 rows x 7 columns]
+Đã lưu tại: E:\SGU26-DL\Projects\DL13-WESAD\data\processed\common_rate_64hz
+Notebook cell 6
+   Subject         Shape    Dtype  Finite  Invalid_64  Passed
+0       S2  (389056, 14)  float32    True           0    True
+1       S3  (415552, 14)  float32    True         265    True
+2       S4  (411072, 14)  float32    True           0    True
+3       S5  (400512, 14)  float32    True           0    True
+4       S6  (452544, 14)  float32    True           0    True
+5       S7  (335232, 14)  float32    True           0    True
+6       S8  (349824, 14)  float32    True           0    True
+7       S9  (334272, 14)  float32    True           0    True
+8      S10  (351744, 14)  float32    True           0    True
+9      S11  (334912, 14)  float32    True           0    True
+10     S13  (354368, 14)  float32    True           0    True
+11     S14  (355072, 14)  float32    True           0    True
+12     S15  (336128, 14)  float32    True           0    True
+13     S16  (360384, 14)  float32    True           0    True
+14     S17  (378880, 14)  float32    True           0    True
+Passed: 15 / 15
+All 33 processed files match the reference. Starting the seed queue.
+SESSION=results\native_rate_cnn1d_window_zscore_grouped5fold_v1\session_logs\20261211T044417Z_836cc68e
+RUN seed=43 group=20261211T044417Z_cd8b20f6 log=results\native_rate_cnn1d_window_zscore_grouped5fold_v1\session_logs\20261211T044417Z_836cc68e\seed_43\execution.log
+FINISHED seed=43 status=completed snapshot=E:\SGU26-DL-history\20261211T123133748+0700_bc755c5c
+RUN seed=44 group=20261211T053157Z_9887c10d log=results\native_rate_cnn1d_window_zscore_grouped5fold_v1\session_logs\20261211T044417Z_836cc68e\seed_44\execution.log

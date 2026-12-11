@@ -1,0 +1,784 @@
+{
+  "layers": {
+    "chest": [
+      {
+        "layer": "Conv1d(8, 28, kernel_size=(35,), stride=(16,), padding=(17,))",
+        "input_shape": [
+          8,
+          21000
+        ],
+        "output_shape": [
+          28,
+          1313
+        ],
+        "parameters": 7868,
+        "receptive_field_samples": 35,
+        "receptive_field_seconds": 0.05
+      },
+      {
+        "layer": "BatchNorm1d(28, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)",
+        "input_shape": [
+          28,
+          1313
+        ],
+        "output_shape": [
+          28,
+          1313
+        ],
+        "parameters": 56,
+        "receptive_field_samples": 35,
+        "receptive_field_seconds": 0.05
+      },
+      {
+        "layer": "ReLU()",
+        "input_shape": [
+          28,
+          1313
+        ],
+        "output_shape": [
+          28,
+          1313
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 35,
+        "receptive_field_seconds": 0.05
+      },
+      {
+        "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+        "input_shape": [
+          28,
+          1313
+        ],
+        "output_shape": [
+          28,
+          656
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 51,
+        "receptive_field_seconds": 0.07285714285714286
+      },
+      {
+        "layer": "Conv1d(28, 56, kernel_size=(5,), stride=(1,), padding=(2,))",
+        "input_shape": [
+          28,
+          656
+        ],
+        "output_shape": [
+          56,
+          656
+        ],
+        "parameters": 7896,
+        "receptive_field_samples": 179,
+        "receptive_field_seconds": 0.2557142857142857
+      },
+      {
+        "layer": "BatchNorm1d(56, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)",
+        "input_shape": [
+          56,
+          656
+        ],
+        "output_shape": [
+          56,
+          656
+        ],
+        "parameters": 112,
+        "receptive_field_samples": 179,
+        "receptive_field_seconds": 0.2557142857142857
+      },
+      {
+        "layer": "ReLU()",
+        "input_shape": [
+          56,
+          656
+        ],
+        "output_shape": [
+          56,
+          656
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 179,
+        "receptive_field_seconds": 0.2557142857142857
+      },
+      {
+        "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+        "input_shape": [
+          56,
+          656
+        ],
+        "output_shape": [
+          56,
+          328
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 211,
+        "receptive_field_seconds": 0.30142857142857143
+      },
+      {
+        "layer": "Conv1d(56, 80, kernel_size=(3,), stride=(1,), padding=(1,))",
+        "input_shape": [
+          56,
+          328
+        ],
+        "output_shape": [
+          80,
+          328
+        ],
+        "parameters": 13520,
+        "receptive_field_samples": 339,
+        "receptive_field_seconds": 0.48428571428571426
+      },
+      {
+        "layer": "BatchNorm1d(80, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)",
+        "input_shape": [
+          80,
+          328
+        ],
+        "output_shape": [
+          80,
+          328
+        ],
+        "parameters": 160,
+        "receptive_field_samples": 339,
+        "receptive_field_seconds": 0.48428571428571426
+      },
+      {
+        "layer": "ReLU()",
+        "input_shape": [
+          80,
+          328
+        ],
+        "output_shape": [
+          80,
+          328
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 339,
+        "receptive_field_seconds": 0.48428571428571426
+      },
+      {
+        "layer": "AdaptiveAvgPool1d(output_size=1)",
+        "input_shape": [
+          80,
+          328
+        ],
+        "output_shape": [
+          80,
+          1
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 21000,
+        "receptive_field_seconds": 30.0
+      },
+      {
+        "layer": "Flatten(start_dim=1, end_dim=-1)",
+        "input_shape": [
+          80,
+          1
+        ],
+        "output_shape": [
+          80
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 21000,
+        "receptive_field_seconds": 30.0
+      }
+    ],
+    "wrist_acc": [
+      {
+        "layer": "Conv1d(3, 16, kernel_size=(3,), stride=(1,), padding=(1,))",
+        "input_shape": [
+          3,
+          960
+        ],
+        "output_shape": [
+          16,
+          960
+        ],
+        "parameters": 160,
+        "receptive_field_samples": 3,
+        "receptive_field_seconds": 0.09375
+      },
+      {
+        "layer": "BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)",
+        "input_shape": [
+          16,
+          960
+        ],
+        "output_shape": [
+          16,
+          960
+        ],
+        "parameters": 32,
+        "receptive_field_samples": 3,
+        "receptive_field_seconds": 0.09375
+      },
+      {
+        "layer": "ReLU()",
+        "input_shape": [
+          16,
+          960
+        ],
+        "output_shape": [
+          16,
+          960
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 3,
+        "receptive_field_seconds": 0.09375
+      },
+      {
+        "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+        "input_shape": [
+          16,
+          960
+        ],
+        "output_shape": [
+          16,
+          480
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 4,
+        "receptive_field_seconds": 0.125
+      },
+      {
+        "layer": "Conv1d(16, 24, kernel_size=(3,), stride=(1,), padding=(1,))",
+        "input_shape": [
+          16,
+          480
+        ],
+        "output_shape": [
+          24,
+          480
+        ],
+        "parameters": 1176,
+        "receptive_field_samples": 8,
+        "receptive_field_seconds": 0.25
+      },
+      {
+        "layer": "BatchNorm1d(24, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)",
+        "input_shape": [
+          24,
+          480
+        ],
+        "output_shape": [
+          24,
+          480
+        ],
+        "parameters": 48,
+        "receptive_field_samples": 8,
+        "receptive_field_seconds": 0.25
+      },
+      {
+        "layer": "ReLU()",
+        "input_shape": [
+          24,
+          480
+        ],
+        "output_shape": [
+          24,
+          480
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 8,
+        "receptive_field_seconds": 0.25
+      },
+      {
+        "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+        "input_shape": [
+          24,
+          480
+        ],
+        "output_shape": [
+          24,
+          240
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 10,
+        "receptive_field_seconds": 0.3125
+      },
+      {
+        "layer": "Conv1d(24, 16, kernel_size=(3,), stride=(1,), padding=(1,))",
+        "input_shape": [
+          24,
+          240
+        ],
+        "output_shape": [
+          16,
+          240
+        ],
+        "parameters": 1168,
+        "receptive_field_samples": 18,
+        "receptive_field_seconds": 0.5625
+      },
+      {
+        "layer": "BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)",
+        "input_shape": [
+          16,
+          240
+        ],
+        "output_shape": [
+          16,
+          240
+        ],
+        "parameters": 32,
+        "receptive_field_samples": 18,
+        "receptive_field_seconds": 0.5625
+      },
+      {
+        "layer": "ReLU()",
+        "input_shape": [
+          16,
+          240
+        ],
+        "output_shape": [
+          16,
+          240
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 18,
+        "receptive_field_seconds": 0.5625
+      },
+      {
+        "layer": "AdaptiveAvgPool1d(output_size=1)",
+        "input_shape": [
+          16,
+          240
+        ],
+        "output_shape": [
+          16,
+          1
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 960,
+        "receptive_field_seconds": 30.0
+      },
+      {
+        "layer": "Flatten(start_dim=1, end_dim=-1)",
+        "input_shape": [
+          16,
+          1
+        ],
+        "output_shape": [
+          16
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 960,
+        "receptive_field_seconds": 30.0
+      }
+    ],
+    "wrist_bvp": [
+      {
+        "layer": "Conv1d(1, 16, kernel_size=(7,), stride=(1,), padding=(3,))",
+        "input_shape": [
+          1,
+          1920
+        ],
+        "output_shape": [
+          16,
+          1920
+        ],
+        "parameters": 128,
+        "receptive_field_samples": 7,
+        "receptive_field_seconds": 0.109375
+      },
+      {
+        "layer": "BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)",
+        "input_shape": [
+          16,
+          1920
+        ],
+        "output_shape": [
+          16,
+          1920
+        ],
+        "parameters": 32,
+        "receptive_field_samples": 7,
+        "receptive_field_seconds": 0.109375
+      },
+      {
+        "layer": "ReLU()",
+        "input_shape": [
+          16,
+          1920
+        ],
+        "output_shape": [
+          16,
+          1920
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 7,
+        "receptive_field_seconds": 0.109375
+      },
+      {
+        "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+        "input_shape": [
+          16,
+          1920
+        ],
+        "output_shape": [
+          16,
+          960
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 8,
+        "receptive_field_seconds": 0.125
+      },
+      {
+        "layer": "Conv1d(16, 24, kernel_size=(5,), stride=(1,), padding=(2,))",
+        "input_shape": [
+          16,
+          960
+        ],
+        "output_shape": [
+          24,
+          960
+        ],
+        "parameters": 1944,
+        "receptive_field_samples": 16,
+        "receptive_field_seconds": 0.25
+      },
+      {
+        "layer": "BatchNorm1d(24, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)",
+        "input_shape": [
+          24,
+          960
+        ],
+        "output_shape": [
+          24,
+          960
+        ],
+        "parameters": 48,
+        "receptive_field_samples": 16,
+        "receptive_field_seconds": 0.25
+      },
+      {
+        "layer": "ReLU()",
+        "input_shape": [
+          24,
+          960
+        ],
+        "output_shape": [
+          24,
+          960
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 16,
+        "receptive_field_seconds": 0.25
+      },
+      {
+        "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+        "input_shape": [
+          24,
+          960
+        ],
+        "output_shape": [
+          24,
+          480
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 18,
+        "receptive_field_seconds": 0.28125
+      },
+      {
+        "layer": "Conv1d(24, 24, kernel_size=(3,), stride=(1,), padding=(1,))",
+        "input_shape": [
+          24,
+          480
+        ],
+        "output_shape": [
+          24,
+          480
+        ],
+        "parameters": 1752,
+        "receptive_field_samples": 26,
+        "receptive_field_seconds": 0.40625
+      },
+      {
+        "layer": "BatchNorm1d(24, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)",
+        "input_shape": [
+          24,
+          480
+        ],
+        "output_shape": [
+          24,
+          480
+        ],
+        "parameters": 48,
+        "receptive_field_samples": 26,
+        "receptive_field_seconds": 0.40625
+      },
+      {
+        "layer": "ReLU()",
+        "input_shape": [
+          24,
+          480
+        ],
+        "output_shape": [
+          24,
+          480
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 26,
+        "receptive_field_seconds": 0.40625
+      },
+      {
+        "layer": "AdaptiveAvgPool1d(output_size=1)",
+        "input_shape": [
+          24,
+          480
+        ],
+        "output_shape": [
+          24,
+          1
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 1920,
+        "receptive_field_seconds": 30.0
+      },
+      {
+        "layer": "Flatten(start_dim=1, end_dim=-1)",
+        "input_shape": [
+          24,
+          1
+        ],
+        "output_shape": [
+          24
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 1920,
+        "receptive_field_seconds": 30.0
+      }
+    ],
+    "wrist_slow": [
+      {
+        "layer": "Conv1d(2, 8, kernel_size=(3,), stride=(1,), padding=(1,))",
+        "input_shape": [
+          2,
+          120
+        ],
+        "output_shape": [
+          8,
+          120
+        ],
+        "parameters": 56,
+        "receptive_field_samples": 3,
+        "receptive_field_seconds": 0.75
+      },
+      {
+        "layer": "BatchNorm1d(8, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)",
+        "input_shape": [
+          8,
+          120
+        ],
+        "output_shape": [
+          8,
+          120
+        ],
+        "parameters": 16,
+        "receptive_field_samples": 3,
+        "receptive_field_seconds": 0.75
+      },
+      {
+        "layer": "ReLU()",
+        "input_shape": [
+          8,
+          120
+        ],
+        "output_shape": [
+          8,
+          120
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 3,
+        "receptive_field_seconds": 0.75
+      },
+      {
+        "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+        "input_shape": [
+          8,
+          120
+        ],
+        "output_shape": [
+          8,
+          60
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 4,
+        "receptive_field_seconds": 1.0
+      },
+      {
+        "layer": "Conv1d(8, 12, kernel_size=(3,), stride=(1,), padding=(1,))",
+        "input_shape": [
+          8,
+          60
+        ],
+        "output_shape": [
+          12,
+          60
+        ],
+        "parameters": 300,
+        "receptive_field_samples": 8,
+        "receptive_field_seconds": 2.0
+      },
+      {
+        "layer": "BatchNorm1d(12, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)",
+        "input_shape": [
+          12,
+          60
+        ],
+        "output_shape": [
+          12,
+          60
+        ],
+        "parameters": 24,
+        "receptive_field_samples": 8,
+        "receptive_field_seconds": 2.0
+      },
+      {
+        "layer": "ReLU()",
+        "input_shape": [
+          12,
+          60
+        ],
+        "output_shape": [
+          12,
+          60
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 8,
+        "receptive_field_seconds": 2.0
+      },
+      {
+        "layer": "MaxPool1d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)",
+        "input_shape": [
+          12,
+          60
+        ],
+        "output_shape": [
+          12,
+          30
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 10,
+        "receptive_field_seconds": 2.5
+      },
+      {
+        "layer": "Conv1d(12, 8, kernel_size=(3,), stride=(1,), padding=(1,))",
+        "input_shape": [
+          12,
+          30
+        ],
+        "output_shape": [
+          8,
+          30
+        ],
+        "parameters": 296,
+        "receptive_field_samples": 18,
+        "receptive_field_seconds": 4.5
+      },
+      {
+        "layer": "BatchNorm1d(8, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)",
+        "input_shape": [
+          8,
+          30
+        ],
+        "output_shape": [
+          8,
+          30
+        ],
+        "parameters": 16,
+        "receptive_field_samples": 18,
+        "receptive_field_seconds": 4.5
+      },
+      {
+        "layer": "ReLU()",
+        "input_shape": [
+          8,
+          30
+        ],
+        "output_shape": [
+          8,
+          30
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 18,
+        "receptive_field_seconds": 4.5
+      },
+      {
+        "layer": "AdaptiveAvgPool1d(output_size=1)",
+        "input_shape": [
+          8,
+          30
+        ],
+        "output_shape": [
+          8,
+          1
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 120,
+        "receptive_field_seconds": 30.0
+      },
+      {
+        "layer": "Flatten(start_dim=1, end_dim=-1)",
+        "input_shape": [
+          8,
+          1
+        ],
+        "output_shape": [
+          8
+        ],
+        "parameters": 0,
+        "receptive_field_samples": 120,
+        "receptive_field_seconds": 30.0
+      }
+    ]
+  },
+  "trainable_parameters": 45339,
+  "input_shapes": {
+    "chest": [
+      8,
+      21000
+    ],
+    "wrist_acc": [
+      3,
+      960
+    ],
+    "wrist_bvp": [
+      1,
+      1920
+    ],
+    "wrist_slow": [
+      2,
+      120
+    ]
+  },
+  "device": "cpu",
+  "batch_size": 32,
+  "input_batch_bytes": 22149120,
+  "loader_seconds": 0.08197030000155792,
+  "forward_and_loss_seconds": 0.08509129998856224,
+  "backward_seconds": 0.07901280000805855,
+  "windows_per_second_forward_backward": 194.99817494297181,
+  "process_rss_bytes": 603443200,
+  "process_peak_working_set_bytes": 1862721536,
+  "model_type": "cnn1d",
+  "gradients_before_clip_by_branch": {
+    "chest": 0.14461082220077515,
+    "wrist_acc": 0.07740720361471176,
+    "wrist_bvp": 0.08537249267101288,
+    "wrist_slow": 0.1502949744462967
+  },
+  "global_gradient_norm_before_clip": 1.90389883518219,
+  "class_weights_fold_1": [
+    0.6144170165061951,
+    1.1349419355392456,
+    2.0352563858032227
+  ],
+  "scheduler": null,
+  "validation_mode_state_unchanged": true,
+  "validation_batch_loss": 1.0581380447637498,
+  "test_model_calls": 0,
+  "checkpoint_reload": true,
+  "tensorboard_readback": true,
+  "seeded_initial_state_equal": true
+}

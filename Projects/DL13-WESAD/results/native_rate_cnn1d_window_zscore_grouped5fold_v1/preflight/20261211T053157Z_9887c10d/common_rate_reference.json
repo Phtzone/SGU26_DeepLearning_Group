@@ -1,0 +1,205 @@
+{
+  "experiment_id": "common_rate64_cnn1d_grouped5fold_v1",
+  "variant": "window_zscore",
+  "training_group_id": "20261124_full_seed42",
+  "test_evaluation_id": "20261125_cnn_gru_seed42",
+  "effective_config": {
+    "experiment": {
+      "id": "common_rate64_cnn1d_grouped5fold_v1",
+      "model": "cnn1d",
+      "status": "implemented"
+    },
+    "split": {
+      "protocol": "grouped_subject_wise_5fold",
+      "manifest": "splits/grouped_5fold_seed42.json",
+      "split_seed": 42
+    },
+    "data": {
+      "sampling_rate": 64,
+      "window_seconds": 30,
+      "stride_seconds": 15,
+      "sensors": [
+        "chest_ACC",
+        "chest_ECG",
+        "chest_EMG",
+        "chest_EDA",
+        "chest_Temp",
+        "chest_Resp",
+        "wrist_ACC",
+        "wrist_BVP",
+        "wrist_EDA",
+        "wrist_TEMP"
+      ],
+      "labels": [
+        1,
+        2,
+        3
+      ],
+      "max_windows_per_subject": null,
+      "source": "common_rate",
+      "processed_dir": "data/processed/common_rate_64hz",
+      "channels": [
+        "chest_ACC_X",
+        "chest_ACC_Y",
+        "chest_ACC_Z",
+        "chest_ECG",
+        "chest_EMG",
+        "chest_EDA",
+        "chest_Temp",
+        "chest_Resp",
+        "wrist_ACC_X",
+        "wrist_ACC_Y",
+        "wrist_ACC_Z",
+        "wrist_BVP",
+        "wrist_EDA",
+        "wrist_TEMP"
+      ],
+      "quality_policy": "all_samples_valid"
+    },
+    "training": {
+      "seeds": [
+        42
+      ],
+      "max_epochs": 100,
+      "batch_size": 32,
+      "optimizer": "adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "loss": "weighted_cross_entropy",
+      "early_stopping_patience": 15,
+      "early_stopping_min_delta": 0.001,
+      "gradient_clip_norm": 1.0
+    },
+    "selection": {
+      "metric": "val_subject_macro_f1",
+      "mode": "max",
+      "tie_breaker": "val_loss"
+    },
+    "runtime": {
+      "device": "auto",
+      "num_workers": 0,
+      "deterministic": true,
+      "parallel_folds": 1,
+      "torch_threads": 2
+    },
+    "logging": {
+      "log_every_iteration": true,
+      "log_every_epoch": true,
+      "flush_each_iteration": true,
+      "console": {
+        "enabled": true,
+        "progress": "auto"
+      }
+    },
+    "tracking": {
+      "backend": "tensorboard",
+      "strict": true,
+      "local": {
+        "enabled": true
+      },
+      "tensorboard": {
+        "enabled": true,
+        "log_every_epoch": true,
+        "log_every_batch": true,
+        "batch_log_frequency": 1,
+        "flush_secs": 10,
+        "max_queue": 10,
+        "log_figures": true
+      }
+    },
+    "model": {
+      "dropout": 0.3
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "best_epoch": 10,
+      "best_val_subject_macro_f1": 0.29495235698975497,
+      "epochs": 17,
+      "batches": 680,
+      "training_seconds": 118.14385080000284,
+      "trainable_parameters": 47075,
+      "normalization_sha256": "ad832fe3bed9803c0245a61d5ee057b53f320801ab484ad657e7505ee038f18f",
+      "checkpoint_sha256": "6d5f5fb3f3634f10c38fe6ee93be668a4e6cb0c13ed3a7d52e0c18b75908fd36"
+    },
+    {
+      "fold": 2,
+      "best_epoch": 2,
+      "best_val_subject_macro_f1": 0.5073698364449316,
+      "epochs": 17,
+      "batches": 680,
+      "training_seconds": 128.96213350000107,
+      "trainable_parameters": 47075,
+      "normalization_sha256": "ce0b70fd0eb299eaea08010379dd1253df482f26231d07e4c336b46fbd4d8d3c",
+      "checkpoint_sha256": "e003ad7be76deba55f4c5d0b90ced6dd445cc5b360a0f24fc34a50a143bcb573"
+    },
+    {
+      "fold": 3,
+      "best_epoch": 8,
+      "best_val_subject_macro_f1": 0.6568973150399874,
+      "epochs": 23,
+      "batches": 943,
+      "training_seconds": 179.51624919999813,
+      "trainable_parameters": 47075,
+      "normalization_sha256": "5ae01d56b5c528013d0e8fc1869243201995d191e360f38ce5b5fd64d1f35e13",
+      "checkpoint_sha256": "f5951c11cf61bdb0e075eda6453689d0116cc8a422058fd6f57b77dc68f46784"
+    },
+    {
+      "fold": 4,
+      "best_epoch": 1,
+      "best_val_subject_macro_f1": 0.5434896103271364,
+      "epochs": 16,
+      "batches": 656,
+      "training_seconds": 136.05510799999684,
+      "trainable_parameters": 47075,
+      "normalization_sha256": "a9dfa020193a115e04608f6cf1bf0c17bdcea97a85f77d334eac10817538104f",
+      "checkpoint_sha256": "17bcc9aa3d4db06de442278fc7f0a5d8e306bfef64a6560b743f3a0382883386"
+    },
+    {
+      "fold": 5,
+      "best_epoch": 16,
+      "best_val_subject_macro_f1": 0.8244324216269424,
+      "epochs": 31,
+      "batches": 1271,
+      "training_seconds": 263.8001740000036,
+      "trainable_parameters": 47075,
+      "normalization_sha256": "008c0b39c8696109d2a5aa395b9cc61df47407272e4190ec1298473032775dc7",
+      "checkpoint_sha256": "8d42d2e09547ba39c42a49c8e5b60f42ea6d8804959dc633e542a92e648f6aa1"
+    }
+  ],
+  "mean_best_validation_subject_macro_f1": 0.5654283080857506,
+  "test_subject_macro_f1_mean": 0.3963875497184149,
+  "windows": 2134,
+  "window_ids_and_raw_labels_equal": true,
+  "window_zscore_channels": [
+    "chest_ACC_X",
+    "chest_ACC_Y",
+    "chest_ACC_Z",
+    "chest_ECG",
+    "chest_EMG",
+    "chest_Resp",
+    "wrist_ACC_X",
+    "wrist_ACC_Y",
+    "wrist_ACC_Z",
+    "wrist_BVP"
+  ],
+  "train_zscore_only_channels": [
+    "chest_EDA",
+    "chest_Temp",
+    "wrist_EDA",
+    "wrist_TEMP"
+  ],
+  "std_floor": 1e-08,
+  "ddof": 0,
+  "train_scalers_refitted_and_verified": 5,
+  "window_zscore_source_sha256": "1fbe479a3bdbc2afcff73818af47d9c7189e2c32dc0376942e86805726ccfb3e",
+  "probe_script_sha256_at_training": "f2c8fb27229a74fb67865c8a425604b76fefe484ec2546d048cb824c767599ca",
+  "probe_script_sha256_in_checkout": "38fdfb74366e54e3894ccf705021f22f03eb9c011b49c08d704365262fea0b36",
+  "frozen_index_metadata_sha256": "178be4148af5aa167ac914824d50bd7cb4319b07a7505fef9d65a9975c2705b7",
+  "frozen_windows_sha256": "8df9d2b44c0c4c03081aa6808d8ef1b522e4236e3958d19189ccffc14a8be5bb",
+  "common_rate_fingerprint": "9f2f09b7aee2ec94134a4734d7b9a1382e03936a49ecb9e8c5952e3b92760772",
+  "split_checksum": "239949dfebabd802091d14a4494d2216aee9809b0e2993dacdbdfbcdc7133f2c",
+  "comparison_recorded_process_memory": null,
+  "comparison_recorded_device": "cpu"
+}

@@ -1,0 +1,48 @@
+NATIVE_GROUP=20261211T040822Z_58f0b3e0
+CACHE S2: checking raw hash
+PASS cache S2: 137 windows
+CACHE S3: checking raw hash
+PASS cache S3: 136 windows
+CACHE S4: checking raw hash
+PASS cache S4: 140 windows
+CACHE S5: checking raw hash
+PASS cache S5: 142 windows
+CACHE S6: checking raw hash
+PASS cache S6: 142 windows
+CACHE S7: checking raw hash
+PASS cache S7: 142 windows
+CACHE S8: checking raw hash
+PASS cache S8: 142 windows
+CACHE S9: checking raw hash
+PASS cache S9: 141 windows
+CACHE S10: checking raw hash
+PASS cache S10: 147 windows
+CACHE S11: checking raw hash
+PASS cache S11: 144 windows
+CACHE S13: checking raw hash
+PASS cache S13: 144 windows
+CACHE S14: checking raw hash
+PASS cache S14: 143 windows
+CACHE S15: checking raw hash
+PASS cache S15: 144 windows
+CACHE S16: checking raw hash
+PASS cache S16: 143 windows
+CACHE S17: checking raw hash
+PASS cache S17: 147 windows
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "E:\SGU26-DL\Projects\DL13-WESAD\scripts\run_native_rate.py", line 44, in <module>
+    main()
+    ~~~~^^
+  File "E:\SGU26-DL\Projects\DL13-WESAD\scripts\run_native_rate.py", line 32, in main
+    run_preflight(config, split, group)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\SGU26-DL\Projects\DL13-WESAD\scripts\preflight_native_rate.py", line 301, in run_preflight
+    ref = verify_reference(config, split)
+  File "E:\SGU26-DL\Projects\DL13-WESAD\scripts\native_rate_reference.py", line 35, in verify_reference
+    return verify_frozen_comparison(config, split, Path(temporary) / 'index')
+  File "E:\SGU26-DL\Projects\DL13-WESAD\scripts\native_rate_reference.py", line 158, in verify_frozen_comparison
+    assert recorded_sources['src/data/window_preprocessing.py'] == file_hash(ROOT / 'src/data/window_preprocessing.py')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

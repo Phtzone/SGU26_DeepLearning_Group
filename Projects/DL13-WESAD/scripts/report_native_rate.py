@@ -104,12 +104,12 @@ def confidence(rows_by_method):
     return result
 
 
-def histories(group, reference, split, verification, ref):
+def histories(group, reference, split, verification, ref, training_seed):
     curves, details = {}, []
     for fold in split['folds']:
         fid = fold['fold_id']
         old_dir = reference / f'fold_{fid:02d}/window_zscore'
-        folder = group / f'seed_42/fold_{fid:02d}'
+        folder = group / f'seed_{training_seed}/fold_{fid:02d}'
         metadata = read_json(folder / 'metadata.json')
         old = read_rows(old_dir / 'epochs.csv')
         new = read_rows(folder / 'logs/epochs.csv')
@@ -263,7 +263,7 @@ def local_datetime(value):
     return datetime.fromisoformat(value).astimezone(timezone(timedelta(hours=7)))
 
 
-def report_text(group, result, preflight, ref, summary, aggregated, folds, subjects, details, classes, confident, debug):
+def report_text(group, result, preflight, ref, summary, aggregated, folds, subjects, details, classes, confident, debug, training_seed):
     destination = result / 'comparison'
     v = read_json(result / 'verification.json')
     p = read_json(preflight / 'preflight_verification.json')
@@ -398,7 +398,7 @@ def report_text(group, result, preflight, ref, summary, aggregated, folds, subje
         '', 'Đây là so sánh mô tả ở một seed và 15 subject. Test của đối chứng đã được xem trong quá trình hình thành giả thuyết. '
         'Khác biệt biểu diễn cùng với kiến trúc nhánh, receptive field và pooling đều có thể đóng góp vào chênh lệch.',
         '', '[Hậu kiểm checkpoint và OOF](../verification.json) · [Hình khoa học](../enhanced_visualizations/generation_manifest.json) · '
-        + link(destination, 'Logs và checkpoints theo fold', group / 'seed_42') + '.']
+        + link(destination, 'Logs và checkpoints theo fold', group / f'seed_{training_seed}') + '.']
     return '\n'.join(lines) + '\n'
 
 
@@ -517,6 +517,7 @@ def finalize(group_id):
     result = ROOT / 'results' / group.parent.name / group_id
     manifest = read_json(group / 'experiment_manifest.json')
     config = manifest['effective_config']
+    training_seed, = config['training']['seeds']
     preflight = preflight_directory(config, group_id)
     verification = read_json(result / 'verification.json') if (result / 'verification.json').exists() else verify(group_id)
     assert verification['status'] == 'passed' and verification['group_id'] == group_id
@@ -529,7 +530,7 @@ def finalize(group_id):
     arms = {m: breakdown(rows) for m, rows in predictions.items()}
     aggregate, classes, confusion = metric_tables(arms)
     paired_folds, paired_subjects = (pair_rows(arms, level) for level in ('fold_level', 'subject_level'))
-    curves, details = histories(group, reference_train, split, verification, ref)
+    curves, details = histories(group, reference_train, split, verification, ref, training_seed)
     for row in details:
         test = arms[row['method']]['fold_level'][str(row['fold_id'])]
         row.update({f'test_{metric}': test[metric] for metric in METRICS})
@@ -568,7 +569,7 @@ def finalize(group_id):
             summary['analysis_source_sha256'] = file_hash(Path(__file__))
             write_json(stage / 'comparison_summary.json', summary)
             text = report_text(group, result, preflight, ref, summary, aggregate, paired_folds, paired_subjects,
-                               details, classes, confident, evidence)
+                               details, classes, confident, evidence, training_seed)
             (stage / 'training_report.md').write_text(text, encoding='utf-8')
             stage.rename(comparison)
     else:

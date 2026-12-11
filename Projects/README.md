@@ -1,4 +1,4 @@
-# Projects — Không gian nghiên cứu Deep Learning của nhóm
+﻿# Projects — Không gian nghiên cứu Deep Learning của nhóm
 
 Thư mục này tập hợp source code và bằng chứng thực nghiệm để các thành viên có thể tiếp tục phát triển, kiểm tra kết quả và mở lại dashboard mà không cần huấn luyện lại. Framework chính của dự án hiện tại là **PyTorch**; **TensorBoard** đọc logs đã lưu và không trực tiếp huấn luyện model.
 
@@ -98,7 +98,7 @@ python -m scripts.run_grouped_cv --experiment experiments/e1_cnn/config.yaml
 
 Một lệnh chạy tuần tự đủ 5 folds, tự tạo GROUP_ID mới. Không dùng canonical GROUP_ID để thử cấu hình. Mỗi fold khởi tạo model mới; selection chỉ dựa Validation, Test đánh giá sau khi chọn best checkpoint. Cách chạy một fold và resume an toàn đã có trong [README E1](DL13-WESAD/experiments/e1_cnn/README.md).
 
-Common-rate E1 CNN và E2 GRU 14 kênh đã hoàn tất 5 folds. E3 CNN-GRU hiện đã được triển khai theo cùng dữ liệu/split/training protocol, với window z-score; chưa có lượt huấn luyện E3. Xem [E3 protocol và lệnh preflight](DL13-WESAD/experiments/e3_cnn_gru/README.md). Ablations cảm biến vẫn là kế hoạch. Dùng GROUP_ID riêng cho lượt mới, không sửa artifacts E1/E2.
+Common-rate E1 CNN, E2 GRU và E3 CNN-GRU đã có kết quả huấn luyện. RQ1 đã có so sánh matched-preprocessing trên sáu seeds. RQ2 đã hoàn tất sáu biến thể × ba seeds × năm folds. Native-rate CNN-GRU đã có kết quả năm folds và benchmark cùng GPU cho RQ3. Xem [hồ sơ rà soát và minh chứng ngày 11/12/2026](DL13-WESAD/docs/review_20261211/README.md) để truy xuất báo cáo, lịch sử commit và các mục còn cần hoàn thiện. Dùng GROUP_ID riêng cho lượt mới, giữ hiện vật của các lượt đã hoàn tất.
 
 ## Sử dụng checkpoint cho inference
 

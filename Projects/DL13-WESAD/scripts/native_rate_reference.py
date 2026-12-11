@@ -1,5 +1,6 @@
 """Verify the frozen Common-rate CNN Window Z-score comparison inputs."""
 from collections import Counter
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path, PureWindowsPath
 from tempfile import TemporaryDirectory
 
@@ -142,8 +143,10 @@ def verify_frozen_comparison(config, split, local_index):
     control = record.get('effective_cnn', record.get('effective_model'))
     probe = record['probe']
     assert control['experiment']['model'] == 'cnn1d'
-    for key in ('training', 'selection', 'split', 'model'):
+    for key in ('selection', 'split', 'model'):
         assert control[key] == config[key], key
+    # The reference remains seed 42 while the native runs vary initialization.
+    assert control['training'] == {**config['training'], 'seeds': [42]}, 'training'
     for key in ('window_seconds', 'stride_seconds', 'channels', 'sensors', 'labels'):
         assert control['data'][key] == config['data'][key], key
     unchanged = [c for c in config['data']['channels'] if c not in OSCILLATORY_CHANNELS]
@@ -153,7 +156,18 @@ def verify_frozen_comparison(config, split, local_index):
     assert probe['experiment']['seed'] == 42 and probe['experiment']['early_stopping']
     assert probe['experiment']['epochs_per_variant'] == config['training']['max_epochs']
     recorded_sources = {Path(p).as_posix(): h for p, h in read_json(train / 'source_checksums.json').items()}
-    assert recorded_sources['src/data/window_preprocessing.py'] == file_hash(ROOT / 'src/data/window_preprocessing.py')
+    preprocessing_source = 'src/data/window_preprocessing.py'
+    expected_preprocessing = recorded_sources[preprocessing_source]
+    dataset_type = PreprocessedWindowDataset
+    if file_hash(ROOT / preprocessing_source) != expected_preprocessing:
+        snapshot = (ROOT / 'runs/native_rate_cnn1d_window_zscore_grouped5fold_v1'
+                    / '20261129T143112Z_8c9f8bcf/source' / preprocessing_source)
+        if not snapshot.is_file() or file_hash(snapshot) != expected_preprocessing:
+            raise ValueError('Frozen Common-rate preprocessing source does not match its recorded SHA-256.')
+        spec = spec_from_file_location('_wesad_frozen_window_preprocessing', snapshot)
+        module = module_from_spec(spec)
+        spec.loader.exec_module(module)
+        dataset_type = module.PreprocessedWindowDataset
     frozen = read_json(evaluation / 'frozen_inputs.json')
     assert frozen['manifest_checksum'] == digest(split)
     assert frozen['dataset_fingerprint'] == record['dataset_fingerprint']
@@ -227,7 +241,7 @@ def verify_frozen_comparison(config, split, local_index):
                          if not name.endswith(('running_mean', 'running_var', 'num_batches_tracked')))
         assert state['epoch'] == select.best_epoch and state['mode'] == 'window_zscore' and parameters == 47075
         scaler = read_json(fold_dir / 'normalization.json')
-        train_set = PreprocessedWindowDataset(local_index, fold['train'], control['data']['channels'], 'window_zscore')
+        train_set = dataset_type(local_index, fold['train'], control['data']['channels'], 'window_zscore')
         refit = ChannelScaler().fit(train_set)
         assert scaler['train_subjects'] == fold['train'] and scaler['ddof'] == 0
         assert scaler['sample_count_per_channel'] == refit.count == len(train_set) * 1920
