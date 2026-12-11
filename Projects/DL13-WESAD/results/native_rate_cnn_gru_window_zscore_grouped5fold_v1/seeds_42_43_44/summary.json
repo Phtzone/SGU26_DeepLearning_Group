@@ -1,0 +1,237 @@
+{
+  "status": "verified_summary",
+  "groups": {
+    "42": "20261204T133859Z_e3d3da98",
+    "43": "20261211T095148Z_bc7e1dbe",
+    "44": "20261211T101701Z_62775bd3"
+  },
+  "aggregate": [
+    {
+      "model": "CNN-1D",
+      "metric": "macro_f1",
+      "mean": 0.5055320032912649,
+      "seed_sd": 0.011791430527616574
+    },
+    {
+      "model": "CNN-1D",
+      "metric": "balanced_accuracy",
+      "mean": 0.5649139410335711,
+      "seed_sd": 0.003581896144960496
+    },
+    {
+      "model": "CNN-1D",
+      "metric": "accuracy",
+      "mean": 0.6118235326403564,
+      "seed_sd": 0.013530005568227425
+    },
+    {
+      "model": "CNN-1D",
+      "metric": "stress_recall",
+      "mean": 0.6626716158588812,
+      "seed_sd": 0.025085167277756247
+    },
+    {
+      "model": "CNN-GRU",
+      "metric": "macro_f1",
+      "mean": 0.5059811548368524,
+      "seed_sd": 0.03482003201615817
+    },
+    {
+      "model": "CNN-GRU",
+      "metric": "balanced_accuracy",
+      "mean": 0.5578508879919439,
+      "seed_sd": 0.039754455818380705
+    },
+    {
+      "model": "CNN-GRU",
+      "metric": "accuracy",
+      "mean": 0.6118694748519742,
+      "seed_sd": 0.027056522979904678
+    },
+    {
+      "model": "CNN-GRU",
+      "metric": "stress_recall",
+      "mean": 0.6347001795855901,
+      "seed_sd": 0.05590767160884928
+    }
+  ],
+  "systems": {
+    "20261129T143112Z_8c9f8bcf": {
+      "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+      "executable": "D:\\Deep_learning_group\\.venv_new\\Scripts\\python.exe",
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+      "cpu_count": 4,
+      "ram_total": 12762271744,
+      "ram_available": 4076056576,
+      "cuda_version": null,
+      "gpu": null,
+      "packages": {
+        "torch": "2.14.0",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.9.1",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "psutil": "7.2.2",
+        "pytest": null,
+        "tensorboard": "2.21.0"
+      },
+      "git_commit": "a4ad31146115d6c316ff30324e6451fb56cd2fca",
+      "git_dirty": true
+    },
+    "20261204T133859Z_e3d3da98": {
+      "python": "3.11.16 | packaged by Anaconda, Inc. | (main, Aug 27 2026, 14:36:16) [MSC v.1942 64 bit (AMD64)]",
+      "executable": "C:\\Users\\thach\\anaconda3\\envs\\torch_env\\python.exe",
+      "os": "Windows-10-10.0.26300-SP0",
+      "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "cpu_count": 12,
+      "ram_total": 14877257728,
+      "ram_available": 1936142336,
+      "cuda_version": "12.4",
+      "gpu": "NVIDIA GeForce GTX 1650",
+      "packages": {
+        "torch": "2.6.0+cu124",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "psutil": "7.2.2",
+        "pytest": "9.2.0",
+        "tensorboard": "2.21.0"
+      },
+      "git_commit": "b434372064822e74249ebd4d0ec098dd06f1ec1c",
+      "git_dirty": true
+    },
+    "20261211T044417Z_cd8b20f6": {
+      "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "E:\\SGU26-DL\\Projects\\DL13-WESAD\\.venv\\Scripts\\python.exe",
+      "os": "Windows-11-10.0.28000-SP0",
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cpu_count": 16,
+      "ram_total": 16886784000,
+      "ram_available": 3820707840,
+      "cuda_version": null,
+      "gpu": null,
+      "packages": {
+        "torch": "2.14.0",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.9.1",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "psutil": "7.2.2",
+        "pytest": "9.2.0",
+        "tensorboard": "2.21.0"
+      },
+      "git_commit": "bc755c5c93c1c3a82e13bc4eb0272c5f54b677b4",
+      "git_dirty": true
+    },
+    "20261211T095148Z_bc7e1dbe": {
+      "python": "3.11.18 (main, Dec  1 2026, 15:59:28) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "E:\\SGU26-DL\\Projects\\DL13-WESAD\\.venv-cuda\\Scripts\\python.exe",
+      "os": "Windows-10-10.0.28000-SP0",
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cpu_count": 16,
+      "ram_total": 16886784000,
+      "ram_available": 2788020224,
+      "cuda_version": "12.4",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "packages": {
+        "torch": "2.6.0+cu124",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "PyYAML": "6.0.4",
+        "matplotlib": "3.11.2",
+        "psutil": "7.2.2",
+        "pytest": "9.2.0",
+        "tensorboard": "2.21.0"
+      },
+      "git_commit": "6f729aac9d5653f30dccf18fc891b41cbce4b441",
+      "git_dirty": true
+    },
+    "20261211T053157Z_9887c10d": {
+      "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "E:\\SGU26-DL\\Projects\\DL13-WESAD\\.venv\\Scripts\\python.exe",
+      "os": "Windows-11-10.0.28000-SP0",
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cpu_count": 16,
+      "ram_total": 16886784000,
+      "ram_available": 3979882496,
+      "cuda_version": null,
+      "gpu": null,
+      "packages": {
+        "torch": "2.14.0",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.9.1",
+        "PyYAML": "6.0.3",
+        "matplotlib": "3.11.2",
+        "psutil": "7.2.2",
+        "pytest": "9.2.0",
+        "tensorboard": "2.21.0"
+      },
+      "git_commit": "bc755c5c93c1c3a82e13bc4eb0272c5f54b677b4",
+      "git_dirty": true
+    },
+    "20261211T101701Z_62775bd3": {
+      "python": "3.11.18 (main, Dec  1 2026, 15:59:28) [MSC v.1944 64 bit (AMD64)]",
+      "executable": "E:\\SGU26-DL\\Projects\\DL13-WESAD\\.venv-cuda\\Scripts\\python.exe",
+      "os": "Windows-10-10.0.28000-SP0",
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cpu_count": 16,
+      "ram_total": 16886784000,
+      "ram_available": 6857818112,
+      "cuda_version": "12.4",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "packages": {
+        "torch": "2.6.0+cu124",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "scikit-learn": "1.9.1",
+        "PyYAML": "6.0.4",
+        "matplotlib": "3.11.2",
+        "psutil": "7.2.2",
+        "pytest": "9.2.0",
+        "tensorboard": "2.21.0"
+      },
+      "git_commit": "6f729aac9d5653f30dccf18fc891b41cbce4b441",
+      "git_dirty": true
+    }
+  },
+  "source_sha256": {
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/summary.json": "ca7c35f870899709c7a8626ae27dab1c2838e3ef2303a6232db133e3ced64af3",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/verification.json": "01e7ae7a919cf1c81eac6101f013a33519ac08d29aeb1e300973d5ec0938f69e",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/experiment_manifest.json": "10a89b07fc162fd1fcce6be930da5a561fe118e3f3e0c1cfd229dc0ae9b25e5f",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/oof_predictions.csv": "0e8b767c0bd5a1d096747b360ccdc8dea112d247636fcc38f35812c1a579df06",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261129T143112Z_8c9f8bcf/system.json": "50b832c8273eeb1660f133d3609a587bc9f3c7b4a292b95478dd12f4e9e8a327",
+    "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/summary.json": "5617506d36d1037ade5537625dc6928e50b15fed3669ea283b929d4a53facfe1",
+    "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/verification.json": "cd8f3693adb1130db2b33c7d80658b195808706a7f008648b9cacb2944ef4877",
+    "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/experiment_manifest.json": "8b008d608abb22ed5dbae4a589ecc395712264e8124d9873eaf14774837ce1b4",
+    "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/oof_predictions.csv": "d44ab4753c3044ec4aae120183789526de5df52f2c6b47fb5859aa67fcbeac60",
+    "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/system.json": "6bf41abde34d874ffc270e43da802f86fe647100b4270f7825029139eefe5147",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T044417Z_cd8b20f6/summary.json": "380f4e5e44861979d2371fab3394c6202d56933ad0f18d1153bbc2b452c8055c",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T044417Z_cd8b20f6/verification.json": "65f7f8850383416d464e2965da64cc50afa985828b79be710f18093b569921bf",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T044417Z_cd8b20f6/experiment_manifest.json": "9c683c8d5e85238871fda8eca9d7af464b49cc7c20dd782e616125a646ca2300",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T044417Z_cd8b20f6/oof_predictions.csv": "c6500eeab215150409783cbdc1f79280889fe38f214add626c5e0b21f3484780",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T044417Z_cd8b20f6/system.json": "b8de907767ae4524770c240333f1772c5cde248d11d1ae4389a32129baa46d2f",
+    "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261211T095148Z_bc7e1dbe/summary.json": "c66dc24109f88f1a29e0cdf2f581eb739d9a5f96cf844655b3183a1dd15e9358",
+    "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261211T095148Z_bc7e1dbe/verification.json": "ef0e0b6becff50e0a5d985d8d02185c8147261cebbf6fed56d071b9d3d30ae54",
+    "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261211T095148Z_bc7e1dbe/experiment_manifest.json": "836e399d304dabcee88f4797a7aca638e880eec9d8980b55be514e2006da4554",
+    "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261211T095148Z_bc7e1dbe/oof_predictions.csv": "c4cdcd170cf6a6a178eb8a437386ca9de406b802375119611a0c13809d641212",
+    "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261211T095148Z_bc7e1dbe/system.json": "8d9596338b33d6ca6dd39eb60a6d700d79d00e666484c261f61948051c0aadde",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T053157Z_9887c10d/summary.json": "4a14af7b019fc259cc855f373789b65d04b47a50f25b429a2d34536ba7f2f454",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T053157Z_9887c10d/verification.json": "5daecb3d15e36e92582335f0cff0107908c9be2f74a609778f2902a816aa7aab",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T053157Z_9887c10d/experiment_manifest.json": "aa4577723aa7dd0929cfc31bf14774489e38bc167d2185e105e3e6e47eaff3ec",
+    "results/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T053157Z_9887c10d/oof_predictions.csv": "e323f0f0bafd9750a34fa0aa1538a9014bdd916d9c0046e64821692cad0d3ed2",
+    "runs/native_rate_cnn1d_window_zscore_grouped5fold_v1/20261211T053157Z_9887c10d/system.json": "2c79109a6297c72882409a2c051dee75d3863fc94408a19f6dbd552cfae2d62c",
+    "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261211T101701Z_62775bd3/summary.json": "8d6f272fa1a5f4887842e18c164a4694df8676313458cff9c1e3a1bcf03fb274",
+    "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261211T101701Z_62775bd3/verification.json": "1265e76ec729b43fb8dd84e2f57df2002bf3d5b1bbfa5db86a3dcfac76025f8c",
+    "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261211T101701Z_62775bd3/experiment_manifest.json": "e1ca9828aba12fdaec0637e1110e998dcfab11bcf1a75f8f5f263d399b09eb0b",
+    "results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261211T101701Z_62775bd3/oof_predictions.csv": "46094026dab202a3429b1e62000367f74e1b4db749a557507d56a5007239f6a9",
+    "runs/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261211T101701Z_62775bd3/system.json": "625ec30ef1a49d5bf3332aa5dd06b5c33b55908abc7dab29f973c30625f1fa00"
+  },
+  "split_checksum": "239949dfebabd802091d14a4494d2216aee9809b0e2993dacdbdfbcdc7133f2c"
+}

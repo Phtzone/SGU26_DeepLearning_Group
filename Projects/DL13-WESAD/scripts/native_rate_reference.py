@@ -44,7 +44,8 @@ def verify_frozen_cnn_gru_comparison(config, split, local_index):
     control = manifest['effective_config']
     assert control['experiment']['model'] == 'cnn_gru'
     assert control['preprocessing']['window_zscore'] is True
-    for key in ('training', 'selection', 'split', 'model'):
+    assert control['training'] == {**config['training'], 'seeds': [42]}, 'training'
+    for key in ('selection', 'split', 'model'):
         assert control[key] == config[key], key
     for key in ('window_seconds', 'stride_seconds', 'channels', 'sensors', 'labels'):
         assert control['data'][key] == config['data'][key], key
@@ -128,7 +129,7 @@ def verify_frozen_cnn_gru_comparison(config, split, local_index):
         'train_zscore_only_channels': unchanged,
         'std_floor': 1e-8,
         'ddof': 0,
-        'train_scalers_refitted_and_verified': 5,
+        'train_scalers_refitted_and_verified': 0,
         'frozen_index_metadata_sha256': file_hash(index / INDEX_METADATA),
         'frozen_windows_sha256': file_hash(index / 'windows.csv'),
         'common_rate_fingerprint': manifest['dataset_fingerprint'],

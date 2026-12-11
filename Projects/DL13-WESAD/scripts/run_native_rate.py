@@ -1,5 +1,7 @@
-"""Run the audited native-rate CNN-1D experiment end to end."""
+"""Run an audited native-rate experiment end to end."""
 import argparse
+
+import torch
 
 from scripts.preflight_native_rate import require_preflight, run_preflight
 from scripts.run_grouped_cv import run
@@ -24,6 +26,8 @@ def main():
     config = load_config(args.experiment)
     if config['data'].get('source') != 'native_rate':
         parser.error('This entry point only accepts a native-rate configuration.')
+    if config['runtime']['device'] == 'cuda' and not torch.cuda.is_available():
+        parser.error('CUDA is required by this configuration but unavailable.')
     split = load_manifest(ROOT / config['split']['manifest'])
     print('NATIVE_GROUP=' + group, flush=True)
     if args.resume:

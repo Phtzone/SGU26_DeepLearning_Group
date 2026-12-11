@@ -1,0 +1,111 @@
+experiment:
+  id: native_rate_cnn_gru_window_zscore_grouped5fold_v1
+  model: cnn_gru
+  status: implemented
+split:
+  protocol: grouped_subject_wise_5fold
+  manifest: splits/grouped_5fold_seed42.json
+  split_seed: 42
+data:
+  sampling_rate: null
+  window_seconds: 30
+  stride_seconds: 15
+  sensors:
+  - chest_ACC
+  - chest_ECG
+  - chest_EMG
+  - chest_EDA
+  - chest_Temp
+  - chest_Resp
+  - wrist_ACC
+  - wrist_BVP
+  - wrist_EDA
+  - wrist_TEMP
+  labels:
+  - 1
+  - 2
+  - 3
+  max_windows_per_subject: null
+  source: native_rate
+  sampling_rates:
+    chest: 700
+    wrist_acc: 32
+    wrist_bvp: 64
+    wrist_slow: 4
+  channels:
+  - chest_ACC_X
+  - chest_ACC_Y
+  - chest_ACC_Z
+  - chest_ECG
+  - chest_EMG
+  - chest_EDA
+  - chest_Temp
+  - chest_Resp
+  - wrist_ACC_X
+  - wrist_ACC_Y
+  - wrist_ACC_Z
+  - wrist_BVP
+  - wrist_EDA
+  - wrist_TEMP
+  window_zscore_channels:
+  - chest_ACC_X
+  - chest_ACC_Y
+  - chest_ACC_Z
+  - chest_ECG
+  - chest_EMG
+  - chest_Resp
+  - wrist_ACC_X
+  - wrist_ACC_Y
+  - wrist_ACC_Z
+  - wrist_BVP
+  quality_policy: reuse_frozen_common_rate_all_samples_valid
+  processed_dir: data/processed/multirate_native_windows_30s_15s
+  input_audit: results/multirate_input_check/20261129_native_v1
+  common_rate_train: runs/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T175245Z_f7d2d48c
+  common_rate_test: results/window_zscore_test/20261125_cnn_gru_seed42
+  common_rate_comparator_results: results/common_rate64_cnn_gru_window_zscore_grouped5fold_v1/20261130T175245Z_f7d2d48c
+training:
+  seeds:
+  - 43
+  max_epochs: 100
+  batch_size: 32
+  optimizer: adam
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  loss: weighted_cross_entropy
+  early_stopping_patience: 15
+  early_stopping_min_delta: 0.001
+  gradient_clip_norm: 1.0
+selection:
+  metric: val_subject_macro_f1
+  mode: max
+  tie_breaker: val_loss
+runtime:
+  device: cuda
+  num_workers: 0
+  deterministic: true
+  parallel_folds: 1
+  torch_threads: 2
+logging:
+  log_every_iteration: true
+  log_every_epoch: true
+  flush_each_iteration: true
+  console:
+    enabled: true
+    progress: never
+tracking:
+  backend: tensorboard
+  strict: true
+  local:
+    enabled: true
+  tensorboard:
+    enabled: true
+    log_every_epoch: true
+    log_every_batch: true
+    batch_log_frequency: 1
+    flush_secs: 10
+    max_queue: 10
+    log_figures: true
+model:
+  hidden_size: 64
+  dropout: 0.3

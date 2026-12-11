@@ -23,3 +23,36 @@ Group `20261204T133859Z_e3d3da98` hoàn tất và đã hậu kiểm **5/5 fold**
 ### Minh chứng & báo cáo
 - [Preflight](../../results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/preflight/20261204T133859Z_e3d3da98/PREFLIGHT_REPORT.md) · [Kiến trúc & sơ đồ](../../results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/preflight/20261204T133859Z_e3d3da98/ARCHITECTURE.md)
 - [Báo cáo huấn luyện & đối chứng RQ3](../../results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/comparison/training_report.md) · [Hậu kiểm](../../results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/verification.json)
+
+
+## CUDA runs for training seeds 43 and 44
+
+From the DL13-WESAD project directory on a Windows host with a CUDA-capable
+NVIDIA GPU, use a separate Python environment. The seed 42 environment is
+recorded in its run's `system.json` (Python 3.11 and PyTorch 2.6.0+cu124).
+For a GPU and driver that support this combination, install the dependencies
+with the following commands. Ensure the history destination has room for
+three copies of the project excluding raw data, caches and environments,
+plus space on the training volume for new run artifacts.
+
+```powershell
+py -3.11 -m venv .venv-cuda
+$gpuPython = '.venv-cuda/Scripts/python.exe'
+& $gpuPython -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+& $gpuPython -m pip install -r requirements.txt -r requirements-tracking.txt
+& $gpuPython -c "import torch; assert torch.cuda.is_available(); print(torch.__version__, torch.cuda.get_device_name(0))"
+& $gpuPython -m scripts.run_native_cnn_gru_seeds --history-root 'X:/DL13-WESAD-history' --operator phtzone
+```
+
+Replace the history path with a writable folder outside the repository and
+supply the actual operator. Prepare the verified WESAD files and the frozen
+Common-rate cache before launching. The native runner validates the input,
+checks a deterministic CUDA batch, runs the five folds, and replays
+evaluation before reporting a seed as complete. The wrapper runs seed 43
+first, saves the logs and a snapshot before proceeding to seed 44, and
+creates the paired CNN-1D comparison after both seeds pass.
+
+Resume on the same host with the original files, runtime and config by
+passing `--seed43 GROUP_ID` and/or `--seed44 GROUP_ID` to the same command.
+Get the group ID from the journal or `results/<experiment>/session_logs`.
+Supply the seed 43 group when continuing after a seed 44 interruption.

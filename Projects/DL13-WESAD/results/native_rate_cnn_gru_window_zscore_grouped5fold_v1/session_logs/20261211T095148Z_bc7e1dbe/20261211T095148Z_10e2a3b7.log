@@ -1,0 +1,3932 @@
+NATIVE_GROUP=20261211T095148Z_bc7e1dbe
+CACHE S2: checking raw hash
+PASS cache S2: 137 windows
+CACHE S3: checking raw hash
+PASS cache S3: 136 windows
+CACHE S4: checking raw hash
+PASS cache S4: 140 windows
+CACHE S5: checking raw hash
+PASS cache S5: 142 windows
+CACHE S6: checking raw hash
+PASS cache S6: 142 windows
+CACHE S7: checking raw hash
+PASS cache S7: 142 windows
+CACHE S8: checking raw hash
+PASS cache S8: 142 windows
+CACHE S9: checking raw hash
+PASS cache S9: 141 windows
+CACHE S10: checking raw hash
+PASS cache S10: 147 windows
+CACHE S11: checking raw hash
+PASS cache S11: 144 windows
+CACHE S13: checking raw hash
+PASS cache S13: 144 windows
+CACHE S14: checking raw hash
+PASS cache S14: 143 windows
+CACHE S15: checking raw hash
+PASS cache S15: 144 windows
+CACHE S16: checking raw hash
+PASS cache S16: 143 windows
+CACHE S17: checking raw hash
+PASS cache S17: 147 windows
+PASS frozen comparison and aligned window index
+PASS native normalization fold 1: all roles scanned, Train-only fit
+PASS native normalization fold 2: all roles scanned, Train-only fit
+PASS native normalization fold 3: all roles scanned, Train-only fit
+PASS native normalization fold 4: all roles scanned, Train-only fit
+PASS native normalization fold 5: all roles scanned, Train-only fit
+E:\SGU26-DL\Projects\DL13-WESAD\src\evaluation\metrics.py:22: RuntimeWarning: Absent classes: stress, amusement; fixed-label macro scores assign zero recall/F1.
+  warnings.warn('Absent classes: ' + ', '.join(absent) + '; fixed-label macro scores assign zero recall/F1.', RuntimeWarning)
+NATIVE_PREFLIGHT=passed
+GROUP_ID=20261211T095148Z_bc7e1dbe
+SELECTED_FOLDS=1,2,3,4,5
+[EXPERIMENT_START] {'group_id': '20261211T095148Z_bc7e1dbe', 'resume': False}
+[NATIVE_INDEX_READY] {'windows': 2134, 'cache_fingerprint': 'f30e5d5b0f2fc7e84a8bce43356dd884e25ccc0a5767eefea75c0b93993dbc13'}
+====================================================================
+DL13-WESAD | DEEP LEARNING EXPERIMENT
+====================================================================
+Experiment            : native_rate_cnn_gru_window_zscore_grouped5fold_v1
+Model                 : cnn_gru
+Fold                  : 01/05
+Training Seed         : 43
+Split Seed            : 42
+Device                : cuda
+Train Subjects        : 9
+Validation Subjects   : 3
+Test Subjects         : 3
+Train Windows         : 1270
+Validation Windows    : 433
+Test Windows          : 431
+Parameters            : 78491
+Optimizer             : adam
+Learning Rate         : 0.001
+Batch Size            : 32
+Max Epochs            : 100
+Early Stopping        : Patience 15
+====================================================================
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 001/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.7805
+  Accuracy            : 0.6480
+  Macro-F1            : 0.6340
+  Balanced Accuracy   : 0.7061
+VALIDATION
+  Loss                : 1.0827
+  Accuracy            : 0.4388
+  Macro-F1            : 0.4383
+  Balanced Accuracy   : 0.4747
+  Subject Macro-F1    : 0.3664
+OPTIMIZATION
+  Train online loss   : 0.9827
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.8 s
+  Total Elapsed       : 0:00:23
+MODEL SELECTION
+  Best Epoch          : 1
+  Best Val subject F1 : 0.3664
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 002/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.4139
+  Accuracy            : 0.7417
+  Macro-F1            : 0.7395
+  Balanced Accuracy   : 0.8335
+VALIDATION
+  Loss                : 1.9344
+  Accuracy            : 0.3441
+  Macro-F1            : 0.3336
+  Balanced Accuracy   : 0.4028
+  Subject Macro-F1    : 0.2717
+OPTIMIZATION
+  Train online loss   : 0.5053
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.5 s
+  Total Elapsed       : 0:00:38
+MODEL SELECTION
+  Best Epoch          : 1
+  Best Val subject F1 : 0.3664
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 003/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.2581
+  Accuracy            : 0.9024
+  Macro-F1            : 0.8811
+  Balanced Accuracy   : 0.8991
+VALIDATION
+  Loss                : 1.9666
+  Accuracy            : 0.5012
+  Macro-F1            : 0.4531
+  Balanced Accuracy   : 0.4544
+  Subject Macro-F1    : 0.3838
+OPTIMIZATION
+  Train online loss   : 0.3358
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.6 s
+  Total Elapsed       : 0:00:51
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 004/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1960
+  Accuracy            : 0.8984
+  Macro-F1            : 0.8855
+  Balanced Accuracy   : 0.9239
+VALIDATION
+  Loss                : 2.1117
+  Accuracy            : 0.5196
+  Macro-F1            : 0.4798
+  Balanced Accuracy   : 0.4891
+  Subject Macro-F1    : 0.3778
+OPTIMIZATION
+  Train online loss   : 0.2772
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.2 s
+  Total Elapsed       : 0:01:06
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 005/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1858
+  Accuracy            : 0.8921
+  Macro-F1            : 0.8805
+  Balanced Accuracy   : 0.9322
+VALIDATION
+  Loss                : 2.1906
+  Accuracy            : 0.4411
+  Macro-F1            : 0.4361
+  Balanced Accuracy   : 0.4762
+  Subject Macro-F1    : 0.3448
+OPTIMIZATION
+  Train online loss   : 0.2572
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.5 s
+  Total Elapsed       : 0:01:20
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 2/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 006/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1871
+  Accuracy            : 0.8882
+  Macro-F1            : 0.8770
+  Balanced Accuracy   : 0.9313
+VALIDATION
+  Loss                : 2.8571
+  Accuracy            : 0.4018
+  Macro-F1            : 0.3893
+  Balanced Accuracy   : 0.4368
+  Subject Macro-F1    : 0.3065
+OPTIMIZATION
+  Train online loss   : 0.1498
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.1 s
+  Total Elapsed       : 0:01:35
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 3/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 007/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1216
+  Accuracy            : 0.9724
+  Macro-F1            : 0.9622
+  Balanced Accuracy   : 0.9516
+VALIDATION
+  Loss                : 2.7673
+  Accuracy            : 0.4827
+  Macro-F1            : 0.4168
+  Balanced Accuracy   : 0.4555
+  Subject Macro-F1    : 0.3450
+OPTIMIZATION
+  Train online loss   : 0.1367
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.8 s
+  Total Elapsed       : 0:01:48
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 4/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 008/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0313
+  Accuracy            : 0.9866
+  Macro-F1            : 0.9836
+  Balanced Accuracy   : 0.9907
+VALIDATION
+  Loss                : 2.7255
+  Accuracy            : 0.4873
+  Macro-F1            : 0.4687
+  Balanced Accuracy   : 0.5086
+  Subject Macro-F1    : 0.3652
+OPTIMIZATION
+  Train online loss   : 0.1773
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.1 s
+  Total Elapsed       : 0:02:03
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 5/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 009/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1121
+  Accuracy            : 0.9732
+  Macro-F1            : 0.9655
+  Balanced Accuracy   : 0.9601
+VALIDATION
+  Loss                : 3.0004
+  Accuracy            : 0.5127
+  Macro-F1            : 0.4703
+  Balanced Accuracy   : 0.4944
+  Subject Macro-F1    : 0.3642
+OPTIMIZATION
+  Train online loss   : 0.1355
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.4 s
+  Total Elapsed       : 0:02:17
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 6/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 010/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0117
+  Accuracy            : 0.9953
+  Macro-F1            : 0.9945
+  Balanced Accuracy   : 0.9949
+VALIDATION
+  Loss                : 3.4255
+  Accuracy            : 0.4226
+  Macro-F1            : 0.4131
+  Balanced Accuracy   : 0.4550
+  Subject Macro-F1    : 0.3190
+OPTIMIZATION
+  Train online loss   : 0.1028
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.2 s
+  Total Elapsed       : 0:02:31
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 7/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 011/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0183
+  Accuracy            : 0.9913
+  Macro-F1            : 0.9910
+  Balanced Accuracy   : 0.9924
+VALIDATION
+  Loss                : 3.4202
+  Accuracy            : 0.4965
+  Macro-F1            : 0.4778
+  Balanced Accuracy   : 0.5061
+  Subject Macro-F1    : 0.3645
+OPTIMIZATION
+  Train online loss   : 0.0471
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.6 s
+  Total Elapsed       : 0:02:45
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 8/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 012/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1312
+  Accuracy            : 0.9488
+  Macro-F1            : 0.9381
+  Balanced Accuracy   : 0.9670
+VALIDATION
+  Loss                : 4.2770
+  Accuracy            : 0.3626
+  Macro-F1            : 0.3547
+  Balanced Accuracy   : 0.4114
+  Subject Macro-F1    : 0.2599
+OPTIMIZATION
+  Train online loss   : 0.1120
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.5 s
+  Total Elapsed       : 0:03:00
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 9/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 013/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0377
+  Accuracy            : 0.9787
+  Macro-F1            : 0.9729
+  Balanced Accuracy   : 0.9861
+VALIDATION
+  Loss                : 4.1939
+  Accuracy            : 0.4018
+  Macro-F1            : 0.3570
+  Balanced Accuracy   : 0.4371
+  Subject Macro-F1    : 0.3001
+OPTIMIZATION
+  Train online loss   : 0.0680
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.9 s
+  Total Elapsed       : 0:03:14
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 10/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 014/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0039
+  Accuracy            : 0.9976
+  Macro-F1            : 0.9976
+  Balanced Accuracy   : 0.9985
+VALIDATION
+  Loss                : 3.5221
+  Accuracy            : 0.4734
+  Macro-F1            : 0.4754
+  Balanced Accuracy   : 0.5046
+  Subject Macro-F1    : 0.3756
+OPTIMIZATION
+  Train online loss   : 0.0679
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.5 s
+  Total Elapsed       : 0:03:27
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 11/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 015/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.2055
+  Accuracy            : 0.9197
+  Macro-F1            : 0.9079
+  Balanced Accuracy   : 0.9507
+VALIDATION
+  Loss                : 4.4689
+  Accuracy            : 0.3533
+  Macro-F1            : 0.3243
+  Balanced Accuracy   : 0.4337
+  Subject Macro-F1    : 0.2704
+OPTIMIZATION
+  Train online loss   : 0.0477
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.4 s
+  Total Elapsed       : 0:03:41
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 12/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 016/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0514
+  Accuracy            : 0.9898
+  Macro-F1            : 0.9861
+  Balanced Accuracy   : 0.9792
+VALIDATION
+  Loss                : 3.6358
+  Accuracy            : 0.4988
+  Macro-F1            : 0.4730
+  Balanced Accuracy   : 0.5070
+  Subject Macro-F1    : 0.3804
+OPTIMIZATION
+  Train online loss   : 0.0836
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.4 s
+  Total Elapsed       : 0:03:54
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 13/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 017/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0162
+  Accuracy            : 0.9921
+  Macro-F1            : 0.9921
+  Balanced Accuracy   : 0.9952
+VALIDATION
+  Loss                : 3.7340
+  Accuracy            : 0.4942
+  Macro-F1            : 0.4826
+  Balanced Accuracy   : 0.5098
+  Subject Macro-F1    : 0.3691
+OPTIMIZATION
+  Train online loss   : 0.0516
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.6 s
+  Total Elapsed       : 0:04:08
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 14/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 01/05 | Epoch 018/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0030
+  Accuracy            : 0.9992
+  Macro-F1            : 0.9990
+  Balanced Accuracy   : 0.9984
+VALIDATION
+  Loss                : 4.0200
+  Accuracy            : 0.4965
+  Macro-F1            : 0.4630
+  Balanced Accuracy   : 0.4957
+  Subject Macro-F1    : 0.3620
+OPTIMIZATION
+  Train online loss   : 0.0332
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.3 s
+  Total Elapsed       : 0:04:22
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.3838
+  Patience            : 15/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+[EARLY_STOPPING] {'epoch': 18, 'patience': 15}
+====================================================================
+FOLD 01/05 COMPLETED
+====================================================================
+Best Epoch            : 3
+Epochs Completed      : 18
+Test Accuracy         : 0.5174
+Test Macro-F1         : 0.5103
+Test Bal. Acc         : 0.5681
+Training Time (s)     : 265.5
+Checkpoint            : E:\SGU26-DL\Projects\DL13-WESAD\runs\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\seed_43\fold_01\checkpoints\best.pt
+====================================================================
+====================================================================
+DL13-WESAD | DEEP LEARNING EXPERIMENT
+====================================================================
+Experiment            : native_rate_cnn_gru_window_zscore_grouped5fold_v1
+Model                 : cnn_gru
+Fold                  : 02/05
+Training Seed         : 43
+Split Seed            : 42
+Device                : cuda
+Train Subjects        : 9
+Validation Subjects   : 3
+Test Subjects         : 3
+Train Windows         : 1275
+Validation Windows    : 426
+Test Windows          : 433
+Parameters            : 78491
+Optimizer             : adam
+Learning Rate         : 0.001
+Batch Size            : 32
+Max Epochs            : 100
+Early Stopping        : Patience 15
+====================================================================
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 001/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.7521
+  Accuracy            : 0.7804
+  Macro-F1            : 0.7070
+  Balanced Accuracy   : 0.6999
+VALIDATION
+  Loss                : 1.2398
+  Accuracy            : 0.3850
+  Macro-F1            : 0.2868
+  Balanced Accuracy   : 0.3425
+  Subject Macro-F1    : 0.2041
+OPTIMIZATION
+  Train online loss   : 0.9641
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.7 s
+  Total Elapsed       : 0:00:22
+MODEL SELECTION
+  Best Epoch          : 1
+  Best Val subject F1 : 0.2041
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 002/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.3259
+  Accuracy            : 0.9263
+  Macro-F1            : 0.8979
+  Balanced Accuracy   : 0.8834
+VALIDATION
+  Loss                : 1.1216
+  Accuracy            : 0.5681
+  Macro-F1            : 0.4716
+  Balanced Accuracy   : 0.5090
+  Subject Macro-F1    : 0.4549
+OPTIMIZATION
+  Train online loss   : 0.5405
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.8 s
+  Total Elapsed       : 0:00:37
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.4549
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 003/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1674
+  Accuracy            : 0.9498
+  Macro-F1            : 0.9358
+  Balanced Accuracy   : 0.9484
+VALIDATION
+  Loss                : 0.8588
+  Accuracy            : 0.6315
+  Macro-F1            : 0.6352
+  Balanced Accuracy   : 0.6985
+  Subject Macro-F1    : 0.5819
+OPTIMIZATION
+  Train online loss   : 0.3198
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.3 s
+  Total Elapsed       : 0:00:50
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.5819
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 004/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1914
+  Accuracy            : 0.9498
+  Macro-F1            : 0.9323
+  Balanced Accuracy   : 0.9321
+VALIDATION
+  Loss                : 1.2273
+  Accuracy            : 0.5962
+  Macro-F1            : 0.6009
+  Balanced Accuracy   : 0.6669
+  Subject Macro-F1    : 0.5229
+OPTIMIZATION
+  Train online loss   : 0.2616
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.9 s
+  Total Elapsed       : 0:01:05
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.5819
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 005/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1878
+  Accuracy            : 0.8878
+  Macro-F1            : 0.8756
+  Balanced Accuracy   : 0.9288
+VALIDATION
+  Loss                : 1.7451
+  Accuracy            : 0.4531
+  Macro-F1            : 0.4160
+  Balanced Accuracy   : 0.5338
+  Subject Macro-F1    : 0.4015
+OPTIMIZATION
+  Train online loss   : 0.2544
+  Learning Rate       : 0.001000
+  Epoch Duration      : 15.3 s
+  Total Elapsed       : 0:01:20
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.5819
+  Patience            : 2/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 006/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0672
+  Accuracy            : 0.9655
+  Macro-F1            : 0.9576
+  Balanced Accuracy   : 0.9779
+VALIDATION
+  Loss                : 1.4602
+  Accuracy            : 0.5610
+  Macro-F1            : 0.5498
+  Balanced Accuracy   : 0.6757
+  Subject Macro-F1    : 0.5451
+OPTIMIZATION
+  Train online loss   : 0.1276
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.1 s
+  Total Elapsed       : 0:01:34
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.5819
+  Patience            : 3/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 007/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1358
+  Accuracy            : 0.9757
+  Macro-F1            : 0.9659
+  Balanced Accuracy   : 0.9570
+VALIDATION
+  Loss                : 2.2183
+  Accuracy            : 0.6150
+  Macro-F1            : 0.4999
+  Balanced Accuracy   : 0.5509
+  Subject Macro-F1    : 0.4895
+OPTIMIZATION
+  Train online loss   : 0.1653
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.2 s
+  Total Elapsed       : 0:01:48
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.5819
+  Patience            : 4/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 008/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1327
+  Accuracy            : 0.9608
+  Macro-F1            : 0.9456
+  Balanced Accuracy   : 0.9467
+VALIDATION
+  Loss                : 2.5017
+  Accuracy            : 0.4977
+  Macro-F1            : 0.4092
+  Balanced Accuracy   : 0.4744
+  Subject Macro-F1    : 0.3859
+OPTIMIZATION
+  Train online loss   : 0.1685
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.9 s
+  Total Elapsed       : 0:02:02
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.5819
+  Patience            : 5/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 009/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1509
+  Accuracy            : 0.9663
+  Macro-F1            : 0.9582
+  Balanced Accuracy   : 0.9409
+VALIDATION
+  Loss                : 1.8321
+  Accuracy            : 0.5892
+  Macro-F1            : 0.5766
+  Balanced Accuracy   : 0.6187
+  Subject Macro-F1    : 0.5188
+OPTIMIZATION
+  Train online loss   : 0.0765
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.2 s
+  Total Elapsed       : 0:02:16
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.5819
+  Patience            : 6/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 010/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0306
+  Accuracy            : 0.9835
+  Macro-F1            : 0.9788
+  Balanced Accuracy   : 0.9887
+VALIDATION
+  Loss                : 1.5989
+  Accuracy            : 0.6033
+  Macro-F1            : 0.5905
+  Balanced Accuracy   : 0.6356
+  Subject Macro-F1    : 0.5466
+OPTIMIZATION
+  Train online loss   : 0.1322
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.6 s
+  Total Elapsed       : 0:02:30
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.5819
+  Patience            : 7/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 011/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0491
+  Accuracy            : 0.9859
+  Macro-F1            : 0.9810
+  Balanced Accuracy   : 0.9808
+VALIDATION
+  Loss                : 1.8940
+  Accuracy            : 0.5869
+  Macro-F1            : 0.5659
+  Balanced Accuracy   : 0.6270
+  Subject Macro-F1    : 0.5238
+OPTIMIZATION
+  Train online loss   : 0.1013
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.7 s
+  Total Elapsed       : 0:02:45
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.5819
+  Patience            : 8/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 012/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1350
+  Accuracy            : 0.9655
+  Macro-F1            : 0.9563
+  Balanced Accuracy   : 0.9403
+VALIDATION
+  Loss                : 2.0746
+  Accuracy            : 0.5845
+  Macro-F1            : 0.5870
+  Balanced Accuracy   : 0.6193
+  Subject Macro-F1    : 0.4930
+OPTIMIZATION
+  Train online loss   : 0.0787
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.3 s
+  Total Elapsed       : 0:02:58
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.5819
+  Patience            : 9/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 013/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0022
+  Accuracy            : 0.9992
+  Macro-F1            : 0.9990
+  Balanced Accuracy   : 0.9995
+VALIDATION
+  Loss                : 1.6193
+  Accuracy            : 0.6479
+  Macro-F1            : 0.6323
+  Balanced Accuracy   : 0.7042
+  Subject Macro-F1    : 0.6118
+OPTIMIZATION
+  Train online loss   : 0.0742
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.2 s
+  Total Elapsed       : 0:03:11
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 014/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0254
+  Accuracy            : 0.9953
+  Macro-F1            : 0.9937
+  Balanced Accuracy   : 0.9904
+VALIDATION
+  Loss                : 2.0666
+  Accuracy            : 0.6643
+  Macro-F1            : 0.6463
+  Balanced Accuracy   : 0.6721
+  Subject Macro-F1    : 0.5912
+OPTIMIZATION
+  Train online loss   : 0.0264
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.5 s
+  Total Elapsed       : 0:03:25
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 015/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0141
+  Accuracy            : 0.9953
+  Macro-F1            : 0.9939
+  Balanced Accuracy   : 0.9933
+VALIDATION
+  Loss                : 2.0038
+  Accuracy            : 0.5986
+  Macro-F1            : 0.5997
+  Balanced Accuracy   : 0.6730
+  Subject Macro-F1    : 0.5524
+OPTIMIZATION
+  Train online loss   : 0.0491
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.4 s
+  Total Elapsed       : 0:03:38
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 2/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 016/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0561
+  Accuracy            : 0.9851
+  Macro-F1            : 0.9849
+  Balanced Accuracy   : 0.9836
+VALIDATION
+  Loss                : 1.8045
+  Accuracy            : 0.6127
+  Macro-F1            : 0.6157
+  Balanced Accuracy   : 0.6750
+  Subject Macro-F1    : 0.5746
+OPTIMIZATION
+  Train online loss   : 0.0715
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.7 s
+  Total Elapsed       : 0:03:52
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 3/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 017/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0271
+  Accuracy            : 0.9945
+  Macro-F1            : 0.9922
+  Balanced Accuracy   : 0.9899
+VALIDATION
+  Loss                : 2.3649
+  Accuracy            : 0.5915
+  Macro-F1            : 0.5516
+  Balanced Accuracy   : 0.6086
+  Subject Macro-F1    : 0.5286
+OPTIMIZATION
+  Train online loss   : 0.0398
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.7 s
+  Total Elapsed       : 0:04:06
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 4/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 018/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0176
+  Accuracy            : 0.9945
+  Macro-F1            : 0.9937
+  Balanced Accuracy   : 0.9931
+VALIDATION
+  Loss                : 2.1960
+  Accuracy            : 0.6268
+  Macro-F1            : 0.6278
+  Balanced Accuracy   : 0.6645
+  Subject Macro-F1    : 0.5708
+OPTIMIZATION
+  Train online loss   : 0.0335
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.8 s
+  Total Elapsed       : 0:04:20
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 5/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 019/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0337
+  Accuracy            : 0.9937
+  Macro-F1            : 0.9913
+  Balanced Accuracy   : 0.9872
+VALIDATION
+  Loss                : 2.4692
+  Accuracy            : 0.5892
+  Macro-F1            : 0.5625
+  Balanced Accuracy   : 0.6203
+  Subject Macro-F1    : 0.5302
+OPTIMIZATION
+  Train online loss   : 0.0897
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.1 s
+  Total Elapsed       : 0:04:33
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 6/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 020/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0016
+  Accuracy            : 0.9992
+  Macro-F1            : 0.9990
+  Balanced Accuracy   : 0.9995
+VALIDATION
+  Loss                : 2.3006
+  Accuracy            : 0.5986
+  Macro-F1            : 0.5895
+  Balanced Accuracy   : 0.6635
+  Subject Macro-F1    : 0.5370
+OPTIMIZATION
+  Train online loss   : 0.0467
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.3 s
+  Total Elapsed       : 0:04:46
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 7/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 021/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0006
+  Accuracy            : 1.0000
+  Macro-F1            : 1.0000
+  Balanced Accuracy   : 1.0000
+VALIDATION
+  Loss                : 2.3423
+  Accuracy            : 0.5915
+  Macro-F1            : 0.5723
+  Balanced Accuracy   : 0.6423
+  Subject Macro-F1    : 0.5407
+OPTIMIZATION
+  Train online loss   : 0.0562
+  Learning Rate       : 0.001000
+  Epoch Duration      : 12.8 s
+  Total Elapsed       : 0:04:59
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 8/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 022/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0068
+  Accuracy            : 0.9984
+  Macro-F1            : 0.9979
+  Balanced Accuracy   : 0.9979
+VALIDATION
+  Loss                : 2.8794
+  Accuracy            : 0.6150
+  Macro-F1            : 0.5522
+  Balanced Accuracy   : 0.5841
+  Subject Macro-F1    : 0.5155
+OPTIMIZATION
+  Train online loss   : 0.0434
+  Learning Rate       : 0.001000
+  Epoch Duration      : 12.3 s
+  Total Elapsed       : 0:05:11
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 9/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 023/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0039
+  Accuracy            : 0.9984
+  Macro-F1            : 0.9983
+  Balanced Accuracy   : 0.9979
+VALIDATION
+  Loss                : 2.7078
+  Accuracy            : 0.6221
+  Macro-F1            : 0.5922
+  Balanced Accuracy   : 0.6559
+  Subject Macro-F1    : 0.5384
+OPTIMIZATION
+  Train online loss   : 0.0357
+  Learning Rate       : 0.001000
+  Epoch Duration      : 12.6 s
+  Total Elapsed       : 0:05:24
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 10/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 024/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0119
+  Accuracy            : 0.9945
+  Macro-F1            : 0.9928
+  Balanced Accuracy   : 0.9966
+VALIDATION
+  Loss                : 2.4191
+  Accuracy            : 0.6150
+  Macro-F1            : 0.6015
+  Balanced Accuracy   : 0.6736
+  Subject Macro-F1    : 0.5659
+OPTIMIZATION
+  Train online loss   : 0.0266
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.9 s
+  Total Elapsed       : 0:05:38
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 11/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 025/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.3832
+  Accuracy            : 0.9537
+  Macro-F1            : 0.9312
+  Balanced Accuracy   : 0.9054
+VALIDATION
+  Loss                : 2.3941
+  Accuracy            : 0.6784
+  Macro-F1            : 0.6485
+  Balanced Accuracy   : 0.6677
+  Subject Macro-F1    : 0.5882
+OPTIMIZATION
+  Train online loss   : 0.0304
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.2 s
+  Total Elapsed       : 0:05:51
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 12/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 026/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0002
+  Accuracy            : 1.0000
+  Macro-F1            : 1.0000
+  Balanced Accuracy   : 1.0000
+VALIDATION
+  Loss                : 2.4322
+  Accuracy            : 0.5986
+  Macro-F1            : 0.5742
+  Balanced Accuracy   : 0.6364
+  Subject Macro-F1    : 0.5396
+OPTIMIZATION
+  Train online loss   : 0.0162
+  Learning Rate       : 0.001000
+  Epoch Duration      : 12.5 s
+  Total Elapsed       : 0:06:04
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 13/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 027/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0054
+  Accuracy            : 0.9969
+  Macro-F1            : 0.9959
+  Balanced Accuracy   : 0.9981
+VALIDATION
+  Loss                : 2.6961
+  Accuracy            : 0.5798
+  Macro-F1            : 0.5676
+  Balanced Accuracy   : 0.6474
+  Subject Macro-F1    : 0.5171
+OPTIMIZATION
+  Train online loss   : 0.0584
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.7 s
+  Total Elapsed       : 0:06:18
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 14/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 02/05 | Epoch 028/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0003
+  Accuracy            : 1.0000
+  Macro-F1            : 1.0000
+  Balanced Accuracy   : 1.0000
+VALIDATION
+  Loss                : 2.4835
+  Accuracy            : 0.6244
+  Macro-F1            : 0.6182
+  Balanced Accuracy   : 0.6768
+  Subject Macro-F1    : 0.5468
+OPTIMIZATION
+  Train online loss   : 0.0157
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.5 s
+  Total Elapsed       : 0:06:31
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.6118
+  Patience            : 15/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+[EARLY_STOPPING] {'epoch': 28, 'patience': 15}
+====================================================================
+FOLD 02/05 COMPLETED
+====================================================================
+Best Epoch            : 13
+Epochs Completed      : 28
+Test Accuracy         : 0.6420
+Test Macro-F1         : 0.4952
+Test Bal. Acc         : 0.5165
+Training Time (s)     : 394.5
+Checkpoint            : E:\SGU26-DL\Projects\DL13-WESAD\runs\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\seed_43\fold_02\checkpoints\best.pt
+====================================================================
+====================================================================
+DL13-WESAD | DEEP LEARNING EXPERIMENT
+====================================================================
+Experiment            : native_rate_cnn_gru_window_zscore_grouped5fold_v1
+Model                 : cnn_gru
+Fold                  : 03/05
+Training Seed         : 43
+Split Seed            : 42
+Device                : cuda
+Train Subjects        : 9
+Validation Subjects   : 3
+Test Subjects         : 3
+Train Windows         : 1281
+Validation Windows    : 427
+Test Windows          : 426
+Parameters            : 78491
+Optimizer             : adam
+Learning Rate         : 0.001
+Batch Size            : 32
+Max Epochs            : 100
+Early Stopping        : Patience 15
+====================================================================
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 001/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.9731
+  Accuracy            : 0.6276
+  Macro-F1            : 0.5178
+  Balanced Accuracy   : 0.5595
+VALIDATION
+  Loss                : 1.4342
+  Accuracy            : 0.3396
+  Macro-F1            : 0.2163
+  Balanced Accuracy   : 0.3594
+  Subject Macro-F1    : 0.2116
+OPTIMIZATION
+  Train online loss   : 0.9590
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.3 s
+  Total Elapsed       : 0:00:21
+MODEL SELECTION
+  Best Epoch          : 1
+  Best Val subject F1 : 0.2116
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 002/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.3352
+  Accuracy            : 0.9048
+  Macro-F1            : 0.8687
+  Balanced Accuracy   : 0.8652
+VALIDATION
+  Loss                : 0.9113
+  Accuracy            : 0.6815
+  Macro-F1            : 0.6443
+  Balanced Accuracy   : 0.6748
+  Subject Macro-F1    : 0.5696
+OPTIMIZATION
+  Train online loss   : 0.5862
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.4 s
+  Total Elapsed       : 0:00:35
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.5696
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 003/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1905
+  Accuracy            : 0.9360
+  Macro-F1            : 0.9160
+  Balanced Accuracy   : 0.9266
+VALIDATION
+  Loss                : 0.8851
+  Accuracy            : 0.6534
+  Macro-F1            : 0.6347
+  Balanced Accuracy   : 0.6714
+  Subject Macro-F1    : 0.5733
+OPTIMIZATION
+  Train online loss   : 0.3200
+  Learning Rate       : 0.001000
+  Epoch Duration      : 12.6 s
+  Total Elapsed       : 0:00:48
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.5733
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 004/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.3591
+  Accuracy            : 0.9118
+  Macro-F1            : 0.8746
+  Balanced Accuracy   : 0.8699
+VALIDATION
+  Loss                : 1.3977
+  Accuracy            : 0.6557
+  Macro-F1            : 0.5911
+  Balanced Accuracy   : 0.6129
+  Subject Macro-F1    : 0.5593
+OPTIMIZATION
+  Train online loss   : 0.2717
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.3 s
+  Total Elapsed       : 0:01:03
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.5733
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 005/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.3047
+  Accuracy            : 0.8868
+  Macro-F1            : 0.8556
+  Balanced Accuracy   : 0.8760
+VALIDATION
+  Loss                : 1.3606
+  Accuracy            : 0.6674
+  Macro-F1            : 0.6186
+  Balanced Accuracy   : 0.6646
+  Subject Macro-F1    : 0.6054
+OPTIMIZATION
+  Train online loss   : 0.3073
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.9 s
+  Total Elapsed       : 0:01:17
+MODEL SELECTION
+  Best Epoch          : 5
+  Best Val subject F1 : 0.6054
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 006/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1525
+  Accuracy            : 0.9243
+  Macro-F1            : 0.9115
+  Balanced Accuracy   : 0.9384
+VALIDATION
+  Loss                : 1.5102
+  Accuracy            : 0.5972
+  Macro-F1            : 0.5655
+  Balanced Accuracy   : 0.6019
+  Subject Macro-F1    : 0.5293
+OPTIMIZATION
+  Train online loss   : 0.2036
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.0 s
+  Total Elapsed       : 0:01:31
+MODEL SELECTION
+  Best Epoch          : 5
+  Best Val subject F1 : 0.6054
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 007/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.2103
+  Accuracy            : 0.8907
+  Macro-F1            : 0.8724
+  Balanced Accuracy   : 0.9149
+VALIDATION
+  Loss                : 1.4932
+  Accuracy            : 0.5667
+  Macro-F1            : 0.5534
+  Balanced Accuracy   : 0.6343
+  Subject Macro-F1    : 0.5308
+OPTIMIZATION
+  Train online loss   : 0.1823
+  Learning Rate       : 0.001000
+  Epoch Duration      : 13.2 s
+  Total Elapsed       : 0:01:44
+MODEL SELECTION
+  Best Epoch          : 5
+  Best Val subject F1 : 0.6054
+  Patience            : 2/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 008/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.3126
+  Accuracy            : 0.8610
+  Macro-F1            : 0.8440
+  Balanced Accuracy   : 0.8963
+VALIDATION
+  Loss                : 1.2635
+  Accuracy            : 0.5667
+  Macro-F1            : 0.5753
+  Balanced Accuracy   : 0.6340
+  Subject Macro-F1    : 0.5348
+OPTIMIZATION
+  Train online loss   : 0.1707
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.3 s
+  Total Elapsed       : 0:01:58
+MODEL SELECTION
+  Best Epoch          : 5
+  Best Val subject F1 : 0.6054
+  Patience            : 3/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 009/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0604
+  Accuracy            : 0.9735
+  Macro-F1            : 0.9639
+  Balanced Accuracy   : 0.9734
+VALIDATION
+  Loss                : 1.0150
+  Accuracy            : 0.7096
+  Macro-F1            : 0.6830
+  Balanced Accuracy   : 0.7329
+  Subject Macro-F1    : 0.6517
+OPTIMIZATION
+  Train online loss   : 0.1450
+  Learning Rate       : 0.001000
+  Epoch Duration      : 9.2 s
+  Total Elapsed       : 0:02:08
+MODEL SELECTION
+  Best Epoch          : 9
+  Best Val subject F1 : 0.6517
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 010/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0282
+  Accuracy            : 0.9922
+  Macro-F1            : 0.9904
+  Balanced Accuracy   : 0.9929
+VALIDATION
+  Loss                : 1.4030
+  Accuracy            : 0.7354
+  Macro-F1            : 0.6823
+  Balanced Accuracy   : 0.7162
+  Subject Macro-F1    : 0.6523
+OPTIMIZATION
+  Train online loss   : 0.0960
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.7 s
+  Total Elapsed       : 0:02:13
+MODEL SELECTION
+  Best Epoch          : 10
+  Best Val subject F1 : 0.6523
+  Patience            : 1/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 011/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0185
+  Accuracy            : 0.9953
+  Macro-F1            : 0.9938
+  Balanced Accuracy   : 0.9971
+VALIDATION
+  Loss                : 2.0330
+  Accuracy            : 0.6792
+  Macro-F1            : 0.6230
+  Balanced Accuracy   : 0.6389
+  Subject Macro-F1    : 0.5741
+OPTIMIZATION
+  Train online loss   : 0.1104
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.2 s
+  Total Elapsed       : 0:02:18
+MODEL SELECTION
+  Best Epoch          : 10
+  Best Val subject F1 : 0.6523
+  Patience            : 2/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 012/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0278
+  Accuracy            : 0.9867
+  Macro-F1            : 0.9827
+  Balanced Accuracy   : 0.9869
+VALIDATION
+  Loss                : 1.5734
+  Accuracy            : 0.6768
+  Macro-F1            : 0.6585
+  Balanced Accuracy   : 0.7077
+  Subject Macro-F1    : 0.6249
+OPTIMIZATION
+  Train online loss   : 0.0963
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.0 s
+  Total Elapsed       : 0:02:24
+MODEL SELECTION
+  Best Epoch          : 10
+  Best Val subject F1 : 0.6523
+  Patience            : 3/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 013/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0326
+  Accuracy            : 0.9852
+  Macro-F1            : 0.9807
+  Balanced Accuracy   : 0.9882
+VALIDATION
+  Loss                : 1.5356
+  Accuracy            : 0.6792
+  Macro-F1            : 0.6434
+  Balanced Accuracy   : 0.6772
+  Subject Macro-F1    : 0.6021
+OPTIMIZATION
+  Train online loss   : 0.1182
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.3 s
+  Total Elapsed       : 0:02:29
+MODEL SELECTION
+  Best Epoch          : 10
+  Best Val subject F1 : 0.6523
+  Patience            : 4/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 014/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0481
+  Accuracy            : 0.9883
+  Macro-F1            : 0.9834
+  Balanced Accuracy   : 0.9819
+VALIDATION
+  Loss                : 1.4447
+  Accuracy            : 0.7026
+  Macro-F1            : 0.6702
+  Balanced Accuracy   : 0.6959
+  Subject Macro-F1    : 0.6219
+OPTIMIZATION
+  Train online loss   : 0.1592
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.3 s
+  Total Elapsed       : 0:02:34
+MODEL SELECTION
+  Best Epoch          : 10
+  Best Val subject F1 : 0.6523
+  Patience            : 5/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 015/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0490
+  Accuracy            : 0.9899
+  Macro-F1            : 0.9860
+  Balanced Accuracy   : 0.9799
+VALIDATION
+  Loss                : 1.1755
+  Accuracy            : 0.8197
+  Macro-F1            : 0.7503
+  Balanced Accuracy   : 0.7573
+  Subject Macro-F1    : 0.7230
+OPTIMIZATION
+  Train online loss   : 0.0713
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.0 s
+  Total Elapsed       : 0:02:39
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 016/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0118
+  Accuracy            : 0.9961
+  Macro-F1            : 0.9948
+  Balanced Accuracy   : 0.9953
+VALIDATION
+  Loss                : 1.9761
+  Accuracy            : 0.6698
+  Macro-F1            : 0.6118
+  Balanced Accuracy   : 0.6254
+  Subject Macro-F1    : 0.5339
+OPTIMIZATION
+  Train online loss   : 0.0758
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.7 s
+  Total Elapsed       : 0:02:45
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 017/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.8057
+  Accuracy            : 0.9141
+  Macro-F1            : 0.8462
+  Balanced Accuracy   : 0.8304
+VALIDATION
+  Loss                : 2.2617
+  Accuracy            : 0.7728
+  Macro-F1            : 0.6851
+  Balanced Accuracy   : 0.6972
+  Subject Macro-F1    : 0.6338
+OPTIMIZATION
+  Train online loss   : 0.0772
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.0 s
+  Total Elapsed       : 0:02:50
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 2/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 018/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0091
+  Accuracy            : 0.9969
+  Macro-F1            : 0.9962
+  Balanced Accuracy   : 0.9981
+VALIDATION
+  Loss                : 1.6047
+  Accuracy            : 0.7307
+  Macro-F1            : 0.6786
+  Balanced Accuracy   : 0.7145
+  Subject Macro-F1    : 0.6472
+OPTIMIZATION
+  Train online loss   : 0.0544
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:02:55
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 3/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 019/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0056
+  Accuracy            : 0.9992
+  Macro-F1            : 0.9990
+  Balanced Accuracy   : 0.9995
+VALIDATION
+  Loss                : 1.5853
+  Accuracy            : 0.7283
+  Macro-F1            : 0.6967
+  Balanced Accuracy   : 0.7287
+  Subject Macro-F1    : 0.6586
+OPTIMIZATION
+  Train online loss   : 0.0659
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:03:00
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 4/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 020/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0177
+  Accuracy            : 0.9945
+  Macro-F1            : 0.9949
+  Balanced Accuracy   : 0.9966
+VALIDATION
+  Loss                : 1.5239
+  Accuracy            : 0.7354
+  Macro-F1            : 0.7017
+  Balanced Accuracy   : 0.7308
+  Subject Macro-F1    : 0.6705
+OPTIMIZATION
+  Train online loss   : 0.0574
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:03:04
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 5/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 021/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0085
+  Accuracy            : 0.9977
+  Macro-F1            : 0.9967
+  Balanced Accuracy   : 0.9974
+VALIDATION
+  Loss                : 1.9337
+  Accuracy            : 0.6862
+  Macro-F1            : 0.6463
+  Balanced Accuracy   : 0.6805
+  Subject Macro-F1    : 0.6114
+OPTIMIZATION
+  Train online loss   : 0.0554
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:03:09
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 6/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 022/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0131
+  Accuracy            : 0.9938
+  Macro-F1            : 0.9918
+  Balanced Accuracy   : 0.9961
+VALIDATION
+  Loss                : 1.9496
+  Accuracy            : 0.6698
+  Macro-F1            : 0.6249
+  Balanced Accuracy   : 0.6518
+  Subject Macro-F1    : 0.5803
+OPTIMIZATION
+  Train online loss   : 0.0543
+  Learning Rate       : 0.001000
+  Epoch Duration      : 10.9 s
+  Total Elapsed       : 0:03:20
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 7/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 023/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0930
+  Accuracy            : 0.9852
+  Macro-F1            : 0.9789
+  Balanced Accuracy   : 0.9718
+VALIDATION
+  Loss                : 2.0377
+  Accuracy            : 0.7049
+  Macro-F1            : 0.6400
+  Balanced Accuracy   : 0.6518
+  Subject Macro-F1    : 0.6138
+OPTIMIZATION
+  Train online loss   : 0.0203
+  Learning Rate       : 0.001000
+  Epoch Duration      : 14.4 s
+  Total Elapsed       : 0:03:35
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 8/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 024/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0072
+  Accuracy            : 0.9969
+  Macro-F1            : 0.9956
+  Balanced Accuracy   : 0.9969
+VALIDATION
+  Loss                : 2.1493
+  Accuracy            : 0.7283
+  Macro-F1            : 0.6621
+  Balanced Accuracy   : 0.6831
+  Subject Macro-F1    : 0.6341
+OPTIMIZATION
+  Train online loss   : 0.0670
+  Learning Rate       : 0.001000
+  Epoch Duration      : 6.6 s
+  Total Elapsed       : 0:03:41
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 9/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 025/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0150
+  Accuracy            : 0.9914
+  Macro-F1            : 0.9887
+  Balanced Accuracy   : 0.9947
+VALIDATION
+  Loss                : 2.6391
+  Accuracy            : 0.6230
+  Macro-F1            : 0.5752
+  Balanced Accuracy   : 0.5976
+  Subject Macro-F1    : 0.5346
+OPTIMIZATION
+  Train online loss   : 0.0181
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.9 s
+  Total Elapsed       : 0:03:46
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 10/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 026/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0457
+  Accuracy            : 0.9828
+  Macro-F1            : 0.9814
+  Balanced Accuracy   : 0.9867
+VALIDATION
+  Loss                : 1.9533
+  Accuracy            : 0.7073
+  Macro-F1            : 0.6458
+  Balanced Accuracy   : 0.6590
+  Subject Macro-F1    : 0.6198
+OPTIMIZATION
+  Train online loss   : 0.0342
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:03:51
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 11/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 027/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0122
+  Accuracy            : 0.9922
+  Macro-F1            : 0.9904
+  Balanced Accuracy   : 0.9951
+VALIDATION
+  Loss                : 2.3098
+  Accuracy            : 0.6276
+  Macro-F1            : 0.5937
+  Balanced Accuracy   : 0.6407
+  Subject Macro-F1    : 0.5839
+OPTIMIZATION
+  Train online loss   : 0.0539
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.9 s
+  Total Elapsed       : 0:03:56
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 12/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 028/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0140
+  Accuracy            : 0.9938
+  Macro-F1            : 0.9924
+  Balanced Accuracy   : 0.9954
+VALIDATION
+  Loss                : 1.8179
+  Accuracy            : 0.7400
+  Macro-F1            : 0.6771
+  Balanced Accuracy   : 0.7043
+  Subject Macro-F1    : 0.6546
+OPTIMIZATION
+  Train online loss   : 0.0203
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:04:01
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 13/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 029/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0055
+  Accuracy            : 0.9969
+  Macro-F1            : 0.9964
+  Balanced Accuracy   : 0.9977
+VALIDATION
+  Loss                : 1.4615
+  Accuracy            : 0.7588
+  Macro-F1            : 0.7149
+  Balanced Accuracy   : 0.7350
+  Subject Macro-F1    : 0.6828
+OPTIMIZATION
+  Train online loss   : 0.0550
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:04:06
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 14/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 03/05 | Epoch 030/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1032
+  Accuracy            : 0.9555
+  Macro-F1            : 0.9451
+  Balanced Accuracy   : 0.9645
+VALIDATION
+  Loss                : 2.2806
+  Accuracy            : 0.7377
+  Macro-F1            : 0.6597
+  Balanced Accuracy   : 0.6885
+  Subject Macro-F1    : 0.6240
+OPTIMIZATION
+  Train online loss   : 0.0716
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.9 s
+  Total Elapsed       : 0:04:10
+MODEL SELECTION
+  Best Epoch          : 15
+  Best Val subject F1 : 0.7230
+  Patience            : 15/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+[EARLY_STOPPING] {'epoch': 30, 'patience': 15}
+====================================================================
+FOLD 03/05 COMPLETED
+====================================================================
+Best Epoch            : 15
+Epochs Completed      : 30
+Test Accuracy         : 0.4977
+Test Macro-F1         : 0.4232
+Test Bal. Acc         : 0.4793
+Training Time (s)     : 251.9
+Checkpoint            : E:\SGU26-DL\Projects\DL13-WESAD\runs\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\seed_43\fold_03\checkpoints\best.pt
+====================================================================
+====================================================================
+DL13-WESAD | DEEP LEARNING EXPERIMENT
+====================================================================
+Experiment            : native_rate_cnn_gru_window_zscore_grouped5fold_v1
+Model                 : cnn_gru
+Fold                  : 04/05
+Training Seed         : 43
+Split Seed            : 42
+Device                : cuda
+Train Subjects        : 9
+Validation Subjects   : 3
+Test Subjects         : 3
+Train Windows         : 1290
+Validation Windows    : 417
+Test Windows          : 427
+Parameters            : 78491
+Optimizer             : adam
+Learning Rate         : 0.001
+Batch Size            : 32
+Max Epochs            : 100
+Early Stopping        : Patience 15
+====================================================================
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 001/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.7877
+  Accuracy            : 0.6845
+  Macro-F1            : 0.5613
+  Balanced Accuracy   : 0.5960
+VALIDATION
+  Loss                : 1.1288
+  Accuracy            : 0.6787
+  Macro-F1            : 0.4627
+  Balanced Accuracy   : 0.4936
+  Subject Macro-F1    : 0.4285
+OPTIMIZATION
+  Train online loss   : 0.9643
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.2 s
+  Total Elapsed       : 0:00:08
+MODEL SELECTION
+  Best Epoch          : 1
+  Best Val subject F1 : 0.4285
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 002/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.3061
+  Accuracy            : 0.8891
+  Macro-F1            : 0.8600
+  Balanced Accuracy   : 0.8826
+VALIDATION
+  Loss                : 1.4477
+  Accuracy            : 0.6211
+  Macro-F1            : 0.5151
+  Balanced Accuracy   : 0.4946
+  Subject Macro-F1    : 0.4360
+OPTIMIZATION
+  Train online loss   : 0.5347
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.9 s
+  Total Elapsed       : 0:00:13
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.4360
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 003/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.2593
+  Accuracy            : 0.9302
+  Macro-F1            : 0.9016
+  Balanced Accuracy   : 0.8936
+VALIDATION
+  Loss                : 2.3907
+  Accuracy            : 0.4820
+  Macro-F1            : 0.3432
+  Balanced Accuracy   : 0.3531
+  Subject Macro-F1    : 0.2984
+OPTIMIZATION
+  Train online loss   : 0.3157
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:00:18
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.4360
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 004/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1565
+  Accuracy            : 0.9124
+  Macro-F1            : 0.8983
+  Balanced Accuracy   : 0.9429
+VALIDATION
+  Loss                : 2.6273
+  Accuracy            : 0.4484
+  Macro-F1            : 0.3150
+  Balanced Accuracy   : 0.3664
+  Subject Macro-F1    : 0.2617
+OPTIMIZATION
+  Train online loss   : 0.2279
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:00:23
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.4360
+  Patience            : 2/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 005/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.2734
+  Accuracy            : 0.9248
+  Macro-F1            : 0.9043
+  Balanced Accuracy   : 0.9194
+VALIDATION
+  Loss                : 2.4731
+  Accuracy            : 0.4436
+  Macro-F1            : 0.3199
+  Balanced Accuracy   : 0.3574
+  Subject Macro-F1    : 0.2678
+OPTIMIZATION
+  Train online loss   : 0.1995
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:00:28
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.4360
+  Patience            : 3/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 006/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0921
+  Accuracy            : 0.9535
+  Macro-F1            : 0.9425
+  Balanced Accuracy   : 0.9707
+VALIDATION
+  Loss                : 2.0507
+  Accuracy            : 0.5468
+  Macro-F1            : 0.4913
+  Balanced Accuracy   : 0.4626
+  Subject Macro-F1    : 0.4215
+OPTIMIZATION
+  Train online loss   : 0.2041
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.9 s
+  Total Elapsed       : 0:00:33
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.4360
+  Patience            : 4/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 007/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0469
+  Accuracy            : 0.9791
+  Macro-F1            : 0.9731
+  Balanced Accuracy   : 0.9863
+VALIDATION
+  Loss                : 3.0849
+  Accuracy            : 0.4628
+  Macro-F1            : 0.3371
+  Balanced Accuracy   : 0.3877
+  Subject Macro-F1    : 0.3005
+OPTIMIZATION
+  Train online loss   : 0.1524
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.9 s
+  Total Elapsed       : 0:00:37
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.4360
+  Patience            : 5/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 008/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0480
+  Accuracy            : 0.9760
+  Macro-F1            : 0.9688
+  Balanced Accuracy   : 0.9843
+VALIDATION
+  Loss                : 3.2015
+  Accuracy            : 0.4844
+  Macro-F1            : 0.3151
+  Balanced Accuracy   : 0.3569
+  Subject Macro-F1    : 0.2883
+OPTIMIZATION
+  Train online loss   : 0.1417
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:00:42
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.4360
+  Patience            : 6/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 009/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0632
+  Accuracy            : 0.9643
+  Macro-F1            : 0.9551
+  Balanced Accuracy   : 0.9767
+VALIDATION
+  Loss                : 2.6860
+  Accuracy            : 0.4892
+  Macro-F1            : 0.4123
+  Balanced Accuracy   : 0.4010
+  Subject Macro-F1    : 0.3666
+OPTIMIZATION
+  Train online loss   : 0.1164
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:00:47
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.4360
+  Patience            : 7/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 010/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0677
+  Accuracy            : 0.9868
+  Macro-F1            : 0.9834
+  Balanced Accuracy   : 0.9757
+VALIDATION
+  Loss                : 3.4864
+  Accuracy            : 0.5276
+  Macro-F1            : 0.3896
+  Balanced Accuracy   : 0.3861
+  Subject Macro-F1    : 0.3434
+OPTIMIZATION
+  Train online loss   : 0.0796
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:00:52
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.4360
+  Patience            : 8/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 011/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0464
+  Accuracy            : 0.9736
+  Macro-F1            : 0.9664
+  Balanced Accuracy   : 0.9829
+VALIDATION
+  Loss                : 2.8625
+  Accuracy            : 0.5228
+  Macro-F1            : 0.3991
+  Balanced Accuracy   : 0.4016
+  Subject Macro-F1    : 0.3726
+OPTIMIZATION
+  Train online loss   : 0.0875
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.9 s
+  Total Elapsed       : 0:00:57
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.4360
+  Patience            : 9/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 012/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0592
+  Accuracy            : 0.9798
+  Macro-F1            : 0.9756
+  Balanced Accuracy   : 0.9800
+VALIDATION
+  Loss                : 3.4886
+  Accuracy            : 0.5228
+  Macro-F1            : 0.3467
+  Balanced Accuracy   : 0.3637
+  Subject Macro-F1    : 0.3336
+OPTIMIZATION
+  Train online loss   : 0.1078
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:01:02
+MODEL SELECTION
+  Best Epoch          : 2
+  Best Val subject F1 : 0.4360
+  Patience            : 10/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 013/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0237
+  Accuracy            : 0.9907
+  Macro-F1            : 0.9884
+  Balanced Accuracy   : 0.9942
+VALIDATION
+  Loss                : 2.4490
+  Accuracy            : 0.5995
+  Macro-F1            : 0.5292
+  Balanced Accuracy   : 0.5067
+  Subject Macro-F1    : 0.4766
+OPTIMIZATION
+  Train online loss   : 0.1047
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.9 s
+  Total Elapsed       : 0:01:07
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 014/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0039
+  Accuracy            : 0.9992
+  Macro-F1            : 0.9990
+  Balanced Accuracy   : 0.9995
+VALIDATION
+  Loss                : 3.3070
+  Accuracy            : 0.5659
+  Macro-F1            : 0.4694
+  Balanced Accuracy   : 0.4519
+  Subject Macro-F1    : 0.3941
+OPTIMIZATION
+  Train online loss   : 0.0510
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.0 s
+  Total Elapsed       : 0:01:12
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 015/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0167
+  Accuracy            : 0.9930
+  Macro-F1            : 0.9921
+  Balanced Accuracy   : 0.9934
+VALIDATION
+  Loss                : 3.2489
+  Accuracy            : 0.5132
+  Macro-F1            : 0.4160
+  Balanced Accuracy   : 0.4086
+  Subject Macro-F1    : 0.3550
+OPTIMIZATION
+  Train online loss   : 0.0501
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:01:17
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 2/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 016/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0268
+  Accuracy            : 0.9868
+  Macro-F1            : 0.9827
+  Balanced Accuracy   : 0.9918
+VALIDATION
+  Loss                : 3.2805
+  Accuracy            : 0.5588
+  Macro-F1            : 0.5007
+  Balanced Accuracy   : 0.5041
+  Subject Macro-F1    : 0.4138
+OPTIMIZATION
+  Train online loss   : 0.0676
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.9 s
+  Total Elapsed       : 0:01:21
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 3/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 017/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1259
+  Accuracy            : 0.9729
+  Macro-F1            : 0.9624
+  Balanced Accuracy   : 0.9549
+VALIDATION
+  Loss                : 3.4883
+  Accuracy            : 0.5492
+  Macro-F1            : 0.4891
+  Balanced Accuracy   : 0.4722
+  Subject Macro-F1    : 0.3776
+OPTIMIZATION
+  Train online loss   : 0.0441
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:01:26
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 4/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 018/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0081
+  Accuracy            : 0.9977
+  Macro-F1            : 0.9969
+  Balanced Accuracy   : 0.9986
+VALIDATION
+  Loss                : 3.3556
+  Accuracy            : 0.5300
+  Macro-F1            : 0.4551
+  Balanced Accuracy   : 0.4524
+  Subject Macro-F1    : 0.3753
+OPTIMIZATION
+  Train online loss   : 0.0680
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.9 s
+  Total Elapsed       : 0:01:31
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 5/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 019/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0060
+  Accuracy            : 0.9977
+  Macro-F1            : 0.9967
+  Balanced Accuracy   : 0.9974
+VALIDATION
+  Loss                : 3.3683
+  Accuracy            : 0.5252
+  Macro-F1            : 0.3933
+  Balanced Accuracy   : 0.4065
+  Subject Macro-F1    : 0.3645
+OPTIMIZATION
+  Train online loss   : 0.0697
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:01:36
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 6/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 020/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0251
+  Accuracy            : 0.9953
+  Macro-F1            : 0.9937
+  Balanced Accuracy   : 0.9903
+VALIDATION
+  Loss                : 4.2087
+  Accuracy            : 0.4532
+  Macro-F1            : 0.3140
+  Balanced Accuracy   : 0.3416
+  Subject Macro-F1    : 0.2786
+OPTIMIZATION
+  Train online loss   : 0.0321
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:01:41
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 7/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 021/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0092
+  Accuracy            : 0.9938
+  Macro-F1            : 0.9917
+  Balanced Accuracy   : 0.9961
+VALIDATION
+  Loss                : 4.2670
+  Accuracy            : 0.5180
+  Macro-F1            : 0.3514
+  Balanced Accuracy   : 0.4145
+  Subject Macro-F1    : 0.3305
+OPTIMIZATION
+  Train online loss   : 0.0206
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:01:45
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 8/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 022/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0173
+  Accuracy            : 0.9969
+  Macro-F1            : 0.9958
+  Balanced Accuracy   : 0.9969
+VALIDATION
+  Loss                : 4.4384
+  Accuracy            : 0.5731
+  Macro-F1            : 0.3478
+  Balanced Accuracy   : 0.3916
+  Subject Macro-F1    : 0.3355
+OPTIMIZATION
+  Train online loss   : 0.0324
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:01:50
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 9/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 023/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1337
+  Accuracy            : 0.9853
+  Macro-F1            : 0.9795
+  Balanced Accuracy   : 0.9694
+VALIDATION
+  Loss                : 3.9320
+  Accuracy            : 0.5324
+  Macro-F1            : 0.4723
+  Balanced Accuracy   : 0.4688
+  Subject Macro-F1    : 0.3849
+OPTIMIZATION
+  Train online loss   : 0.0543
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.9 s
+  Total Elapsed       : 0:01:55
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 10/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 024/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0020
+  Accuracy            : 0.9992
+  Macro-F1            : 0.9990
+  Balanced Accuracy   : 0.9984
+VALIDATION
+  Loss                : 3.4766
+  Accuracy            : 0.5851
+  Macro-F1            : 0.5017
+  Balanced Accuracy   : 0.4721
+  Subject Macro-F1    : 0.4621
+OPTIMIZATION
+  Train online loss   : 0.0536
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:02:00
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 11/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 025/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0615
+  Accuracy            : 0.9729
+  Macro-F1            : 0.9650
+  Balanced Accuracy   : 0.9824
+VALIDATION
+  Loss                : 4.3864
+  Accuracy            : 0.5012
+  Macro-F1            : 0.3829
+  Balanced Accuracy   : 0.4328
+  Subject Macro-F1    : 0.3441
+OPTIMIZATION
+  Train online loss   : 0.0178
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:02:05
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 12/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 026/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0124
+  Accuracy            : 0.9961
+  Macro-F1            : 0.9955
+  Balanced Accuracy   : 0.9976
+VALIDATION
+  Loss                : 3.4691
+  Accuracy            : 0.5899
+  Macro-F1            : 0.5363
+  Balanced Accuracy   : 0.5054
+  Subject Macro-F1    : 0.4711
+OPTIMIZATION
+  Train online loss   : 0.0751
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:02:09
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 13/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 027/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0050
+  Accuracy            : 0.9984
+  Macro-F1            : 0.9979
+  Balanced Accuracy   : 0.9990
+VALIDATION
+  Loss                : 4.3664
+  Accuracy            : 0.5156
+  Macro-F1            : 0.3766
+  Balanced Accuracy   : 0.3842
+  Subject Macro-F1    : 0.3426
+OPTIMIZATION
+  Train online loss   : 0.0346
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:02:14
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 14/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 04/05 | Epoch 028/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0093
+  Accuracy            : 0.9992
+  Macro-F1            : 0.9990
+  Balanced Accuracy   : 0.9984
+VALIDATION
+  Loss                : 4.4011
+  Accuracy            : 0.5084
+  Macro-F1            : 0.3645
+  Balanced Accuracy   : 0.3772
+  Subject Macro-F1    : 0.3383
+OPTIMIZATION
+  Train online loss   : 0.0582
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:02:19
+MODEL SELECTION
+  Best Epoch          : 13
+  Best Val subject F1 : 0.4766
+  Patience            : 15/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+[EARLY_STOPPING] {'epoch': 28, 'patience': 15}
+====================================================================
+FOLD 04/05 COMPLETED
+====================================================================
+Best Epoch            : 13
+Epochs Completed      : 28
+Test Accuracy         : 0.7073
+Test Macro-F1         : 0.5982
+Test Bal. Acc         : 0.5958
+Training Time (s)     : 140.5
+Checkpoint            : E:\SGU26-DL\Projects\DL13-WESAD\runs\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\seed_43\fold_04\checkpoints\best.pt
+====================================================================
+====================================================================
+DL13-WESAD | DEEP LEARNING EXPERIMENT
+====================================================================
+Experiment            : native_rate_cnn_gru_window_zscore_grouped5fold_v1
+Model                 : cnn_gru
+Fold                  : 05/05
+Training Seed         : 43
+Split Seed            : 42
+Device                : cuda
+Train Subjects        : 9
+Validation Subjects   : 3
+Test Subjects         : 3
+Train Windows         : 1286
+Validation Windows    : 431
+Test Windows          : 417
+Parameters            : 78491
+Optimizer             : adam
+Learning Rate         : 0.001
+Batch Size            : 32
+Max Epochs            : 100
+Early Stopping        : Patience 15
+====================================================================
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 001/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.7896
+  Accuracy            : 0.7729
+  Macro-F1            : 0.7082
+  Balanced Accuracy   : 0.7032
+VALIDATION
+  Loss                : 0.8011
+  Accuracy            : 0.7448
+  Macro-F1            : 0.6702
+  Balanced Accuracy   : 0.6824
+  Subject Macro-F1    : 0.6618
+OPTIMIZATION
+  Train online loss   : 0.9881
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.2 s
+  Total Elapsed       : 0:00:08
+MODEL SELECTION
+  Best Epoch          : 1
+  Best Val subject F1 : 0.6618
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 002/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.4619
+  Accuracy            : 0.8585
+  Macro-F1            : 0.8067
+  Balanced Accuracy   : 0.8150
+VALIDATION
+  Loss                : 0.9984
+  Accuracy            : 0.6914
+  Macro-F1            : 0.5775
+  Balanced Accuracy   : 0.6116
+  Subject Macro-F1    : 0.5460
+OPTIMIZATION
+  Train online loss   : 0.5887
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:00:13
+MODEL SELECTION
+  Best Epoch          : 1
+  Best Val subject F1 : 0.6618
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 003/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.3603
+  Accuracy            : 0.8445
+  Macro-F1            : 0.8121
+  Balanced Accuracy   : 0.8488
+VALIDATION
+  Loss                : 0.7225
+  Accuracy            : 0.8005
+  Macro-F1            : 0.7151
+  Balanced Accuracy   : 0.7280
+  Subject Macro-F1    : 0.6959
+OPTIMIZATION
+  Train online loss   : 0.3645
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:00:18
+MODEL SELECTION
+  Best Epoch          : 3
+  Best Val subject F1 : 0.6959
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 004/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1444
+  Accuracy            : 0.9510
+  Macro-F1            : 0.9360
+  Balanced Accuracy   : 0.9572
+VALIDATION
+  Loss                : 0.5199
+  Accuracy            : 0.8213
+  Macro-F1            : 0.7904
+  Balanced Accuracy   : 0.8071
+  Subject Macro-F1    : 0.7957
+OPTIMIZATION
+  Train online loss   : 0.3056
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:00:23
+MODEL SELECTION
+  Best Epoch          : 4
+  Best Val subject F1 : 0.7957
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 005/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1311
+  Accuracy            : 0.9549
+  Macro-F1            : 0.9401
+  Balanced Accuracy   : 0.9503
+VALIDATION
+  Loss                : 0.8065
+  Accuracy            : 0.8561
+  Macro-F1            : 0.7649
+  Balanced Accuracy   : 0.7627
+  Subject Macro-F1    : 0.7328
+OPTIMIZATION
+  Train online loss   : 0.2282
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:00:27
+MODEL SELECTION
+  Best Epoch          : 4
+  Best Val subject F1 : 0.7957
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 006/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.3022
+  Accuracy            : 0.8320
+  Macro-F1            : 0.8227
+  Balanced Accuracy   : 0.8935
+VALIDATION
+  Loss                : 1.2753
+  Accuracy            : 0.6682
+  Macro-F1            : 0.6222
+  Balanced Accuracy   : 0.6649
+  Subject Macro-F1    : 0.6037
+OPTIMIZATION
+  Train online loss   : 0.2245
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.9 s
+  Total Elapsed       : 0:00:32
+MODEL SELECTION
+  Best Epoch          : 4
+  Best Val subject F1 : 0.7957
+  Patience            : 2/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 007/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0446
+  Accuracy            : 0.9891
+  Macro-F1            : 0.9858
+  Balanced Accuracy   : 0.9887
+VALIDATION
+  Loss                : 0.9902
+  Accuracy            : 0.8190
+  Macro-F1            : 0.7288
+  Balanced Accuracy   : 0.7294
+  Subject Macro-F1    : 0.7206
+OPTIMIZATION
+  Train online loss   : 0.1769
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:00:37
+MODEL SELECTION
+  Best Epoch          : 4
+  Best Val subject F1 : 0.7957
+  Patience            : 3/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 008/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0601
+  Accuracy            : 0.9705
+  Macro-F1            : 0.9621
+  Balanced Accuracy   : 0.9802
+VALIDATION
+  Loss                : 1.0190
+  Accuracy            : 0.8422
+  Macro-F1            : 0.7707
+  Balanced Accuracy   : 0.7620
+  Subject Macro-F1    : 0.7500
+OPTIMIZATION
+  Train online loss   : 0.1319
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:00:42
+MODEL SELECTION
+  Best Epoch          : 4
+  Best Val subject F1 : 0.7957
+  Patience            : 4/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 009/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0396
+  Accuracy            : 0.9907
+  Macro-F1            : 0.9873
+  Balanced Accuracy   : 0.9878
+VALIDATION
+  Loss                : 1.1721
+  Accuracy            : 0.7703
+  Macro-F1            : 0.6652
+  Balanced Accuracy   : 0.6722
+  Subject Macro-F1    : 0.6639
+OPTIMIZATION
+  Train online loss   : 0.1211
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:00:47
+MODEL SELECTION
+  Best Epoch          : 4
+  Best Val subject F1 : 0.7957
+  Patience            : 5/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 010/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0534
+  Accuracy            : 0.9876
+  Macro-F1            : 0.9826
+  Balanced Accuracy   : 0.9776
+VALIDATION
+  Loss                : 1.4142
+  Accuracy            : 0.7912
+  Macro-F1            : 0.6774
+  Balanced Accuracy   : 0.6895
+  Subject Macro-F1    : 0.6677
+OPTIMIZATION
+  Train online loss   : 0.1476
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:00:51
+MODEL SELECTION
+  Best Epoch          : 4
+  Best Val subject F1 : 0.7957
+  Patience            : 6/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 011/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0165
+  Accuracy            : 0.9946
+  Macro-F1            : 0.9931
+  Balanced Accuracy   : 0.9944
+VALIDATION
+  Loss                : 1.3332
+  Accuracy            : 0.7796
+  Macro-F1            : 0.6673
+  Balanced Accuracy   : 0.6746
+  Subject Macro-F1    : 0.6669
+OPTIMIZATION
+  Train online loss   : 0.1745
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:00:56
+MODEL SELECTION
+  Best Epoch          : 4
+  Best Val subject F1 : 0.7957
+  Patience            : 7/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 012/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0567
+  Accuracy            : 0.9907
+  Macro-F1            : 0.9880
+  Balanced Accuracy   : 0.9822
+VALIDATION
+  Loss                : 1.4271
+  Accuracy            : 0.8515
+  Macro-F1            : 0.7372
+  Balanced Accuracy   : 0.7283
+  Subject Macro-F1    : 0.7282
+OPTIMIZATION
+  Train online loss   : 0.0581
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:01:01
+MODEL SELECTION
+  Best Epoch          : 4
+  Best Val subject F1 : 0.7957
+  Patience            : 8/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 013/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0233
+  Accuracy            : 0.9946
+  Macro-F1            : 0.9921
+  Balanced Accuracy   : 0.9921
+VALIDATION
+  Loss                : 1.3940
+  Accuracy            : 0.8074
+  Macro-F1            : 0.7047
+  Balanced Accuracy   : 0.7011
+  Subject Macro-F1    : 0.7074
+OPTIMIZATION
+  Train online loss   : 0.1053
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:01:06
+MODEL SELECTION
+  Best Epoch          : 4
+  Best Val subject F1 : 0.7957
+  Patience            : 9/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 014/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0063
+  Accuracy            : 0.9984
+  Macro-F1            : 0.9979
+  Balanced Accuracy   : 0.9979
+VALIDATION
+  Loss                : 1.0838
+  Accuracy            : 0.8654
+  Macro-F1            : 0.8123
+  Balanced Accuracy   : 0.7966
+  Subject Macro-F1    : 0.8086
+OPTIMIZATION
+  Train online loss   : 0.0787
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:01:11
+MODEL SELECTION
+  Best Epoch          : 14
+  Best Val subject F1 : 0.8086
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 015/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0959
+  Accuracy            : 0.9790
+  Macro-F1            : 0.9741
+  Balanced Accuracy   : 0.9625
+VALIDATION
+  Loss                : 1.5986
+  Accuracy            : 0.8051
+  Macro-F1            : 0.6926
+  Balanced Accuracy   : 0.6916
+  Subject Macro-F1    : 0.6687
+OPTIMIZATION
+  Train online loss   : 0.0567
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.0 s
+  Total Elapsed       : 0:01:16
+MODEL SELECTION
+  Best Epoch          : 14
+  Best Val subject F1 : 0.8086
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 016/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0787
+  Accuracy            : 0.9806
+  Macro-F1            : 0.9710
+  Balanced Accuracy   : 0.9788
+VALIDATION
+  Loss                : 1.0444
+  Accuracy            : 0.8817
+  Macro-F1            : 0.8213
+  Balanced Accuracy   : 0.8003
+  Subject Macro-F1    : 0.8004
+OPTIMIZATION
+  Train online loss   : 0.1020
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.4 s
+  Total Elapsed       : 0:01:21
+MODEL SELECTION
+  Best Epoch          : 14
+  Best Val subject F1 : 0.8086
+  Patience            : 2/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 017/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0152
+  Accuracy            : 0.9977
+  Macro-F1            : 0.9968
+  Balanced Accuracy   : 0.9952
+VALIDATION
+  Loss                : 1.7272
+  Accuracy            : 0.7981
+  Macro-F1            : 0.6520
+  Balanced Accuracy   : 0.6724
+  Subject Macro-F1    : 0.6528
+OPTIMIZATION
+  Train online loss   : 0.0719
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:01:26
+MODEL SELECTION
+  Best Epoch          : 14
+  Best Val subject F1 : 0.8086
+  Patience            : 3/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 018/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0142
+  Accuracy            : 0.9930
+  Macro-F1            : 0.9907
+  Balanced Accuracy   : 0.9945
+VALIDATION
+  Loss                : 0.6761
+  Accuracy            : 0.8863
+  Macro-F1            : 0.8560
+  Balanced Accuracy   : 0.8505
+  Subject Macro-F1    : 0.8474
+OPTIMIZATION
+  Train online loss   : 0.0509
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:01:31
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 0/15
+  Checkpoint          : New best saved
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 019/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0053
+  Accuracy            : 0.9984
+  Macro-F1            : 0.9983
+  Balanced Accuracy   : 0.9990
+VALIDATION
+  Loss                : 1.5517
+  Accuracy            : 0.7796
+  Macro-F1            : 0.7272
+  Balanced Accuracy   : 0.7240
+  Subject Macro-F1    : 0.7259
+OPTIMIZATION
+  Train online loss   : 0.0387
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:01:36
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 1/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 020/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0082
+  Accuracy            : 0.9969
+  Macro-F1            : 0.9968
+  Balanced Accuracy   : 0.9977
+VALIDATION
+  Loss                : 2.2024
+  Accuracy            : 0.7425
+  Macro-F1            : 0.5979
+  Balanced Accuracy   : 0.6321
+  Subject Macro-F1    : 0.5921
+OPTIMIZATION
+  Train online loss   : 0.0576
+  Learning Rate       : 0.001000
+  Epoch Duration      : 5.4 s
+  Total Elapsed       : 0:01:41
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 2/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 021/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.4345
+  Accuracy            : 0.8919
+  Macro-F1            : 0.8923
+  Balanced Accuracy   : 0.8993
+VALIDATION
+  Loss                : 3.2131
+  Accuracy            : 0.6148
+  Macro-F1            : 0.4788
+  Balanced Accuracy   : 0.5402
+  Subject Macro-F1    : 0.4577
+OPTIMIZATION
+  Train online loss   : 0.0610
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:01:46
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 3/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 022/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1721
+  Accuracy            : 0.9580
+  Macro-F1            : 0.9498
+  Balanced Accuracy   : 0.9481
+VALIDATION
+  Loss                : 1.9233
+  Accuracy            : 0.8306
+  Macro-F1            : 0.7172
+  Balanced Accuracy   : 0.6987
+  Subject Macro-F1    : 0.6824
+OPTIMIZATION
+  Train online loss   : 0.0851
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:01:51
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 4/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 023/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0087
+  Accuracy            : 0.9984
+  Macro-F1            : 0.9975
+  Balanced Accuracy   : 0.9983
+VALIDATION
+  Loss                : 1.6225
+  Accuracy            : 0.8399
+  Macro-F1            : 0.7483
+  Balanced Accuracy   : 0.7424
+  Subject Macro-F1    : 0.7349
+OPTIMIZATION
+  Train online loss   : 0.0242
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.5 s
+  Total Elapsed       : 0:01:55
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 5/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 024/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0473
+  Accuracy            : 0.9946
+  Macro-F1            : 0.9923
+  Balanced Accuracy   : 0.9910
+VALIDATION
+  Loss                : 2.6279
+  Accuracy            : 0.7077
+  Macro-F1            : 0.5781
+  Balanced Accuracy   : 0.6149
+  Subject Macro-F1    : 0.5628
+OPTIMIZATION
+  Train online loss   : 0.0455
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:02:00
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 6/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 025/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0018
+  Accuracy            : 1.0000
+  Macro-F1            : 1.0000
+  Balanced Accuracy   : 1.0000
+VALIDATION
+  Loss                : 1.9494
+  Accuracy            : 0.7680
+  Macro-F1            : 0.7009
+  Balanced Accuracy   : 0.7021
+  Subject Macro-F1    : 0.6989
+OPTIMIZATION
+  Train online loss   : 0.0187
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.8 s
+  Total Elapsed       : 0:02:05
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 7/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 026/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.1427
+  Accuracy            : 0.9774
+  Macro-F1            : 0.9660
+  Balanced Accuracy   : 0.9612
+VALIDATION
+  Loss                : 2.1834
+  Accuracy            : 0.7448
+  Macro-F1            : 0.6451
+  Balanced Accuracy   : 0.6617
+  Subject Macro-F1    : 0.6251
+OPTIMIZATION
+  Train online loss   : 0.0747
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:02:10
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 8/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 027/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0158
+  Accuracy            : 0.9938
+  Macro-F1            : 0.9902
+  Balanced Accuracy   : 0.9931
+VALIDATION
+  Loss                : 1.6011
+  Accuracy            : 0.8121
+  Macro-F1            : 0.7477
+  Balanced Accuracy   : 0.7399
+  Subject Macro-F1    : 0.7483
+OPTIMIZATION
+  Train online loss   : 0.0219
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:02:14
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 9/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 028/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0008
+  Accuracy            : 1.0000
+  Macro-F1            : 1.0000
+  Balanced Accuracy   : 1.0000
+VALIDATION
+  Loss                : 2.2454
+  Accuracy            : 0.7517
+  Macro-F1            : 0.6407
+  Balanced Accuracy   : 0.6582
+  Subject Macro-F1    : 0.6319
+OPTIMIZATION
+  Train online loss   : 0.0260
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:02:19
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 10/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 029/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0085
+  Accuracy            : 0.9946
+  Macro-F1            : 0.9928
+  Balanced Accuracy   : 0.9966
+VALIDATION
+  Loss                : 2.4370
+  Accuracy            : 0.7216
+  Macro-F1            : 0.6432
+  Balanced Accuracy   : 0.6574
+  Subject Macro-F1    : 0.6183
+OPTIMIZATION
+  Train online loss   : 0.0118
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:02:24
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 11/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 030/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0058
+  Accuracy            : 0.9969
+  Macro-F1            : 0.9958
+  Balanced Accuracy   : 0.9981
+VALIDATION
+  Loss                : 2.5574
+  Accuracy            : 0.7309
+  Macro-F1            : 0.6075
+  Balanced Accuracy   : 0.6339
+  Subject Macro-F1    : 0.5970
+OPTIMIZATION
+  Train online loss   : 0.0127
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.6 s
+  Total Elapsed       : 0:02:28
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 12/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 031/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0022
+  Accuracy            : 1.0000
+  Macro-F1            : 1.0000
+  Balanced Accuracy   : 1.0000
+VALIDATION
+  Loss                : 2.3707
+  Accuracy            : 0.7517
+  Macro-F1            : 0.6322
+  Balanced Accuracy   : 0.6460
+  Subject Macro-F1    : 0.6139
+OPTIMIZATION
+  Train online loss   : 0.0409
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:02:33
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 13/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 032/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0009
+  Accuracy            : 0.9992
+  Macro-F1            : 0.9990
+  Balanced Accuracy   : 0.9995
+VALIDATION
+  Loss                : 1.5376
+  Accuracy            : 0.8190
+  Macro-F1            : 0.7387
+  Balanced Accuracy   : 0.7328
+  Subject Macro-F1    : 0.7407
+OPTIMIZATION
+  Train online loss   : 0.0225
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:02:38
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 14/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+--------------------------------------------------------------------
+native_rate_cnn_gru_window_zscore_grouped5fold_v1 | cnn_gru | Fold 05/05 | Epoch 033/100
+--------------------------------------------------------------------
+TRAIN (end-of-epoch evaluation)
+  Loss                : 0.0088
+  Accuracy            : 0.9953
+  Macro-F1            : 0.9938
+  Balanced Accuracy   : 0.9971
+VALIDATION
+  Loss                : 1.1916
+  Accuracy            : 0.8051
+  Macro-F1            : 0.7731
+  Balanced Accuracy   : 0.7775
+  Subject Macro-F1    : 0.7751
+OPTIMIZATION
+  Train online loss   : 0.0324
+  Learning Rate       : 0.001000
+  Epoch Duration      : 4.7 s
+  Total Elapsed       : 0:02:43
+MODEL SELECTION
+  Best Epoch          : 18
+  Best Val subject F1 : 0.8474
+  Patience            : 15/15
+  Checkpoint          : No improvement
+--------------------------------------------------------------------
+[EARLY_STOPPING] {'epoch': 33, 'patience': 15}
+====================================================================
+FOLD 05/05 COMPLETED
+====================================================================
+Best Epoch            : 18
+Epochs Completed      : 33
+Test Accuracy         : 0.5420
+Test Macro-F1         : 0.4634
+Test Bal. Acc         : 0.4240
+Training Time (s)     : 164.0
+Checkpoint            : E:\SGU26-DL\Projects\DL13-WESAD\runs\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\seed_43\fold_05\checkpoints\best.pt
+====================================================================
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\loss.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\loss.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\balanced_accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\balanced_accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\stress_recall.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\stress_recall.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\validation_subject_macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\validation_subject_macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\batch_loss.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\batch_loss.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\gradient_norm.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\gradient_norm.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\learning_rate.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\learning_rate.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\macro_f1_gap.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\macro_f1_gap.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\epoch_duration.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_01\epoch_duration.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_01\raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_01\raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_01\normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_01\normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_01\precision_recall_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_01\precision_recall_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_01\label_distribution.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_01\label_distribution.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\loss.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\loss.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\balanced_accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\balanced_accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\stress_recall.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\stress_recall.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\validation_subject_macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\validation_subject_macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\batch_loss.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\batch_loss.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\gradient_norm.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\gradient_norm.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\learning_rate.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\learning_rate.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\macro_f1_gap.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\macro_f1_gap.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\epoch_duration.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_02\epoch_duration.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_02\raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_02\raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_02\normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_02\normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_02\precision_recall_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_02\precision_recall_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_02\label_distribution.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_02\label_distribution.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\loss.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\loss.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\balanced_accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\balanced_accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\stress_recall.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\stress_recall.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\validation_subject_macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\validation_subject_macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\batch_loss.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\batch_loss.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\gradient_norm.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\gradient_norm.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\learning_rate.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\learning_rate.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\macro_f1_gap.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\macro_f1_gap.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\epoch_duration.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_03\epoch_duration.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_03\raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_03\raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_03\normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_03\normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_03\precision_recall_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_03\precision_recall_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_03\label_distribution.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_03\label_distribution.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\loss.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\loss.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\balanced_accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\balanced_accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\stress_recall.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\stress_recall.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\validation_subject_macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\validation_subject_macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\batch_loss.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\batch_loss.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\gradient_norm.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\gradient_norm.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\learning_rate.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\learning_rate.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\macro_f1_gap.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\macro_f1_gap.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\epoch_duration.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_04\epoch_duration.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_04\raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_04\raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_04\normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_04\normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_04\precision_recall_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_04\precision_recall_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_04\label_distribution.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_04\label_distribution.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\loss.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\loss.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\balanced_accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\balanced_accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\stress_recall.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\stress_recall.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\validation_subject_macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\validation_subject_macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\batch_loss.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\batch_loss.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\gradient_norm.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\gradient_norm.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\learning_rate.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\learning_rate.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\macro_f1_gap.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\macro_f1_gap.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\epoch_duration.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\training\seed_43\fold_05\epoch_duration.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_05\raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_05\raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_05\normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\confusion_matrices\seed_43\fold_05\normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_05\precision_recall_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_05\precision_recall_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_05\label_distribution.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\class_metrics\seed_43\fold_05\label_distribution.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S2\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S2\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S2\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S2\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S3\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S3\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S3\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S3\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S4\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S4\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S4\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S4\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S5\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S5\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S5\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S5\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S6\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S6\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S6\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S6\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S7\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S7\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S7\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S7\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S9\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S9\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S9\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S9\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S10\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S10\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S10\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S10\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S11\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S11\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S11\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S11\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S13\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S13\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S13\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S13\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S14\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S14\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S14\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S14\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S15\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S15\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S15\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S15\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S16\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S16\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S16\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S16\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S17\confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S17\confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S17\confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\S17\confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\balanced_accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\balanced_accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\balanced_accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\balanced_accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\class_f1_heatmap.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\class_f1_heatmap.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\class_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\subject_metrics\seed_43\class_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\class_f1_heatmap.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\class_f1_heatmap.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\class_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\class_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\metrics_boxplot.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\metrics_boxplot.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\best_epoch.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\best_epoch.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\completed_epochs.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\completed_epochs.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\training_duration_seconds.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\training_duration_seconds.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\aggregate_confusion_raw.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\aggregate_confusion_raw.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\aggregate_confusion_normalized.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\aggregate_confusion_normalized.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\learning_loss.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\learning_loss.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\learning_macro_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\learning_macro_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\learning_balanced_accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\learning_balanced_accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\learning_accuracy.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\cross_fold\seed_43\learning_accuracy.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\class_f1.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\class_f1.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\label_distribution.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\label_distribution.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\confidence_distribution.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\confidence_distribution.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\label_timeline.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\label_timeline.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\comparison.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\error_analysis\seed_43\S8\comparison.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\windows_by_subject.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\windows_by_subject.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\class_distribution.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\class_distribution.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\class_distribution_by_subject.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\class_distribution_by_subject.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\split_distribution_fold_01.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\split_distribution_fold_01.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\split_distribution_fold_02.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\split_distribution_fold_02.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\split_distribution_fold_03.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\split_distribution_fold_03.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\split_distribution_fold_04.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\split_distribution_fold_04.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\split_distribution_fold_05.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\split_distribution_fold_05.svg
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\quality_exclusions.png
+E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\enhanced_visualizations\scientific-v2_76d0fc9ee19be1a2\dataset\quality_exclusions.svg
+Generated 139 figures / 278 PNG+SVG files; skipped 0.
+[EXPERIMENT_END] {'status': 'completed', 'completed_folds': 5}
+Fold | Seed | Epochs | Best | Test Accuracy | Test Macro-F1 | Test Bal. Acc
+   1 |   43 |     18 |    3 |        0.5174 |        0.5103 |        0.5681
+   2 |   43 |     28 |   13 |        0.6420 |        0.4952 |        0.5165
+   3 |   43 |     30 |   15 |        0.4977 |        0.4232 |        0.4793
+   4 |   43 |     28 |   13 |        0.7073 |        0.5982 |        0.5958
+   5 |   43 |     33 |   18 |        0.5420 |        0.4634 |        0.4240
+GROUP_ID=20261211T095148Z_bc7e1dbe
+PASS Fold 1: checkpoint, epoch scalars and Test probabilities replayed
+PASS Fold 2: checkpoint, epoch scalars and Test probabilities replayed
+PASS Fold 3: checkpoint, epoch scalars and Test probabilities replayed
+PASS Fold 4: checkpoint, epoch scalars and Test probabilities replayed
+PASS Fold 5: checkpoint, epoch scalars and Test probabilities replayed
+REPORT=E:\SGU26-DL\Projects\DL13-WESAD\results\native_rate_cnn_gru_window_zscore_grouped5fold_v1\20261211T095148Z_bc7e1dbe\comparison\training_report.md

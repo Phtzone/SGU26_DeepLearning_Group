@@ -55,7 +55,7 @@ def aggregate_level(units):
     return res
 
 
-def plot_paired_subjects(paired_rows, out_dir):
+def plot_paired_subjects(paired_rows, out_dir, native_seed):
     out_dir.mkdir(parents=True, exist_ok=True)
     ordered = sorted(paired_rows, key=lambda r: r['delta_macro_f1'])
     subjects = [r['subject_id'] for r in ordered]
@@ -66,7 +66,7 @@ def plot_paired_subjects(paired_rows, out_dir):
     ax.barh(subjects, deltas, color=colors)
     ax.axvline(0, color='#333333', linewidth=1.0)
     ax.set_xlabel('Δ Test Macro-F1 (Native-rate CNN-GRU − Common-rate E3 CNN-GRU)')
-    ax.set_title('Paired Subject Macro-F1 Difference: Native-rate vs Common-rate CNN-GRU (Seed 42)')
+    ax.set_title(f'Paired Subject Macro-F1: Native seed {native_seed} vs Common seed 42')
     ax.grid(axis='x', linestyle='--', alpha=0.35)
     fig.tight_layout()
     for ext in ('png', 'svg'):
@@ -80,6 +80,7 @@ def finalize(group_id):
     result = ROOT / 'results' / group.parent.name / group_id
     master = read_json(group / 'experiment_manifest.json')
     config = master['effective_config']
+    native_seed, = config['training']['seeds']
     preflight = read_json(preflight_directory(config, group_id) / 'preflight_verification.json')
     ref = read_json(preflight_directory(config, group_id) / 'common_rate_reference.json')
     comp_results = ROOT / config['data']['common_rate_comparator_results']
@@ -103,11 +104,11 @@ def finalize(group_id):
             row[f'delta_{k}'] = new_m[k] - old_m[k]
         paired_subjects.append(row)
     write_csv(comp_dir / 'paired_subject_metrics.csv', paired_subjects)
-    plot_paired_subjects(paired_subjects, comp_dir / 'figures')
+    plot_paired_subjects(paired_subjects, comp_dir / 'figures', native_seed)
 
     agg = {m: {lvl: aggregate_level(units) for lvl, units in levels.items()} for m, levels in arms.items()}
     native_summary = read_json(result / 'summary.json')
-    native_dur = native_summary['per_seed']['42']['training_duration_seconds']
+    native_dur = native_summary['per_seed'][str(native_seed)]['training_duration_seconds']
     common_dur = comp_summary['per_seed']['42']['training_duration_seconds']
     native_params = preflight['smoke']['trainable_parameters']
     common_params = ref['folds'][0]['trainable_parameters']
@@ -119,13 +120,15 @@ def finalize(group_id):
     ties = len(paired_subjects) - wins - losses
 
     val_old = ref['mean_best_validation_subject_macro_f1']
-    val_new = float(np.mean([read_json(group / f'seed_42/fold_{f:02d}/metadata.json')['best_val_subject_macro_f1'] for f in range(1, 6)]))
-    device_used = read_json(group / 'seed_42/fold_01/metadata.json').get('device', 'unknown')
+    val_new = float(np.mean([read_json(group / f'seed_{native_seed}/fold_{f:02d}/metadata.json')['best_val_subject_macro_f1'] for f in range(1, 6)]))
+    device_used = read_json(group / f'seed_{native_seed}/fold_01/metadata.json').get('device', 'unknown')
 
     summary_payload = {
         'generated_at': now(),
         'group_id': group_id,
         'comparator_group_id': ref['training_group_id'],
+        'training_seed_native': native_seed,
+        'training_seed_common': 42,
         'device_native': device_used,
         'device_common': ref.get('comparison_recorded_device', 'cpu'),
         'trainable_parameters': {'common_rate': common_params, 'native_rate': native_params},
@@ -147,11 +150,13 @@ def finalize(group_id):
     lines = [
         '# CNN-GRU Native-rate với Window Z-score và Train Z-score',
         '',
-        f"**Experiment** `{config['experiment']['id']}` · **Group** `{group_id}` · **Device** `{device_used}`.",
+        f"**Experiment** `{config['experiment']['id']}` · **Group** `{group_id}` · **Native training seed** `{native_seed}` ? **Device** `{device_used}`.",
         f"**5/5 fold đã kiểm chứng** (`verification.json`: `{verification['status']}`, sai số replay tối đa `{verification['max_test_probability_difference']:.2e}`), 2.134 OOF windows trên 15 subjects.",
         '',
         '## Kết quả chính (Đối chứng Common-rate E3 CNN-GRU `20261130T175245Z_f7d2d48c`, seed 42)',
         '',
+        *(['Hai l??t d?ng training seed kh?c nhau. Ch?nh l?ch m? t? k?t qu? c?a hai l??t ch?y.', '']
+          if native_seed != 42 else []),
         f"- **Validation subject-mean Macro-F1 (mean 5 folds):** `{val_old:.4f}` → **`{val_new:.4f}`** (`{val_new - val_old:+.4f}`)",
         f"- **Test subject-mean Macro-F1 (15 người):** `{agg['common_rate']['subject_level']['macro_f1']['mean']:.4f}` → **`{agg['native_rate']['subject_level']['macro_f1']['mean']:.4f}`** (`{agg['native_rate']['subject_level']['macro_f1']['mean'] - agg['common_rate']['subject_level']['macro_f1']['mean']:+.4f}`)",
         f"- **Ghép cặp 15 người:** tăng ở **{wins}** người, giảm ở **{losses}** người, hòa **{ties}**.",

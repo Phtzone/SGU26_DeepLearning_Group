@@ -1,0 +1,78 @@
+{"timestamp": "2026-12-11T09:54:52.829689+00:00", "event": "fold_start", "run_id": "20261211T095452Z_faac523e", "attempt_id": "20261211T095452Z_5e1fd184", "fold_id": 1, "seed": 43, "device": "cuda"}
+{"timestamp": "2026-12-11T09:55:01.499956+00:00", "event": "preprocessing", "train_subjects": ["S7", "S4", "S11", "S5", "S6", "S14", "S2", "S3", "S13"], "validation_subjects": ["S8", "S17", "S15"], "test_subjects": ["S10", "S16", "S9"], "window_counts": {"train": 1270, "validation": 433, "test": 431}, "window_zscore_channels": ["chest_ACC_X", "chest_ACC_Y", "chest_ACC_Z", "chest_ECG", "chest_EMG", "chest_Resp", "wrist_ACC_X", "wrist_ACC_Y", "wrist_ACC_Z", "wrist_BVP"]}
+{"timestamp": "2026-12-11T09:55:01.527653+00:00", "event": "model", "parameters": 78491}
+{"timestamp": "2026-12-11T09:55:01.545763+00:00", "event": "epoch_start", "epoch": 1, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:55:16.470250+00:00", "event": "validation_completed", "epoch": 1, "val_macro_f1": 0.4383333262918039, "val_loss": 1.0827248394498539}
+{"timestamp": "2026-12-11T09:55:16.470250+00:00", "event": "checkpoint_saved", "epoch": 1, "best": true}
+{"timestamp": "2026-12-11T09:55:16.470250+00:00", "event": "epoch_end", "epoch": 1, "train_online_loss": 0.9826701184222619, "val_macro_f1": 0.4383333262918039, "best_epoch": 1}
+{"timestamp": "2026-12-11T09:55:16.470250+00:00", "event": "epoch_start", "epoch": 2, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:55:31.052944+00:00", "event": "validation_completed", "epoch": 2, "val_macro_f1": 0.3335864914812283, "val_loss": 1.9344225437597247}
+{"timestamp": "2026-12-11T09:55:31.052944+00:00", "event": "checkpoint_saved", "epoch": 2, "best": false}
+{"timestamp": "2026-12-11T09:55:31.053961+00:00", "event": "epoch_end", "epoch": 2, "train_online_loss": 0.5053417512844655, "val_macro_f1": 0.3335864914812283, "best_epoch": 1}
+{"timestamp": "2026-12-11T09:55:31.054502+00:00", "event": "epoch_start", "epoch": 3, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:55:44.807155+00:00", "event": "validation_completed", "epoch": 3, "val_macro_f1": 0.45309294286276386, "val_loss": 1.9665578808996436}
+{"timestamp": "2026-12-11T09:55:44.808155+00:00", "event": "checkpoint_saved", "epoch": 3, "best": true}
+{"timestamp": "2026-12-11T09:55:44.808155+00:00", "event": "epoch_end", "epoch": 3, "train_online_loss": 0.3357857620929347, "val_macro_f1": 0.45309294286276386, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:55:44.809558+00:00", "event": "epoch_start", "epoch": 4, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:55:59.063066+00:00", "event": "validation_completed", "epoch": 4, "val_macro_f1": 0.47975193485923023, "val_loss": 2.1117497371976452}
+{"timestamp": "2026-12-11T09:55:59.065012+00:00", "event": "checkpoint_saved", "epoch": 4, "best": false}
+{"timestamp": "2026-12-11T09:55:59.066014+00:00", "event": "epoch_end", "epoch": 4, "train_online_loss": 0.27715291142588466, "val_macro_f1": 0.47975193485923023, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:55:59.067020+00:00", "event": "epoch_start", "epoch": 5, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:56:13.667796+00:00", "event": "validation_completed", "epoch": 5, "val_macro_f1": 0.4360986981954724, "val_loss": 2.1906281817110664}
+{"timestamp": "2026-12-11T09:56:13.669462+00:00", "event": "checkpoint_saved", "epoch": 5, "best": false}
+{"timestamp": "2026-12-11T09:56:13.670372+00:00", "event": "epoch_end", "epoch": 5, "train_online_loss": 0.25715622259383814, "val_macro_f1": 0.4360986981954724, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:56:13.670372+00:00", "event": "epoch_start", "epoch": 6, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:56:27.877312+00:00", "event": "validation_completed", "epoch": 6, "val_macro_f1": 0.3892842411544584, "val_loss": 2.857051743926089}
+{"timestamp": "2026-12-11T09:56:27.878325+00:00", "event": "checkpoint_saved", "epoch": 6, "best": false}
+{"timestamp": "2026-12-11T09:56:27.878325+00:00", "event": "epoch_end", "epoch": 6, "train_online_loss": 0.14983148217918194, "val_macro_f1": 0.3892842411544584, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:56:27.878325+00:00", "event": "epoch_start", "epoch": 7, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:56:41.750378+00:00", "event": "validation_completed", "epoch": 7, "val_macro_f1": 0.41678631960500834, "val_loss": 2.767349495778895}
+{"timestamp": "2026-12-11T09:56:41.752219+00:00", "event": "checkpoint_saved", "epoch": 7, "best": false}
+{"timestamp": "2026-12-11T09:56:41.752219+00:00", "event": "epoch_end", "epoch": 7, "train_online_loss": 0.13671261318907835, "val_macro_f1": 0.41678631960500834, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:56:41.752219+00:00", "event": "epoch_start", "epoch": 8, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:56:55.927651+00:00", "event": "validation_completed", "epoch": 8, "val_macro_f1": 0.4686599004454511, "val_loss": 2.7255263695330294}
+{"timestamp": "2026-12-11T09:56:55.928651+00:00", "event": "checkpoint_saved", "epoch": 8, "best": false}
+{"timestamp": "2026-12-11T09:56:55.929644+00:00", "event": "epoch_end", "epoch": 8, "train_online_loss": 0.1773477493506711, "val_macro_f1": 0.4686599004454511, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:56:55.929644+00:00", "event": "epoch_start", "epoch": 9, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:57:10.408037+00:00", "event": "validation_completed", "epoch": 9, "val_macro_f1": 0.47025197025197024, "val_loss": 3.000411271447766}
+{"timestamp": "2026-12-11T09:57:10.409043+00:00", "event": "checkpoint_saved", "epoch": 9, "best": false}
+{"timestamp": "2026-12-11T09:57:10.410042+00:00", "event": "epoch_end", "epoch": 9, "train_online_loss": 0.13552799070268273, "val_macro_f1": 0.47025197025197024, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:57:10.410042+00:00", "event": "epoch_start", "epoch": 10, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:57:24.624007+00:00", "event": "validation_completed", "epoch": 10, "val_macro_f1": 0.41311064208129883, "val_loss": 3.4254804771325955}
+{"timestamp": "2026-12-11T09:57:24.624708+00:00", "event": "checkpoint_saved", "epoch": 10, "best": false}
+{"timestamp": "2026-12-11T09:57:24.624708+00:00", "event": "epoch_end", "epoch": 10, "train_online_loss": 0.10284861368781784, "val_macro_f1": 0.41311064208129883, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:57:24.624708+00:00", "event": "epoch_start", "epoch": 11, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:57:38.291164+00:00", "event": "validation_completed", "epoch": 11, "val_macro_f1": 0.4777981976531911, "val_loss": 3.4202095621223383}
+{"timestamp": "2026-12-11T09:57:38.291164+00:00", "event": "checkpoint_saved", "epoch": 11, "best": false}
+{"timestamp": "2026-12-11T09:57:38.291164+00:00", "event": "epoch_end", "epoch": 11, "train_online_loss": 0.047072758324782686, "val_macro_f1": 0.4777981976531911, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:57:38.292165+00:00", "event": "epoch_start", "epoch": 12, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:57:52.880297+00:00", "event": "validation_completed", "epoch": 12, "val_macro_f1": 0.35467281379699284, "val_loss": 4.276986900728746}
+{"timestamp": "2026-12-11T09:57:52.881305+00:00", "event": "checkpoint_saved", "epoch": 12, "best": false}
+{"timestamp": "2026-12-11T09:57:52.881305+00:00", "event": "epoch_end", "epoch": 12, "train_online_loss": 0.1119784110679614, "val_macro_f1": 0.35467281379699284, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:57:52.881305+00:00", "event": "epoch_start", "epoch": 13, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:58:06.904948+00:00", "event": "validation_completed", "epoch": 13, "val_macro_f1": 0.35695708825902733, "val_loss": 4.193912622867795}
+{"timestamp": "2026-12-11T09:58:06.905948+00:00", "event": "checkpoint_saved", "epoch": 13, "best": false}
+{"timestamp": "2026-12-11T09:58:06.907949+00:00", "event": "epoch_end", "epoch": 13, "train_online_loss": 0.06799070966147429, "val_macro_f1": 0.35695708825902733, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:58:06.907949+00:00", "event": "epoch_start", "epoch": 14, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:58:20.511486+00:00", "event": "validation_completed", "epoch": 14, "val_macro_f1": 0.4753917800118274, "val_loss": 3.522134020844013}
+{"timestamp": "2026-12-11T09:58:20.511486+00:00", "event": "checkpoint_saved", "epoch": 14, "best": false}
+{"timestamp": "2026-12-11T09:58:20.512499+00:00", "event": "epoch_end", "epoch": 14, "train_online_loss": 0.06792617801108741, "val_macro_f1": 0.4753917800118274, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:58:20.512499+00:00", "event": "epoch_start", "epoch": 15, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:58:33.964176+00:00", "event": "validation_completed", "epoch": 15, "val_macro_f1": 0.32425765571333387, "val_loss": 4.468885899922753}
+{"timestamp": "2026-12-11T09:58:33.964176+00:00", "event": "checkpoint_saved", "epoch": 15, "best": false}
+{"timestamp": "2026-12-11T09:58:33.965158+00:00", "event": "epoch_end", "epoch": 15, "train_online_loss": 0.047678661877791, "val_macro_f1": 0.32425765571333387, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:58:33.965158+00:00", "event": "epoch_start", "epoch": 16, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:58:47.377640+00:00", "event": "validation_completed", "epoch": 16, "val_macro_f1": 0.47295875896011363, "val_loss": 3.635757656896461}
+{"timestamp": "2026-12-11T09:58:47.377640+00:00", "event": "checkpoint_saved", "epoch": 16, "best": false}
+{"timestamp": "2026-12-11T09:58:47.377640+00:00", "event": "epoch_end", "epoch": 16, "train_online_loss": 0.08356370916677001, "val_macro_f1": 0.47295875896011363, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:58:47.378641+00:00", "event": "epoch_start", "epoch": 17, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:59:01.087221+00:00", "event": "validation_completed", "epoch": 17, "val_macro_f1": 0.48264183813729417, "val_loss": 3.734004957440527}
+{"timestamp": "2026-12-11T09:59:01.088165+00:00", "event": "checkpoint_saved", "epoch": 17, "best": false}
+{"timestamp": "2026-12-11T09:59:01.088165+00:00", "event": "epoch_end", "epoch": 17, "train_online_loss": 0.05157700468479215, "val_macro_f1": 0.48264183813729417, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:59:01.089192+00:00", "event": "epoch_start", "epoch": 18, "attempt_id": "20261211T095452Z_5e1fd184"}
+{"timestamp": "2026-12-11T09:59:15.485841+00:00", "event": "validation_completed", "epoch": 18, "val_macro_f1": 0.46303870118867224, "val_loss": 4.0200028361544105}
+{"timestamp": "2026-12-11T09:59:15.487345+00:00", "event": "checkpoint_saved", "epoch": 18, "best": false}
+{"timestamp": "2026-12-11T09:59:15.487345+00:00", "event": "epoch_end", "epoch": 18, "train_online_loss": 0.03316546302855887, "val_macro_f1": 0.46303870118867224, "best_epoch": 3}
+{"timestamp": "2026-12-11T09:59:15.488350+00:00", "event": "early_stopping", "epoch": 18, "patience": 15}
+{"timestamp": "2026-12-11T09:59:18.364618+00:00", "event": "test_completed", "macro_f1": 0.5102839777402773, "balanced_accuracy": 0.5681254247467323}
+{"timestamp": "2026-12-11T09:59:18.366131+00:00", "event": "fold_end", "status": "completed"}

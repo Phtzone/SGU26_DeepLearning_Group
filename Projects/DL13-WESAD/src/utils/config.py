@@ -92,10 +92,10 @@ def load_config(path=None):
 
         experiment_folder(config)
         if (config['experiment']['model'] not in ('cnn1d', 'cnn_gru') or selection['metric'] != 'val_subject_macro_f1'
-                or len(tc['seeds']) != 1 or (model_name == 'cnn_gru' and tc['seeds'] != [42])
+                or len(tc['seeds']) != 1
                 or config['runtime']['num_workers'] != 0
                 or 'preprocessing' in config):
-            raise ValueError('Native-rate requires CNN-1D or CNN-GRU, subject-mean selection, one training seed (42 for CNN-GRU), and the frozen window policy.')
+            raise ValueError('Native-rate requires CNN-1D or CNN-GRU, subject-mean selection, one training seed, and the frozen window policy.')
         if (data['sampling_rate'], data['window_seconds'], data['stride_seconds'],
                 data.get('quality_policy')) != (None, 30, 15, 'reuse_frozen_common_rate_all_samples_valid'):
             raise ValueError('Native-rate requires the original sample clocks and frozen 30/15 s valid windows.')

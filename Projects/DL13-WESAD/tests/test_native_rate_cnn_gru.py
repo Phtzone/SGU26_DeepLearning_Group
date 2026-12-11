@@ -1,6 +1,7 @@
 import pytest
 import torch
 from torch import nn
+import yaml
 
 from src.data.multirate_cache import branch_shapes
 from src.evaluation.evaluator import evaluate
@@ -43,3 +44,19 @@ def test_native_cnn_gru_config_dispatch_alignment_and_gradients():
 def test_native_cnn_gru_invalid_options(options):
     with pytest.raises(ValueError):
         NativeCNNGRU(**options)
+
+
+@pytest.mark.parametrize('seed', [43, 44])
+def test_native_cnn_gru_training_seed_keeps_split(seed, tmp_path):
+    folder = 'experiments/native_rate_cnn_gru_window_zscore_grouped5fold_v1'
+    config = load_config(f'{folder}/config_seed{seed}.yaml')
+    assert config['training']['seeds'] == [seed]
+    assert config['runtime']['device'] == 'cuda'
+    base = load_config(f'{folder}/config.yaml')
+    assert config['split'] == base['split']
+    assert config['training'] == {**base['training'], 'seeds': [seed]}
+    config['training']['seeds'] = [43, 44]
+    path = tmp_path / 'multi_seed.yaml'
+    path.write_text(yaml.safe_dump(config), encoding='utf-8')
+    with pytest.raises(ValueError, match='one training seed'):
+        load_config(path)
