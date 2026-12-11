@@ -55,6 +55,55 @@
       "seed_sd": 0.05590767160884928
     }
   ],
+  "paired_comparison": {
+    "difference": "CNN-GRU minus CNN-1D",
+    "subject_aggregation": "Mean over seeds 42, 43, 44 per subject",
+    "bootstrap": "Percentile bootstrap resampling paired subjects",
+    "resamples": 10000,
+    "seed": 20261211,
+    "metrics": [
+      {
+        "metric": "macro_f1",
+        "mean_delta_cnn_gru_minus_cnn1d": 0.0004491515455875376,
+        "ci95_low": -0.05345008748663366,
+        "ci95_high": 0.04933426247147462,
+        "n_subjects": 15,
+        "cnn_gru_wins": 7,
+        "ties": 0,
+        "cnn1d_wins": 8
+      },
+      {
+        "metric": "balanced_accuracy",
+        "mean_delta_cnn_gru_minus_cnn1d": -0.007063053041627121,
+        "ci95_low": -0.054864900375689384,
+        "ci95_high": 0.03818007688831723,
+        "n_subjects": 15,
+        "cnn_gru_wins": 8,
+        "ties": 1,
+        "cnn1d_wins": 6
+      },
+      {
+        "metric": "accuracy",
+        "mean_delta_cnn_gru_minus_cnn1d": 4.594221161782578e-05,
+        "ci95_low": -0.049750505340675835,
+        "ci95_high": 0.04554815343380818,
+        "n_subjects": 15,
+        "cnn_gru_wins": 7,
+        "ties": 1,
+        "cnn1d_wins": 7
+      },
+      {
+        "metric": "stress_recall",
+        "mean_delta_cnn_gru_minus_cnn1d": -0.02797143627329117,
+        "ci95_low": -0.17043715115268676,
+        "ci95_high": 0.10579900220213515,
+        "n_subjects": 15,
+        "cnn_gru_wins": 6,
+        "ties": 2,
+        "cnn1d_wins": 7
+      }
+    ]
+  },
   "systems": {
     "20261129T143112Z_8c9f8bcf": {
       "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",

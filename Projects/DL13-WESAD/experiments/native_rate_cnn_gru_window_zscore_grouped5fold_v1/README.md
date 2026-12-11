@@ -33,7 +33,7 @@ Hai seed bổ sung đã hoàn tất 5/5 fold:
 - Seed 44 — Group `20261211T101701Z_62775bd3`: subject-mean Macro-F1 `0.5154 ± 0.1817`.
 - Tổng hợp ba seed: CNN-GRU `0.5060 ± 0.0348` Macro-F1 theo SD giữa 3 seed; CNN-1D native-rate trong cùng đợt tổng hợp đạt `0.5055 ± 0.0118`.
 
-Kết quả đầy đủ và biểu đồ đối chiếu: [báo cáo seed 42, 43 và 44](../../results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/seeds_42_43_44/report.md).
+Kết quả đầy đủ, biểu đồ và CI bootstrap ghép cặp theo subject giữa CNN-GRU và CNN-1D: [báo cáo seed 42, 43 và 44](../../results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/seeds_42_43_44/report.md). CI được tính sau khi lấy trung bình từng subject qua ba seed, rồi bootstrap 10.000 lần trên 15 subject ghép cặp; đây là kết quả exploratory trong cùng cohort và không loại bỏ khác biệt hardware/runtime.
 
 Seed 43 và 44 chạy trên cùng RTX 4050 Laptop, PyTorch 2.6.0+cu124 và CUDA 12.4. Seed 42 trước đó chạy trên GTX 1650 cùng phiên bản PyTorch/CUDA nhưng là thiết bị khác. Vì vậy batch ba seed mô tả độ nhạy khởi tạo và là bước bổ sung ổn định, chưa phải phép so sánh hoàn toàn controlled.
 
