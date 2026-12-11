@@ -25,7 +25,19 @@ Group `20261204T133859Z_e3d3da98` hoàn tất và đã hậu kiểm **5/5 fold**
 - [Báo cáo huấn luyện & đối chứng RQ3](../../results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/comparison/training_report.md) · [Hậu kiểm](../../results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/20261204T133859Z_e3d3da98/verification.json)
 
 
-## CUDA runs for training seeds 43 and 44
+## Lượt training seed 43 và 44
+
+Hai seed bổ sung đã hoàn tất 5/5 fold:
+
+- Seed 43 — Group `20261211T095148Z_bc7e1dbe`: subject-mean Macro-F1 `0.4674 ± 0.2252`.
+- Seed 44 — Group `20261211T101701Z_62775bd3`: subject-mean Macro-F1 `0.5154 ± 0.1817`.
+- Tổng hợp ba seed: CNN-GRU `0.5060 ± 0.0348` Macro-F1 theo SD giữa 3 seed; CNN-1D native-rate trong cùng đợt tổng hợp đạt `0.5055 ± 0.0118`.
+
+Kết quả đầy đủ và biểu đồ đối chiếu: [báo cáo seed 42, 43 và 44](../../results/native_rate_cnn_gru_window_zscore_grouped5fold_v1/seeds_42_43_44/report.md).
+
+Seed 43 và 44 chạy trên cùng RTX 4050 Laptop, PyTorch 2.6.0+cu124 và CUDA 12.4. Seed 42 trước đó chạy trên GTX 1650 cùng phiên bản PyTorch/CUDA nhưng là thiết bị khác. Vì vậy batch ba seed mô tả độ nhạy khởi tạo và là bước bổ sung ổn định, chưa phải phép so sánh hoàn toàn controlled.
+
+## Quy trình tái chạy seed 43 và 44
 
 From the DL13-WESAD project directory on a Windows host with a CUDA-capable
 NVIDIA GPU, use a separate Python environment. The seed 42 environment is
