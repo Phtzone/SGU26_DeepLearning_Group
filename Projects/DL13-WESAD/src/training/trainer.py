@@ -41,8 +41,17 @@ def recover_epoch_logs(logger, history):
 
 
 def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=False, interrupt=None, group_id=None,
-               total_folds=None, *, native_manifest=None):
+               total_folds=None, *, native_manifest=None, validation_only=False, cache_windows=False):
     folder.mkdir(parents=True, exist_ok=True)
+    roles = ('train', 'validation') if validation_only else ('train', 'validation', 'test')
+    metadata_path = folder / 'metadata.json'
+    previous = read_json(metadata_path) if metadata_path.exists() else None
+    if previous is not None:
+        if (previous.get('validation_only', False) != validation_only
+                or not same_training_config(previous['effective_config'], config)
+                or previous['manifest_checksum'] != manifest_checksum
+                or previous['subjects'] != fold or previous['training_seed'] != seed):
+            raise ValueError('Resume metadata/config/split/seed mismatch.')
     if completed_fold(folder):
         if not resume:
             raise FileExistsError('Completed fold exists; use resume to skip it.')
@@ -50,13 +59,12 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
         return read_json(folder / 'metadata.json')
     logger = TrainingTracker(folder / 'logs', config)
     attempt = identifier()
-    metadata_path = folder / 'metadata.json'
-    metadata = read_json(metadata_path) if metadata_path.exists() else {
+    metadata = previous if previous is not None else {
         'run_id': identifier(), 'fold_id': fold['fold_id'], 'training_seed': seed,
         'subjects': fold, 'started_at': now(), 'manifest_checksum': manifest_checksum,
         'effective_config': config, 'attempts': []}
-    if not same_training_config(metadata['effective_config'], config) or metadata['manifest_checksum'] != manifest_checksum or metadata['subjects'] != fold or metadata['training_seed'] != seed:
-        raise ValueError('Resume metadata/config/split/seed mismatch.')
+    if validation_only:
+        metadata['validation_only'] = True
     metadata['attempts'].append({'attempt_id': attempt, 'started_at': now()})
     metadata['status'] = 'running'
     metadata['effective_config'] = config
@@ -73,7 +81,7 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
         if native:
             from src.data.multirate_dataset import MultiRateDataset, MultiRateScaler
 
-            for role in ('train', 'validation', 'test'):
+            for role in roles:
                 datasets[role] = MultiRateDataset(cache, fold, role, verified_manifest=native_manifest)
             scaler = MultiRateScaler().fit(datasets['train'])
             for dataset in datasets.values():
@@ -81,7 +89,7 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
         else:
             datasets = {
                 role: make_window_dataset(cache, fold[role], config)
-                for role in ('train', 'validation', 'test')
+                for role in roles
             }
             scaler = ChannelScaler().fit(datasets['train'])
             if config.get('comparison') and config.get('preprocessing', {}).get('mode') == 'window_zscore':
@@ -99,8 +107,15 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
             )),
         )
         tc = config['training']
-        loaders = {role: DataLoader(dataset, batch_size=tc['batch_size'], shuffle=False, num_workers=config['runtime']['num_workers']) for role, dataset in datasets.items()}
-        train_loader = DataLoader(datasets['train'], batch_size=tc['batch_size'], shuffle=True, num_workers=config['runtime']['num_workers'])
+        sources = dict(datasets)
+        if native and cache_windows:
+            # Materialize only this fold's deterministic, already scaled windows.
+            # Index order, batch collation and the sampler's RNG stay unchanged.
+            for role in ('train', 'validation'):
+                sources[role] = [datasets[role][i] for i in range(len(datasets[role]))]
+            metadata['cached_roles'] = ['train', 'validation']
+        loaders = {role: DataLoader(dataset, batch_size=tc['batch_size'], shuffle=False, num_workers=config['runtime']['num_workers']) for role, dataset in sources.items()}
+        train_loader = DataLoader(sources['train'], batch_size=tc['batch_size'], shuffle=True, num_workers=config['runtime']['num_workers'])
         model = build_model(config, datasets['train'].input_channels).to(device)
         optimizer = make_optimizer(model, tc)
         weights = class_weights(datasets['train'].labels).to(device)
@@ -225,19 +240,22 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
             if not history:
                 raise ValueError('No completed training epochs.')
             # Test loader is first consumed only after model selection has finished.
-            model.load_state_dict(load_checkpoint(best_path)['model'])
-            test, probabilities, indices = evaluate(model, loaders['test'], device, weights)
-            if native or datasets['test'].timeline:
-                test['stress_recall'] = test['recall_per_class'][1]
-            export_test(folder / 'metrics', datasets['test'], test, probabilities, indices, fold['fold_id'])
+            if not validation_only:
+                model.load_state_dict(load_checkpoint(best_path)['model'])
+                test, probabilities, indices = evaluate(model, loaders['test'], device, weights)
+                if native or datasets['test'].timeline:
+                    test['stress_recall'] = test['recall_per_class'][1]
+                export_test(folder / 'metrics', datasets['test'], test, probabilities, indices, fold['fold_id'])
+                metadata['test_metrics'] = test
             write_json(folder / 'metrics/best_validation.json', history[selection.best_epoch - 1]['validation_log'])
             training_plots(history, folder / 'plots')
-            confusion_plot(test['confusion_matrix'], folder / 'plots/confusion_matrix.png')
+            if not validation_only:
+                confusion_plot(test['confusion_matrix'], folder / 'plots/confusion_matrix.png')
             for warning in caught:
                 with (logger.folder / 'errors.log').open('a', encoding='utf-8') as stream:
                     stream.write(f'{now()} WARNING {warning.message}\n')
         metadata.update(status='completed', ended_at=now(), completed_epochs=len(history), best_epoch=selection.best_epoch,
-                        best_val_macro_f1=selection.best_score, test_metrics=test,
+                        best_val_macro_f1=selection.best_score,
                         training_duration_seconds=elapsed_before + time.perf_counter() - started,
                         checkpoints={'best': str(best_path), 'last': str(last_path)})
         if subject_selection:
@@ -251,9 +269,11 @@ def train_fold(folder, cache, fold, seed, config, manifest_checksum, resume=Fals
                                           'process_peak_working_set_bytes': getattr(memory, 'peak_wset', None),
                                           'peak_cuda_allocated_bytes': torch.cuda.max_memory_allocated(device) if device.type == 'cuda' else None}
         write_json(metadata_path, metadata)
-        logger.event('test_completed', macro_f1=test['macro_f1'], balanced_accuracy=test['balanced_accuracy'])
+        if not validation_only:
+            logger.event('test_completed', macro_f1=test['macro_f1'], balanced_accuracy=test['balanced_accuracy'])
         logger.event('fold_end', status='completed')
-        logger.log_test(test, metadata, sorted((folder / 'plots').glob('*.png')))
+        if not validation_only:
+            logger.log_test(test, metadata, sorted((folder / 'plots').glob('*.png')))
         logger.finish_run('completed')
         files = [p for p in folder.rglob('*') if p.is_file() and p.name != 'completion.json' and '.tmp' not in p.name]
         write_json(folder / 'completion.json', {'files': {p.relative_to(folder).as_posix(): file_hash(p) for p in files}})

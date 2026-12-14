@@ -118,6 +118,9 @@ python -c "import sys, torch, tensorboard; print(sys.version); print('PyTorch:',
 2. Chạy notebook [notebooks/02_preprocessing_common_rate.ipynb](notebooks/02_preprocessing_common_rate.ipynb) để sinh bộ 33 tệp đã đồng bộ 64 Hz tại `data/processed/common_rate_64hz/`.
 
 ### 5.2. Huấn luyện & Resume
+
+**[HPO-01 · Tối ưu Native-rate CNN-1D](experiments/native_rate_cnn1d_hpo_v1/README.md)** có quy trình riêng dùng Optuna, gồm pilot, 12 trial thành công mỗi fold, khóa cấu hình theo Validation và đánh giá lại hai nhóm trên cùng GPU với seed 42–44. Điểm pilot và điểm tìm kiếm không được đưa vào bảng Test.
+
 ```powershell
 # Kiểm tra kế hoạch & toàn vẹn dữ liệu ở chế độ chỉ đọc (không huấn luyện)
 python -m scripts.run_grouped_cv --experiment experiments/e3_cnn_gru/config.yaml --dry-run
